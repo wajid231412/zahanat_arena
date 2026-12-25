@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#065f46" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>ZahanatArena — ذہانت ایرینا</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --emerald-deep: #064e3b;
+      --emerald-primary: #047857;
+      --emerald-light: #ecfdf5;
+      --gold-primary: #d97706;
+      --gold-bright: #f59e0b;
+      --gold-light: #fffbeb;
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f3f6f4;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+    .urdu-text {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      line-height: 2.1;
+    }
+    .gold-gradient {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 50%, #b45309 100%);
+    }
+    .emerald-gradient {
+      background: linear-gradient(135deg, #065f46 0%, #047857 60%, #059669 100%);
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid rgba(217, 119, 6, 0.22);
+      box-shadow: 0 8px 24px -6px rgba(6, 78, 59, 0.08);
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.45); }
+      50% { box-shadow: 0 0 0 10px rgba(245, 158, 11, 0); }
+    }
+    .live-pulse {
+      animation: pulseGlow 2s infinite;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex justify-center bg-slate-200/70">
+  <div id="app" class="w-full max-w-md min-h-screen bg-[#f8faf9] shadow-2xl relative flex flex-col overflow-hidden border-x border-emerald-900/10">
+    <!-- App renders here -->
+  </div>
+
+  <script>
+    const QUESTION_BANK = [
+      {
+        id: 1, category: 'current_affairs', difficulty: 'easy',
+        en: {
+          q: "Which city hosted the main ceremonies for Pakistan's 79th Independence Day in August 2026?",
+          options: ["Lahore", "Islamabad", "Karachi", "Quetta"],
+          exp: "Islamabad, the federal capital, hosted the central flag-hoisting ceremony at Jinnah Convention Centre."
+        },
+        ur: {
+          q: "اگست 2026 میں پاکستان کے 79ویں یومِ آزادی کی مرکزی تقریب کس شہر میں منعقد ہوئی؟",
+          options: ["لاہور", "اسلام آباد", "کراچی", "کوئٹہ"],
+          exp: "وفاقی دارالحکومت اسلام آباد کے جناح کنونشن سینٹر میں پرچم کشائی کی مرکزی تقریب منعقد ہوئی۔"
+        },
+        answer: 1
+      },
+      {
+        id: 2, category: 'current_affairs', difficulty: 'easy',
+        en: {
+          q: "What is the official digital payment instant transfer system operated by the State Bank of Pakistan?",
+          options: ["Raast", "PakPay", "Zindigi", "SBP-Fast"],
+          exp: "Raast is Pakistan's first instant payment system developed by the State Bank of Pakistan for fast digital transactions."
+        },
+        ur: {
+          q: "اسٹیٹ بینک آف پاکستان کا سرکاری فوری ڈیجیٹل ادائیگی کا نظام کون سا ہے؟",
+          options: ["راست (Raast)", "پاک پے", "زندگی", "ایس بی پی فاسٹ"],
+          exp: "راست (Raast) اسٹیٹ بینک آف پاکستان کا تیار کردہ پہلا فوری ڈیجیٹل ادائیگی کا نظام ہے۔"
+        },
+        answer: 0
+      },
+      {
+        id: 3, category: 'current_affairs', difficulty: 'medium',
+        en: {
+          q: "Which major corridor project connects Gwadar Port in Balochistan with Kashgar in China?",
+          options: ["TAPI", "CPEC", "CASA-1000", "ECO Rail"],
+          exp: "The China-Pakistan Economic Corridor (CPEC) links Gwadar Port to China's Xinjiang region."
+        },
+        ur: {
+          q: "کون سا بڑا راہداری منصوبہ بلوچستان کی گوادر بندرگاہ کو چین کے شہر کاشغر سے ملاتا ہے؟",
+          options: ["تاپی (TAPI)", "سی پیک (CPEC)", "کاسا 1000", "ایکو ریل"],
+          exp: "چین پاکستان اقتصادی راہداری (CPEC) گوادر بندرگاہ کو چین کے علاقے سنکیانگ سے منسلک کرتی ہے۔"
+        },
+        answer: 1
+      },
+      {
+        id: 4, category: 'current_affairs', difficulty: 'medium',
+        en: {
+          q: "Which Pakistani javelin thrower won Pakistan's historic Olympic gold medal in Paris 2024?",
+          options: ["Yasir Sultan", "Arshad Nadeem", "Muhammad Inam", "Talha Talib"],
+          exp: "Arshad Nadeem won gold at the 2024 Paris Olympics with an Olympic-record throw of 92.97 meters."
+        },
+        ur: {
+          q: "پیرس اولمپکس 2024 میں پاکستان کے لیے تاریخی گولڈ میڈل جیتنے والے نیزہ باز کون ہیں؟",
+          options: ["یاسر سلطان", "ارشد ندیم", "محمد انعام", "طلحہ طالب"],
+          exp: "ارشد ندیم نے پیرس اولمپکس 2024 میں 92.97 میٹر کی ریکارڈ تھرو کے ساتھ گولڈ میڈل جیتا۔"
+        },
+        answer: 1
+      },
+      {
+        id: 5, category: 'current_affairs', difficulty: 'hard',
+        en: {
+          q: "Which international organization approved Pakistan's 37-month Extended Fund Facility (EFF) program in 2024–2026?",
+          options: ["World Bank", "Asian Development Bank", "IMF", "Islamic Development Bank"],
+          exp: "The International Monetary Fund (IMF) Executive Board approved a $7 billion, 37-month EFF arrangement for Pakistan."
+        },
+        ur: {
+          q: "کس عالمی ادارے نے پاکستان کے لیے 37 ماہ کے توسیعی فنڈ سہولت (EFF) پروگرام کی منظوری دی؟",
+          options: ["ورلڈ بینک", "ایشیائی ترقیاتی بینک", "آئی ایم ایف (IMF)", "اسلامی ترقیاتی بینک"],
+          exp: "بین الاقوامی مالیاتی فنڈ (IMF) نے پاکستان کے لیے 7 ارب ڈالر کے 37 ماہ کے EFF پروگرام کی منظوری دی۔"
+        },
+        answer: 2
+      },
+      {
+        id: 6, category: 'current_affairs', difficulty: 'hard',
+        en: {
+          q: "What is the name of Pakistan's lunar mission satellite launched aboard China's Chang'e-6?",
+          options: ["PakSat-MM1", "iCube-Qamar", "Badr-III", "PRSS-2"],
+          exp: "iCube-Qamar was Pakistan's first lunar CubeSat developed by IST in collaboration with Shanghai University."
+        },
+        ur: {
+          q: "چین کے چانگ ای-6 مشن کے ساتھ چاند پر بھیجے جانے والے پاکستانی سیٹلائٹ کا نام کیا ہے؟",
+          options: ["پاک سیٹ ایم ایم 1", "آئی کیوب قمر", "بدر سوم", "پی آر ایس ایس 2"],
+          exp: "آئی کیوب قمر (iCube-Qamar) پاکستان کا پہلا قمری سیٹلائٹ ہے جسے انسٹی ٹیوٹ آف اسپیس ٹیکنالوجی نے تیار کیا۔"
+        },
+        answer: 1
+      },
+      {
+        id: 7, category: 'pak_studies', difficulty: 'easy',
+        en: {
+          q: "In which year was the Lahore Resolution (Pakistan Resolution) passed?",
+          options: ["1930", "1940", "1942", "1947"],
+          exp: "The Lahore Resolution was passed on 23 March 1940 at Minto Park (now Iqbal Park), Lahore."
+        },
+        ur: {
+          q: "قراردادِ لاہور (قراردادِ پاکستان) کس سال منظور ہوئی؟",
+          options: ["1930", "1940", "1942", "1947"],
+          exp: "قراردادِ لاہور 23 مارچ 1940 کو منٹو پارک (موجودہ اقبال پارک) لاہور میں منظور کی گئی۔"
+        },
+        answer: 1
+      },
+      {
+        id: 8, category: 'pak_studies', difficulty: 'easy',
+        en: {
+          q: "Which is the highest mountain peak in Pakistan and the second highest in the world?",
+          options: ["Nanga Parbat", "Tirich Mir", "K2 (Mount Godwin-Austen)", "Rakaposhi"],
+          exp: "K2 stands at 8,611 meters in the Karakoram range and is the second-highest peak globally."
+        },
+        ur: {
+          q: "پاکستان کی بلند ترین اور دنیا کی دوسری بلند ترین چوٹی کون سی ہے؟",
+          options: ["نانگا پربت", "ترچ میر", "کے ٹو (K2)", "راکاپوشی"],
+          exp: "کے ٹو سلسلہ کوہ قراقرم میں واقع ہے جس کی بلندی 8,611 میٹر ہے۔"
+        },
+        answer: 2
+      },
+      {
+        id: 9, category: 'pak_studies', difficulty: 'medium',
+        en: {
+          q: "Who wrote the lyrics of Pakistan's National Anthem (Qaumi Tarana)?",
+          options: ["Allama Iqbal", "Hafeez Jalandhari", "Faiz Ahmed Faiz", "Josh Malihabadi"],
+          exp: "Hafeez Jalandhari wrote the lyrics in 1952, while Ahmed G. Chagla composed the music."
+        },
+        ur: {
+          q: "پاکستان کے قومی ترانے کے خالق (شاعر) کون ہیں؟",
+          options: ["علامہ اقبال", "حفیظ جالندھری", "فیض احمد فیض", "جوش ملیح آبادی"],
+          exp: "قومی ترانے کے بول حفیظ جالندھری نے لکھے جبکہ اس کی دھن احمد جی چھاگلہ نے ترتیب دی۔"
+        },
+        answer: 1
+      },
+      {
+        id: 10, category: 'pak_studies', difficulty: 'medium',
+        en: {
+          q: "Which pass connects Peshawar in Pakistan with Kabul in Afghanistan?",
+          options: ["Bolan Pass", "Khunjerab Pass", "Khyber Pass", "Lowari Pass"],
+          exp: "The historic Khyber Pass cuts through the Spin Ghar mountains linking Peshawar and Kabul."
+        },
+        ur: {
+          q: "کون سا درہ پاکستان کے شہر پشاور کو افغانستان کے دارالحکومت کابل سے ملاتا ہے؟",
+          options: ["درہ بولان", "درہ خنجراب", "درہ خیبر", "درہ لواری"],
+          exp: "تاریخی درہ خیبر پشاور اور کابل کے درمیان ایک اہم تجارتی اور تاریخی گزرگاہ ہے۔"
+        },
+        answer: 2
+      },
+      {
+        id: 11, category: 'pak_studies', difficulty: 'hard',
+        en: {
+          q: "When was the Indus Waters Treaty signed between Pakistan and India?",
+          options: ["September 1960", "August 1958", "January 1966", "July 1972"],
+          exp: "The Indus Waters Treaty was brokered by the World Bank and signed in Karachi on 19 September 1960."
+        },
+        ur: {
+          q: "پاکستان اور بھارت کے درمیان سندھ طاس معاہدہ کب طے پایا؟",
+          options: ["ستمبر 1960", "اگست 1958", "جنوری 1966", "جولائی 1972"],
+          exp: "سندھ طاس معاہدہ عالمی بینک کی ثالثی میں 19 ستمبر 1960 کو کراچی میں دستخط ہوا۔"
+        },
+        answer: 0
+      },
+      {
+        id: 12, category: 'pak_studies', difficulty: 'hard',
+        en: {
+          q: "Who was the first woman Governor of the State Bank of Pakistan?",
+          options: ["Dr. Shamshad Akhtar", "Hina Rabbani Khar", "Maleeha Lodhi", "Sania Nishtar"],
+          exp: "Dr. Shamshad Akhtar served as the first female Governor of the State Bank of Pakistan (2006–2009)."
+        },
+        ur: {
+          q: "اسٹیٹ بینک آف پاکستان کی پہلی خاتون گورنر کون تھیں؟",
+          options: ["ڈاکٹر شمشاد اختر", "حنا ربانی کھر", "ملیحہ لودھی", "ثانیہ نشتر"],
+          exp: "ڈاکٹر شمشاد اختر 2006 سے 2009 تک اسٹیٹ بینک آف پاکستان کی پہلی خاتون گورنر رہیں۔"
+        },
+        answer: 0
+      },
+      {
+        id: 13, category: 'world_gk', difficulty: 'easy',
+        en: {
+          q: "Which is the largest continent on Earth by both area and population?",
+          options: ["Africa", "Asia", "Europe", "North America"],
+          exp: "Asia covers about 30% of Earth's land area and is home to over 4.7 billion people."
+        },
+        ur: {
+          q: "رقبے اور آبادی کے لحاظ سے دنیا کا سب سے بڑا براعظم کون سا ہے؟",
+          options: ["افریقہ", "ایشیا", "یورپ", "شمالی امریکہ"],
+          exp: "ایشیا زمین کے تقریباً 30 فیصد خشکی کے رقبے پر پھیلا ہوا ہے اور آبادی میں بھی سب سے بڑا ہے۔"
+        },
+        answer: 1
+      },
+      {
+        id: 14, category: 'world_gk', difficulty: 'easy',
+        en: {
+          q: "What is the currency of Japan?",
+          options: ["Yuan", "Won", "Yen", "Ringgit"],
+          exp: "The Japanese Yen (¥) is the official currency of Japan."
+        },
+        ur: {
+          q: "جاپان کی سرکاری کرنسی کیا ہے؟",
+          options: ["یوآن", "وون", "ین (Yen)", "رنگٹ"],
+          exp: "جاپانی ین (Yen) جاپان کی سرکاری کرنسی ہے۔"
+        },
+        answer: 2
+      },
+      {
+        id: 15, category: 'world_gk', difficulty: 'medium',
+        en: {
+          q: "Which strait separates Asia from North America?",
+          options: ["Strait of Hormuz", "Bering Strait", "Strait of Gibraltar", "Malacca Strait"],
+          exp: "The Bering Strait lies between Russia (Asia) and Alaska (North America)."
+        },
+        ur: {
+          q: "کون سی آبنائے براعظم ایشیا کو شمالی امریکہ سے الگ کرتی ہے؟",
+          options: ["آبنائے ہرمز", "آبنائے بیرنگ", "آبنائے جبل الطارق", "آبنائے ملاکا"],
+          exp: "آبنائے بیرنگ روس (ایشیا) اور الاسکا (شمالی امریکہ) کے درمیان واقع ہے۔"
+        },
+        answer: 1
+      },
+      {
+        id: 16, category: 'world_gk', difficulty: 'medium',
+        en: {
+          q: "Where is the headquarters of the United Nations (UN) located?",
+          options: ["Geneva", "New York", "Vienna", "The Hague"],
+          exp: "The main headquarters of the United Nations is located in New York City, USA."
+        },
+        ur: {
+          q: "اقوامِ متحدہ (UN) کا مرکزی ہیڈکوارٹر کس شہر میں واقع ہے؟",
+          options: ["جنیوا", "نیویارک", "ویانا", "دی ہیگ"],
+          exp: "اقوامِ متحدہ کا مرکزی دفتر امریکہ کے شہر نیویارک میں واقع ہے۔"
+        },
+        answer: 1
+      },
+      {
+        id: 17, category: 'world_gk', difficulty: 'hard',
+        en: {
+          q: "Which country is known as the 'Land of a Thousand Lakes'?",
+          options: ["Norway", "Canada", "Finland", "Sweden"],
+          exp: "Finland has over 187,000 lakes, earning it the title 'Land of a Thousand Lakes'."
+        },
+        ur: {
+          q: "کس ملک کو 'ہزار جھیلوں کی سرزمین' کہا جاتا ہے؟",
+          options: ["ناروے", "کینیڈا", "فن لینڈ", "سویڈن"],
+          exp: "فن لینڈ میں ایک لاکھ ستاسی ہزار سے زائد جھیلیں ہیں، اسی لیے اسے ہزار جھیلوں کی سرزمین کہا جاتا ہے۔"
+        },
+        answer: 2
+      },
+      {
+        id: 18, category: 'world_gk', difficulty: 'hard',
+        en: {
+          q: "Which river carries the largest volume of fresh water in the world?",
+          options: ["Nile River", "Amazon River", "Yangtze River", "Mississippi River"],
+          exp: "While the Nile is the longest, the Amazon River in South America discharges the greatest volume of water."
+        },
+        ur: {
+          q: "پانی کے حجم (مقدار) کے لحاظ سے دنیا کا سب سے بڑا دریا کون سا ہے؟",
+          options: ["دریائے نیل", "دریائے ایمیزون", "دریائے یانگتزی", "دریائے مسیسیپی"],
+          exp: "لمبائی میں دریائے نیل سب سے بڑا ہے جبکہ پانی کے بہاؤ اور مقدار میں ایمیزون دنیا کا سب سے بڑا دریا ہے۔"
+        },
+        answer: 1
+      },
+      {
+        id: 19, category: 'science', difficulty: 'easy',
+        en: {
+          q: "Which gas do plants absorb from the atmosphere during photosynthesis?",
+          options: ["Oxygen", "Nitrogen", "Carbon Dioxide", "Hydrogen"],
+          exp: "Plants use sunlight, water, and carbon dioxide to make food and release oxygen."
+        },
+        ur: {
+          q: "ضیائی تالیف (Photosynthesis) کے دوران پودے فضا سے کون سی گیس جذب کرتے ہیں؟",
+          options: ["آکسیجن", "نائٹروجن", "کاربن ڈائی آکسائیڈ", "ہائیڈروجن"],
+          exp: "پودے سورج کی روشنی، پانی اور کاربن ڈائی آکسائیڈ کی مدد سے خوراک بناتے ہیں اور آکسیجن خارج کرتے ہیں۔"
+        },
+        answer: 2
+      },
+      {
+        id: 20, category: 'science', difficulty: 'easy',
+        en: {
+          q: "Which planet in our solar system is known as the 'Red Planet'?",
+          options: ["Venus", "Mars", "Jupiter", "Saturn"],
+          exp: "Mars appears reddish due to iron oxide (rust) rich dust on its surface."
+        },
+        ur: {
+          q: "ہمارے نظامِ شمسی کے کس سیارے کو 'سرخ سیارہ' کہا جاتا ہے؟",
+          options: ["زہرہ (Venus)", "مریخ (Mars)", "مشتری (Jupiter)", "زحل (Saturn)"],
+          exp: "مریخ کی سطح پر آئرن آکسائیڈ کی کثرت کی وجہ سے یہ سرخ دکھائی دیتا ہے۔"
+        },
+        answer: 1
+      },
+      {
+        id: 21, category: 'science', difficulty: 'medium',
+        en: {
+          q: "Which vitamin is produced in the human skin when exposed to sunlight?",
+          options: ["Vitamin A", "Vitamin B12", "Vitamin C", "Vitamin D"],
+          exp: "Ultraviolet B (UVB) rays from sunlight trigger Vitamin D synthesis in the skin."
+        },
+        ur: {
+          q: "سورج کی روشنی پڑنے پر انسانی جلد میں کون سا وٹامن بنتا ہے؟",
+          options: ["وٹامن اے", "وٹامن بی 12", "وٹامن سی", "وٹامن ڈی"],
+          exp: "سورج کی شعاعیں انسانی جلد میں وٹامن ڈی پیدا کرنے میں مدد دیتی ہیں جو ہڈیوں کے لیے ضروری ہے۔"
+        },
+        answer: 3
+      },
+      {
+        id: 22, category: 'science', difficulty: 'medium',
+        en: {
+          q: "What is the chemical symbol for Gold?",
+          options: ["Go", "Gd", "Au", "Ag"],
+          exp: "Au comes from the Latin word for gold, 'Aurum'."
+        },
+        ur: {
+          q: "سونے (Gold) کی کیمیائی علامت کیا ہے؟",
+          options: ["Go", "Gd", "Au", "Ag"],
+          exp: "سونے کی علامت Au لاطینی لفظ 'Aurum' سے اخذ کی گئی ہے۔"
+        },
+        answer: 2
+      },
+      {
+        id: 23, category: 'science', difficulty: 'hard',
+        en: {
+          q: "Which part of the human brain controls balance, posture, and muscle coordination?",
+          options: ["Cerebrum", "Cerebellum", "Medulla", "Hypothalamus"],
+          exp: "The cerebellum at the back of the brain coordinates voluntary movements and balance."
+        },
+        ur: {
+          q: "انسانی دماغ کا کون سا حصہ جسمانی توازن اور پٹھوں کی ہم آہنگی کو کنٹرول کرتا ہے؟",
+          options: ["سیریبرم", "سیریبیلم (Cerebellum)", "میڈولا", "ہائپوتھیلمس"],
+          exp: "دماغ کے پچھلے حصے میں موجود سیریبیلم جسمانی توازن اور حرکات کو کنٹرول کرتا ہے۔"
+        },
+        answer: 1
+      },
+      {
+        id: 24, category: 'science', difficulty: 'hard',
+        en: {
+          q: "What is the approximate speed of light in a vacuum?",
+          options: ["300,000 km/s", "150,000 km/s", "30,000 km/s", "3,000 km/s"],
+          exp: "Light travels at approximately 299,792 kilometers per second (about 300,000 km/s) in a vacuum."
+        },
+        ur: {
+          q: "خلا (Vacuum) میں روشنی کی رفتار تقریباً کتنی ہوتی ہے؟",
+          options: ["300,000 کلومیٹر فی سیکنڈ", "150,000 کلومیٹر فی سیکنڈ", "30,000 کلومیٹر فی سیکنڈ", "3,000 کلومیٹر فی سیکنڈ"],
+          exp: "خلا میں روشنی تقریباً تین لاکھ کلومیٹر فی سیکنڈ کی رفتار سے سفر کرتی ہے۔"
+        },
+        answer: 0
+      },
+      {
+        id: 25, category: 'islamic_culture', difficulty: 'easy',
+        en: {
+          q: "How many Surahs (chapters) are there in the Holy Quran?",
+          options: ["110", "112", "114", "116"],
+          exp: "The Holy Quran consists of 114 Surahs and 30 Juz (Paras)."
+        },
+        ur: {
+          q: "قرآنِ مجید میں کل کتنی سورتیں ہیں؟",
+          options: ["110", "112", "114", "116"],
+          exp: "قرآنِ مجید میں کل 114 سورتیں اور 30 پارے ہیں۔"
+        },
+        answer: 2
+      },
+      {
+        id: 26, category: 'islamic_culture', difficulty: 'easy',
+        en: {
+          q: "In which Islamic month was the Holy Quran first revealed?",
+          options: ["Muharram", "Rajab", "Ramadan", "Shawwal"],
+          exp: "The revelation of the Holy Quran began on Laylat al-Qadr in the month of Ramadan."
+        },
+        ur: {
+          q: "قرآنِ مجید کا نزول کس اسلامی مہینے میں شروع ہوا؟",
+          options: ["محرم", "رجب", "رمضان المبارک", "شوال"],
+          exp: "قرآنِ مجید کا نزول ماہِ رمضان المبارک کی شبِ قدر میں شروع ہوا۔"
+        },
+        answer: 2
+      },
+      {
+        id: 27, category: 'islamic_culture', difficulty: 'medium',
+        en: {
+          q: "Which famous Sufi poet is buried in Bhit Shah, Sindh?",
+          options: ["Bulleh Shah", "Shah Abdul Latif Bhittai", "Sachal Sarmast", "Sultan Bahu"],
+          exp: "Shah Abdul Latif Bhittai, author of Shah Jo Risalo, rests in Bhit Shah, Matiari District."
+        },
+        ur: {
+          q: "سندھ کے شہر بھٹ شاہ میں کس عظیم صوفی شاعر کا مزار واقع ہے؟",
+          options: ["بلھے شاہ", "شاہ عبداللطیف بھٹائی", "سچل سرمست", "سلطان باہو"],
+          exp: "شاہ جو رسالو کے خالق حضرت شاہ عبداللطیف بھٹائی کا مزار بھٹ شاہ (ضلع مٹیاری) میں ہے۔"
+        },
+        answer: 1
+      },
+      {
+        id: 28, category: 'islamic_culture', difficulty: 'medium',
+        en: {
+          q: "Which Surah of the Holy Quran is known as the 'Heart of the Quran'?",
+          options: ["Surah Al-Fatiha", "Surah Al-Baqarah", "Surah Yaseen", "Surah Al-Mulk"],
+          exp: "Surah Yaseen (Chapter 36) is widely referred to in Hadith traditions as the Heart of the Quran."
+        },
+        ur: {
+          q: "قرآنِ مجید کی کس سورت کو 'قرآن کا دل' کہا جاتا ہے؟",
+          options: ["سورۃ الفاتحہ", "سورۃ البقرہ", "سورۃ یٰسین", "سورۃ الملک"],
+          exp: "سورۃ یٰسین کو احادیثِ مبارکہ میں قرآنِ مجید کا دل قرار دیا گیا ہے۔"
+        },
+        answer: 2
+      },
+      {
+        id: 29, category: 'islamic_culture', difficulty: 'hard',
+        en: {
+          q: "Which ancient archaeological site in Sindh is a UNESCO World Heritage Site of the Indus Valley Civilization?",
+          options: ["Taxila", "Mohenjo-daro", "Harappa", "Mehrgarh"],
+          exp: "Mohenjo-daro near Larkana was designated a UNESCO World Heritage Site in 1980."
+        },
+        ur: {
+          q: "سندھ میں وادیٔ سندھ کی تہذیب کا کون سا قدیم آثارِ قدیمہ یونیسکو کے عالمی ورثے میں شامل ہے؟",
+          options: ["ٹیکسلا", "موئن جو دڑو", "ہڑپہ", "مہر گڑھ"],
+          exp: "لاڑکانہ کے قریب واقع موئن جو دڑو کو 1980 میں یونیسکو کے عالمی ثقافتی ورثے میں شامل کیا گیا۔"
+        },
+        answer: 1
+      },
+      {
+        id: 30, category: 'islamic_culture', difficulty: 'hard',
+        en: {
+          q: "In which Hijri year did the Migration (Hijrah) from Makkah to Madinah take place?",
+          options: ["610 CE", "622 CE", "630 CE", "632 CE"],
+          exp: "The Hijrah occurred in 622 CE, marking Year 1 of the Islamic Hijri calendar."
+        },
+        ur: {
+          q: "مکہ مکرمہ سے مدینہ منورہ کی طرف ہجرت کس عیسوی سال میں ہوئی؟",
+          options: ["610 عیسوی", "622 عیسوی", "630 عیسوی", "632 عیسوی"],
+          exp: "ہجرتِ مدینہ 622 عیسوی میں ہوئی، جہاں سے اسلامی ہجری تقویم کا آغاز ہوا۔"
+        },
+        answer: 1
+      }
+    ];
+
+    const CATEGORIES = [
+      { id: 'all', icon: '🌟', en: 'All Mix Arena', ur: 'مکس جنرل نالج', descEn: 'All topics combined', descUr: 'تمام موضوعات کا مجموعہ' },
+      { id: 'current_affairs', icon: '📰', en: 'Pakistan Current Affairs', ur: 'پاکستان کرنٹ افیئرز', descEn: '2024–2026 Events & Economy', descUr: 'حالیہ واقعات، کھیل اور معیشت' },
+      { id: 'pak_studies', icon: '🇵🇰', en: 'Pakistan Studies', ur: 'مطالعہ پاکستان', descEn: 'History, Geography & Heroes', descUr: 'تاریخ، جغرافیہ اور قومی ہیروز' },
+      { id: 'world_gk', icon: '🌍', en: 'World General Knowledge', ur: 'عالمی معلوماتِ عامہ', descEn: 'Capitals, Rivers & Organizations', descUr: 'دارالحکومت، دریا اور عالمی ادارے' },
+      { id: 'science', icon: '🔬', en: 'Everyday Science', ur: 'روزمرہ سائنس', descEn: 'Space, Human Body & Nature', descUr: 'خلا، انسانی جسم اور فطرت' },
+      { id: 'islamic_culture', icon: '🕌', en: 'Islamic & Culture', ur: 'اسلامیات و ثقافت', descEn: 'Quran, History & Heritage', descUr: 'اسلامی تاریخ اور پاکستانی ثقافت' }
+    ];
+
+    const STORAGE_KEY = 'zahanat_arena_v1';
+
+    const defaultLeaderboard = {
+      easy: {
+        daily: [
+          { name: 'Ayesha Siddiqui', city: 'Lahore', provider: 'Google', score: 480 },
+          { name: 'Hamza Tariq', city: 'Karachi', provider: 'Facebook', score: 440 },
+          { name: 'Zainab Baloch', city: 'Quetta', provider: 'Google', score: 390 },
+          { name: 'Bilal Ahmed', city: 'Sukkur', provider: 'Google', score: 350 }
+        ],
+        weekly: [
+          { name: 'Usman Ghani', city: 'Islamabad', provider: 'Google', score: 2450 },
+          { name: 'Ayesha Siddiqui', city: 'Lahore', provider: 'Google', score: 2180 },
+          { name: 'Fatima Noor', city: 'Multan', provider: 'Facebook', score: 1920 },
+          { name: 'Kamran Soomro', city: 'Hyderabad', provider: 'Google', score: 1740 }
+        ]
+      },
+      medium: {
+        daily: [
+          { name: 'Daniyal Raza', city: 'Rawalpindi', provider: 'Google', score: 620 },
+          { name: 'Sana Mir', city: 'Peshawar', provider: 'Facebook', score: 560 },
+          { name: 'Haris Mahmood', city: 'Faisalabad', provider: 'Google', score: 510 }
+        ],
+        weekly: [
+          { name: 'Sana Mir', city: 'Peshawar', provider: 'Facebook', score: 3120 },
+          { name: 'Daniyal Raza', city: 'Rawalpindi', provider: 'Google', score: 2890 },
+          { name: 'Mahnoor Ali', city: 'Karachi', provider: 'Google', score: 2640 }
+        ]
+      },
+      hard: {
+        daily: [
+          { name: 'Dr. Talha Khan', city: 'Islamabad', provider: 'Google', score: 850 },
+          { name: 'Hira Javed', city: 'Lahore', provider: 'Google', score: 780 },
+          { name: 'Asadullah Shah', city: 'Larkana', provider: 'Facebook', score: 710 }
+        ],
+        weekly: [
+          { name: 'Dr. Talha Khan', city: 'Islamabad', provider: 'Google', score: 4290 },
+          { name: 'Hira Javed', city: 'Lahore', provider: 'Google', score: 3950 },
+          { name: 'Junaid Jamshed', city: 'Karachi', provider: 'Facebook', score: 3600 }
+        ]
+      }
+    };
+
+    const defaultLiveEvent = {
+      isLive: true,
+      titleEn: "Friday Mega Knowledge Show",
+      titleUr: "جمعہ میگا ذہانت مقابلہ",
+      prizePool: "Rs. 5,000 EasyPaisa / JazzCash",
+      currentQuestionIndex: 0,
+      questions: [
+        {
+          qEn: "Which Pakistani city is famous as the 'City of Eagles'?",
+          qUr: "پاکستان کا کون سا شہر 'شاہینوں کا شہر' کہلاتا ہے؟",
+          optionsEn: ["Sargodha", "Sialkot", "Multan", "Bahawalpur"],
+          optionsUr: ["سرگودھا", "سیالکوٹ", "ملتان", "بہاولپور"],
+          answer: 0
+        },
+        {
+          qEn: "What is the national tree of Pakistan?",
+          qUr: "پاکستان کا قومی درخت کون سا ہے؟",
+          optionsEn: ["Neem", "Deodar (Cedrus deodara)", "Banyan", "Peepal"],
+          optionsUr: ["نیم", "دیودار", "برگد", "پیپل"],
+          answer: 1
+        }
+      ],
+      participants: [
+        { name: "Ali Raza", city: "Lahore", score: 200, prize: "" },
+        { name: "Kiran Fatima", city: "Karachi", score: 200, prize: "" },
+        { name: "Saad Memon", city: "Hyderabad", score: 100, prize: "" }
+      ]
+    };
+
+    let state = {
+      lang: 'en',
+      user: null,
+      tab: 'home',
+      selectedDifficulty: 'easy',
+      lbMode: 'easy',
+      lbPeriod: 'daily',
+      quiz: null,
+      leaderboard: defaultLeaderboard,
+      liveEvent: defaultLiveEvent,
+      livePlayerJoined: false,
+      livePlayerAnswered: null,
+      livePlayerScore: 0,
+      adminUnlocked: false
+    };
+
+    function loadState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (saved) {
+          state = { ...state, ...saved, quiz: null };
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        const toSave = {
+          lang: state.lang,
+          user: state.user,
+          selectedDifficulty: state.selectedDifficulty,
+          leaderboard: state.leaderboard,
+          liveEvent: state.liveEvent
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
+      } catch (e) {}
+    }
+
+    loadState();
+
+    let timerInterval = null;
+
+    function getTimeForDifficulty(diff) {
+      return diff === 'easy' ? 25 : 20;
+    }
+
+    function getPointsForDifficulty(diff) {
+      if (diff === 'easy') return 100;
+      if (diff === 'medium') return 150;
+      return 200;
+    }
+
+    function startQuiz(categoryId) {
+      let pool = QUESTION_BANK.filter(q =>
+        (categoryId === 'all' || q.category === categoryId) &&
+        q.difficulty === state.selectedDifficulty
+      );
+      if (pool.length === 0) {
+        pool = QUESTION_BANK.filter(q => q.difficulty === state.selectedDifficulty);
+      }
+      pool = [...pool].sort(() => Math.random() - 0.5).slice(0, 5);
+
+      const timeLimit = getTimeForDifficulty(state.selectedDifficulty);
+      state.quiz = {
+        categoryId,
+        difficulty: state.selectedDifficulty,
+        questions: pool,
+        index: 0,
+        score: 0,
+        correctCount: 0,
+        timeLeft: timeLimit,
+        selectedOption: null,
+        isAnswered: false,
+        hiddenOptions: [],
+        lifelines: { fiftyFifty: true, extraTime: true, skip: true },
+        finished: false
+      };
+      render();
+      startQuestionTimer();
+    }
+
+    function startQuestionTimer() {
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (!state.quiz || state.quiz.isAnswered || state.quiz.finished) {
+          clearInterval(timerInterval);
+          return;
+        }
+        state.quiz.timeLeft -= 1;
+        if (state.quiz.timeLeft <= 0) {
+          state.quiz.timeLeft = 0;
+          state.quiz.isAnswered = true;
+          state.quiz.selectedOption = -1;
+          clearInterval(timerInterval);
+        }
+        render();
+      }, 1000);
+    }
+
+    function selectAnswer(idx) {
+      if (!state.quiz || state.quiz.isAnswered) return;
+      clearInterval(timerInterval);
+      const q = state.quiz.questions[state.quiz.index];
+      state.quiz.isAnswered = true;
+      state.quiz.selectedOption = idx;
+
+      if (idx === q.answer) {
+        const base = getPointsForDifficulty(state.quiz.difficulty);
+        const speedBonus = state.quiz.timeLeft * 2;
+        state.quiz.score += base + speedBonus;
+        state.quiz.correctCount += 1;
+      }
+      render();
+    }
+
+    function useFiftyFifty() {
+      if (!state.quiz || !state.quiz.lifelines.fiftyFifty || state.quiz.isAnswered) return;
+      const q = state.quiz.questions[state.quiz.index];
+      const wrongIndices = [0, 1, 2, 3].filter(i => i !== q.answer);
+      const shuffledWrong = wrongIndices.sort(() => Math.random() - 0.5).slice(0, 2);
+      state.quiz.hiddenOptions = shuffledWrong;
+      state.quiz.lifelines.fiftyFifty = false;
+      render();
+    }
+
+    function useExtraTime() {
+      if (!state.quiz || !state.quiz.lifelines.extraTime || state.quiz.isAnswered) return;
+      state.quiz.timeLeft += 15;
+      state.quiz.lifelines.extraTime = false;
+      render();
+    }
+
+    function useSkip() {
+      if (!state.quiz || !state.quiz.lifelines.skip || state.quiz.isAnswered) return;
+      state.quiz.lifelines.skip = false;
+      nextQuestion();
+    }
+
+    function nextQuestion() {
+      if (!state.quiz) return;
+      if (state.quiz.index + 1 >= state.quiz.questions.length) {
+        finishQuiz();
+      } else {
+        state.quiz.index += 1;
+        state.quiz.timeLeft = getTimeForDifficulty(state.quiz.difficulty);
+        state.quiz.selectedOption = null;
+        state.quiz.isAnswered = false;
+        state.quiz.hiddenOptions = [];
+        render();
+        startQuestionTimer();
+      }
+    }
+
+    function finishQuiz() {
+      clearInterval(timerInterval);
+      state.quiz.finished = true;
+
+      if (state.user && state.quiz.score > 0) {
+        state.user.totalScore = (state.user.totalScore || 0) + state.quiz.score;
+        state.user.quizzesPlayed = (state.user.quizzesPlayed || 0) + 1;
+
+        const diff = state.quiz.difficulty;
+        ['daily', 'weekly'].forEach(period => {
+          const list = state.leaderboard[diff][period];
+          const existing = list.find(item => item.name === state.user.name);
+          if (existing) {
+            existing.score += state.quiz.score;
+          } else {
+            list.push({
+              name: state.user.name,
+              city: state.user.city,
+              provider: state.user.provider,
+              score: state.quiz.score
+            });
+          }
+          list.sort((a, b) => b.score - a.score);
+        });
+        saveState();
+      }
+      render();
+    }
+
+    function exitQuiz() {
+      clearInterval(timerInterval);
+      state.quiz = null;
+      render();
+    }
+
+    let authProviderPending = null;
+
+    function openAuthForm(provider) {
+      authProviderPending = provider;
+      render();
+    }
+
+    function completeAuth(e) {
+      e.preventDefault();
+      const name = document.getElementById('authName').value.trim();
+      const city = document.getElementById('authCity').value.trim() || 'Pakistan';
+      if (!name) return;
+      state.user = {
+        name,
+        city,
+        provider: authProviderPending || 'Google',
+        totalScore: 0,
+        quizzesPlayed: 0
+      };
+      authProviderPending = null;
+      saveState();
+      render();
+    }
+
+    function logoutUser() {
+      state.user = null;
+      state.adminUnlocked = false;
+      saveState();
+      render();
+    }
+
+    function unlockAdmin() {
+      const pin = document.getElementById('adminPinInput').value.trim();
+      if (pin === '7860') {
+        state.adminUnlocked = true;
+        render();
+      } else {
+        alert(state.lang === 'en' ? 'Wrong Admin PIN! Default demo PIN is 7860' : 'غلط ایڈمن پن! ڈیمو پن 7860 ہے');
+      }
+    }
+
+    function toggleLiveStatus() {
+      state.liveEvent.isLive = !state.liveEvent.isLive;
+      saveState();
+      render();
+    }
+
+    function adminPushNewQuestion(e) {
+      e.preventDefault();
+      const qEn = document.getElementById('admQEn').value.trim();
+      const qUr = document.getElementById('admQUr').value.trim() || qEn;
+      const o0 = document.getElementById('admOpt0').value.trim();
+      const o1 = document.getElementById('admOpt1').value.trim();
+      const o2 = document.getElementById('admOpt2').value.trim();
+      const o3 = document.getElementById('admOpt3').value.trim();
+      const ans = parseInt(document.getElementById('admAns').value, 10);
+
+      if (!qEn || !o0 || !o1 || !o2 || !o3) return;
+
+      state.liveEvent.questions.push({
+        qEn,
+        qUr,
+        optionsEn: [o0, o1, o2, o3],
+        optionsUr: [o0, o1, o2, o3],
+        answer: ans
+      });
+      state.liveEvent.currentQuestionIndex = state.liveEvent.questions.length - 1;
+      state.livePlayerAnswered = null;
+      saveState();
+      render();
+    }
+
+    function adminSetQuestionIndex(idx) {
+      state.liveEvent.currentQuestionIndex = idx;
+      state.livePlayerAnswered = null;
+      saveState();
+      render();
+    }
+
+    function adminAwardPrize(participantIdx) {
+      const prizeText = prompt(
+        state.lang === 'en' ? 'Enter Prize (e.g. Rs. 1,000 EasyPaisa):' : 'انعام لکھیں (مثلاً 1,000 روپے ایزی پیسہ):',
+        'Rs. 1,000 EasyPaisa'
+      );
+      if (prizeText) {
+        state.liveEvent.participants[participantIdx].prize = prizeText;
+        saveState();
+        render();
+      }
+    }
+
+    function joinLiveShow() {
+      state.livePlayerJoined = true;
+      const exists = state.liveEvent.participants.find(p => p.name === state.user.name);
+      if (!exists) {
+        state.liveEvent.participants.unshift({
+          name: state.user.name,
+          city: state.user.city,
+          score: 0,
+          prize: ''
+        });
+        saveState();
+      }
+      render();
+    }
+
+    function answerLiveQuestion(optIdx) {
+      if (state.livePlayerAnswered !== null) return;
+      state.livePlayerAnswered = optIdx;
+      const q = state.liveEvent.questions[state.liveEvent.currentQuestionIndex];
+      if (optIdx === q.answer) {
+        state.livePlayerScore += 100;
+        const p = state.liveEvent.participants.find(item => item.name === state.user.name);
+        if (p) p.score += 100;
+        state.liveEvent.participants.sort((a, b) => b.score - a.score);
+        saveState();
+      }
+      render();
+    }
+
+    function render() {
+      const app = document.getElementById('app');
+      const isUr = state.lang === 'ur';
+
+      if (!state.user) {
+        app.innerHTML = `
+          <div class="flex-1 flex flex-col justify-between p-6 emerald-gradient text-white relative overflow-hidden">
+            <div class="flex justify-between items-center z-10">
+              <div class="flex items-center gap-2">
+                <div class="w-10 h-10 rounded-xl gold-gradient flex items-center justify-center text-xl font-extrabold shadow-lg border border-amber-200">Z</div>
+                <div>
+                  <h1 class="font-extrabold text-lg tracking-tight leading-none">ZahanatArena</h1>
+                  <span class="text-xs text-amber-300 urdu-text">ذہانت ایرینا</span>
+                </div>
+              </div>
+              <button onclick="state.lang = state.lang === 'en' ? 'ur' : 'en'; render();"
+                class="px-3 py-1.5 rounded-full bg-white/15 border border-amber-300/40 text-xs font-bold text-amber-200 backdrop-blur-sm">
+                ${isUr ? 'English' : 'اردو'}
+              </button>
+            </div>
+
+            <div class="my-auto text-center z-10 py-6">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs font-semibold mb-4">
+                <span>🏆</span>
+                <span>${isUr ? 'پاکستان کی نمبر 1 ٹریویا ایپ' : "Pakistan's #1 Bilingual Trivia Arena"}</span>
+              </div>
+              <h2 class="text-3xl font-extrabold mb-3 leading-tight ${isUr ? 'urdu-text text-2xl' : ''}">
+                ${isUr ? 'اپنے علم کو آزمائیں اور روزانہ انعامات جیتیں!' : 'Test Your Knowledge & Win Daily Glory!'}
+              </h2>
+              <p class="text-emerald-100 text-sm max-w-xs mx-auto ${isUr ? 'urdu-text' : ''}">
+                ${isUr
+                  ? 'جنرل نالج، پاکستان کرنٹ افیئرز اور سائنس کے دلچسپ مقابلوں میں حصہ لیں۔'
+                  : 'Offline General Knowledge, Pakistan Current Affairs, Daily Leaderboards & Live Trivia Shows.'}
+              </p>
+
+              ${!authProviderPending ? `
+                <div class="mt-8 space-y-3">
+                  <button onclick="openAuthForm('Google')"
+                    class="w-full py-3.5 px-5 rounded-2xl bg-white text-slate-800 font-bold text-sm shadow-xl flex items-center justify-center gap-3 active:scale-95 transition">
+                    <span class="w-6 h-6 rounded-full bg-red-500 text-white flex items-center justify-center font-extrabold text-xs">G</span>
+                    <span>${isUr ? 'گوگل (Google) سے سائن اپ کریں' : 'Continue with Google'}</span>
+                  </button>
+
+                  <button onclick="openAuthForm('Facebook')"
+                    class="w-full py-3.5 px-5 rounded-2xl bg-[#1877F2] text-white font-bold text-sm shadow-xl flex items-center justify-center gap-3 active:scale-95 transition border border-blue-400/30">
+                    <span class="w-6 h-6 rounded-full bg-white text-[#1877F2] flex items-center justify-center font-extrabold text-sm">f</span>
+                    <span>${isUr ? 'فیس بک (Facebook) سے سائن اپ کریں' : 'Continue with Facebook'}</span>
+                  </button>
+                </div>
+              ` : `
+                <form onsubmit="completeAuth(event)" class="mt-6 bg-white text-slate-800 p-5 rounded-2xl shadow-2xl text-left border-2 border-amber-400">
+                  <div class="flex items-center justify-between mb-3">
+                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">
+                      ${authProviderPending} ${isUr ? 'اکاؤنٹ سیٹ اپ' : 'Account Setup'}
+                    </span>
+                    <button type="button" onclick="authProviderPending=null; render();" class="text-xs text-slate-400">✕</button>
+                  </div>
+                  <label class="block text-xs font-bold text-slate-600 mb-1">${isUr ? 'آپ کا پورا نام' : 'Your Full Name'}</label>
+                  <input id="authName" type="text" required placeholder="e.g. Wajid Ali"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm mb-3 focus:outline-none focus:border-emerald-600" />
+                  <label class="block text-xs font-bold text-slate-600 mb-1">${isUr ? 'آپ کا شہر' : 'Your City'}</label>
+                  <input id="authCity" type="text" placeholder="e.g. Shikarpur / Karachi / Lahore"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm mb-4 focus:outline-none focus:border-emerald-600" />
+                  <button type="submit" class="w-full py-3 rounded-xl gold-gradient text-white font-bold text-sm shadow-md">
+                    ${isUr ? 'ایرینا میں داخل ہوں ←' : 'Enter ZahanatArena →'}
+                  </button>
+                </form>
+              `}
+            </div>
+
+            <div class="text-center text-[11px] text-emerald-200/80 z-10">
+              100% Offline Question Bank • English & اردو • Live Shows
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (state.quiz) {
+        if (state.quiz.finished) {
+          const accuracy = Math.round((state.quiz.correctCount / state.quiz.questions.length) * 100);
+          app.innerHTML = `
+            <div class="flex-1 flex flex-col justify-between p-6 emerald-gradient text-white text-center">
+              <div class="pt-4">
+                <div class="w-20 h-20 mx-auto rounded-full gold-gradient flex items-center justify-center text-4xl shadow-xl border-4 border-amber-200 mb-4">
+                  🏆
+                </div>
+                <h2 class="text-2xl font-extrabold ${isUr ? 'urdu-text' : ''}">
+                  ${isUr ? 'کوئز مکمل ہو گیا!' : 'Quiz Completed!'}
+                </h2>
+                <p class="text-emerald-200 text-xs uppercase tracking-widest mt-1 font-bold">
+                  ${state.quiz.difficulty} MODE
+                </p>
+              </div>
+
+              <div class="glass-card text-slate-800 rounded-3xl p-6 my-6 border-2 border-amber-400">
+                <div class="text-xs font-bold text-slate-400 uppercase">${isUr ? 'آپ کا اسکور' : 'Total Points Earned'}</div>
+                <div class="text-5xl font-extrabold text-emerald-700 my-2">+${state.quiz.score}</div>
+                <div class="grid grid-cols-2 gap-3 mt-4 pt-4 border-t border-slate-100">
+                  <div class="bg-emerald-50 p-3 rounded-2xl">
+                    <div class="text-lg font-extrabold text-emerald-800">${state.quiz.correctCount}/${state.quiz.questions.length}</div>
+                    <div class="text-[11px] text-emerald-600 font-semibold">${isUr ? 'درست جوابات' : 'Correct Answers'}</div>
+                  </div>
+                  <div class="bg-amber-50 p-3 rounded-2xl">
+                    <div class="text-lg font-extrabold text-amber-700">${accuracy}%</div>
+                    <div class="text-[11px] text-amber-600 font-semibold">${isUr ? 'درستگی' : 'Accuracy'}</div>
+                  </div>
+                </div>
+                <p class="text-xs text-emerald-700 font-semibold mt-4">
+                  ${isUr ? 'آپ کا اسکور ڈیلی اور ویکلی لیڈر بورڈ میں شامل کر دیا گیا ہے!' : 'Score synced to Daily & Weekly Leaderboards!'}
+                </p>
+              </div>
+
+              <div class="space-y-2.5">
+                <button onclick="startQuiz('${state.quiz.categoryId}')"
+                  class="w-full py-3.5 rounded-2xl gold-gradient text-white font-bold text-sm shadow-lg">
+                  ${isUr ? 'دوبارہ کھیلیں' : 'Play Again'}
+                </button>
+                <button onclick="exitQuiz()"
+                  class="w-full py-3 rounded-2xl bg-white/15 text-white font-bold text-sm">
+                  ${isUr ? 'ہوم اسکرین پر جائیں' : 'Back to Home'}
+                </button>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        const qObj = state.quiz.questions[state.quiz.index];
+        const qData = isUr ? qObj.ur : qObj.en;
+        const maxTime = getTimeForDifficulty(state.quiz.difficulty);
+        const timerPct = Math.min(100, Math.round((state.quiz.timeLeft / maxTime) * 100));
+
+        app.innerHTML = `
+          <div class="flex-1 flex flex-col bg-[#f8faf9]">
+            <div class="emerald-gradient text-white p-4 pb-5 rounded-b-3xl shadow-md">
+              <div class="flex items-center justify-between mb-3">
+                <button onclick="exitQuiz()" class="px-3 py-1 rounded-full bg-white/15 text-xs font-bold">
+                  ✕ ${isUr ? 'باہر نکلیں' : 'Quit'}
+                </button>
+                <span class="px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs font-bold uppercase">
+                  ${state.quiz.difficulty} • Q ${state.quiz.index + 1}/${state.quiz.questions.length}
+                </span>
+                <button onclick="state.lang = state.lang === 'en' ? 'ur' : 'en'; render();"
+                  class="px-3 py-1 rounded-full bg-white/15 text-xs font-bold text-amber-200">
+                  ${isUr ? 'EN' : 'اردو'}
+                </button>
+              </div>
+
+              <div class="flex items-center gap-3">
+                <div class="flex-1 h-2.5 bg-emerald-950/50 rounded-full overflow-hidden">
+                  <div class="h-full transition-all duration-500 ${state.quiz.timeLeft <= 5 ? 'bg-red-400' : 'bg-amber-400'}"
+                       style="width: ${timerPct}%"></div>
+                </div>
+                <div class="w-11 text-right font-extrabold text-sm ${state.quiz.timeLeft <= 5 ? 'text-red-300' : 'text-amber-300'}">
+                  ${state.quiz.timeLeft}s
+                </div>
+              </div>
+            </div>
+
+            <div class="p-4 flex-1 overflow-y-auto space-y-4">
+              <div class="glass-card rounded-2xl p-5 border-t-4 border-t-amber-500">
+                <div class="flex justify-between items-center text-xs text-slate-400 font-bold mb-2">
+                  <span>${isUr ? 'اسکور' : 'SCORE'}: <strong class="text-emerald-700">${state.quiz.score}</strong></span>
+                  <span class="text-emerald-600">● OFFLINE READY</span>
+                </div>
+                <h3 class="text-base font-bold text-slate-800 leading-relaxed ${isUr ? 'urdu-text text-right text-lg' : ''}">
+                  ${qData.q}
+                </h3>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2">
+                <button onclick="useFiftyFifty()" ${!state.quiz.lifelines.fiftyFifty || state.quiz.isAnswered ? 'disabled' : ''}
+                  class="py-2 px-2 rounded-xl border text-xs font-bold flex items-center justify-center gap-1 transition
+                  ${state.quiz.lifelines.fiftyFifty && !state.quiz.isAnswered
+                    ? 'bg-amber-50 border-amber-300 text-amber-800 shadow-sm active:scale-95'
+                    : 'bg-slate-100 border-slate-200 text-slate-400 opacity-50'}">
+                  <span>🌗</span> <span>50-50</span>
+                </button>
+
+                <button onclick="useExtraTime()" ${!state.quiz.lifelines.extraTime || state.quiz.isAnswered ? 'disabled' : ''}
+                  class="py-2 px-2 rounded-xl border text-xs font-bold flex items-center justify-center gap-1 transition
+                  ${state.quiz.lifelines.extraTime && !state.quiz.isAnswered
+                    ? 'bg-emerald-50 border-emerald-300 text-emerald-800 shadow-sm active:scale-95'
+                    : 'bg-slate-100 border-slate-200 text-slate-400 opacity-50'}">
+                  <span>⏳</span> <span>+15s</span>
+                </button>
+
+                <button onclick="useSkip()" ${!state.quiz.lifelines.skip || state.quiz.isAnswered ? 'disabled' : ''}
+                  class="py-2 px-2 rounded-xl border text-xs font-bold flex items-center justify-center gap-1 transition
+                  ${state.quiz.lifelines.skip && !state.quiz.isAnswered
+                    ? 'bg-amber-50 border-amber-300 text-amber-800 shadow-sm active:scale-95'
+                    : 'bg-slate-100 border-slate-200 text-slate-400 opacity-50'}">
+                  <span>⏭️</span> <span>${isUr ? 'اسکپ' : 'Skip'}</span>
+                </button>
+              </div>
+
+              <div class="space-y-2.5">
+                ${qData.options.map((opt, idx) => {
+                  const isHidden = state.quiz.hiddenOptions.includes(idx);
+                  if (isHidden) {
+                    return `<div class="p-3.5 rounded-2xl border border-dashed border-slate-200 text-slate-300 text-xs text-center">—</div>`;
+                  }
+                  let btnStyle = 'bg-white border-slate-200 text-slate-800 hover:border-emerald-500';
+                  let badge = String.fromCharCode(65 + idx);
+                  if (state.quiz.isAnswered) {
+                    if (idx === qObj.answer) {
+                      btnStyle = 'bg-emerald-600 border-emerald-700 text-white shadow-md';
+                      badge = '✓';
+                    } else if (idx === state.quiz.selectedOption) {
+                      btnStyle = 'bg-red-500 border-red-600 text-white';
+                      badge = '✕';
+                    } else {
+                      btnStyle = 'bg-white/60 border-slate-200 text-slate-400';
+                    }
+                  }
+                  return `
+                    <button onclick="selectAnswer(${idx})" ${state.quiz.isAnswered ? 'disabled' : ''}
+                      class="w-full p-3.5 rounded-2xl border-2 font-semibold text-sm flex items-center gap-3 transition text-left ${btnStyle} ${isUr ? 'flex-row-reverse text-right urdu-text' : ''}">
+                      <span class="w-7 h-7 rounded-lg bg-amber-100 text-amber-900 font-extrabold text-xs flex items-center justify-center shrink-0">
+                        ${badge}
+                      </span>
+                      <span class="flex-1">${opt}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+
+              ${state.quiz.isAnswered ? `
+                <div class="p-4 rounded-2xl bg-amber-50 border border-amber-300 text-slate-800 shadow-sm">
+                  <div class="flex items-center gap-1.5 text-xs font-extrabold text-amber-800 uppercase mb-1">
+                    <span>💡</span>
+                    <span>${isUr ? 'وضاحت (Explanation)' : 'Explanation'}</span>
+                  </div>
+                  <p class="text-xs text-slate-700 leading-relaxed ${isUr ? 'urdu-text text-right text-sm' : ''}">
+                    ${qData.exp}
+                  </p>
+                  <button onclick="nextQuestion()"
+                    class="mt-3 w-full py-3 rounded-xl emerald-gradient text-white font-bold text-sm shadow">
+                    ${state.quiz.index + 1 >= state.quiz.questions.length
+                      ? (isUr ? 'نتیجہ دیکھیں 🏆' : 'See Final Results 🏆')
+                      : (isUr ? 'اگلا سوال ←' : 'Next Question →')}
+                  </button>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      let mainContent = '';
+
+      if (state.tab === 'home') {
+        mainContent = `
+          <div class="p-4 space-y-5 pb-24">
+            <div onclick="state.tab='live'; render();"
+              class="rounded-2xl p-4 emerald-gradient text-white shadow-lg border border-amber-400/50 relative overflow-hidden cursor-pointer live-pulse">
+              <div class="flex items-center justify-between">
+                <div>
+                  <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-red-500 text-white text-[10px] font-extrabold uppercase tracking-wider mb-1.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-white animate-ping"></span>
+                    ${state.liveEvent.isLive ? (isUr ? 'لائیو مقابلہ جاری ہے' : 'LIVE TRIVIA SHOW') : (isUr ? 'اگلا لائیو شو' : 'UPCOMING LIVE SHOW')}
+                  </div>
+                  <h3 class="font-extrabold text-base ${isUr ? 'urdu-text' : ''}">
+                    ${isUr ? state.liveEvent.titleUr : state.liveEvent.titleEn}
+                  </h3>
+                  <p class="text-xs text-amber-200 font-semibold mt-0.5">
+                    🎁 ${state.liveEvent.prizePool}
+                  </p>
+                </div>
+                <div class="px-3.5 py-2 rounded-xl gold-gradient text-white font-extrabold text-xs shadow">
+                  ${isUr ? 'شامل ہوں' : 'Join Now'}
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">
+                  ${isUr ? 'مشکل کا درجہ منتخب کریں' : 'Select Difficulty Mode'}
+                </h2>
+                <span class="text-[11px] font-bold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">
+                  ⏱️ ${state.selectedDifficulty === 'easy' ? '25s' : '20s'} / Q
+                </span>
+              </div>
+              <div class="grid grid-cols-3 gap-2 bg-white p-1.5 rounded-2xl border border-slate-200 shadow-sm">
+                ${[
+                  { id: 'easy', en: 'Easy', ur: 'آسان', time: '25s' },
+                  { id: 'medium', en: 'Medium', ur: 'درمیانہ', time: '20s' },
+                  { id: 'hard', en: 'Hard', ur: 'مشکل', time: '20s' }
+                ].map(m => `
+                  <button onclick="state.selectedDifficulty='${m.id}'; saveState(); render();"
+                    class="py-2.5 px-2 rounded-xl text-xs font-extrabold transition flex flex-col items-center
+                    ${state.selectedDifficulty === m.id
+                      ? 'emerald-gradient text-white shadow'
+                      : 'text-slate-600 hover:bg-slate-50'}">
+                    <span>${isUr ? m.ur : m.en}</span>
+                    <span class="text-[10px] font-medium ${state.selectedDifficulty === m.id ? 'text-amber-200' : 'text-slate-400'}">${m.time}</span>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-2.5">
+                <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">
+                  ${isUr ? 'موضوع منتخب کریں (آف لائن)' : 'Choose Category (Offline)'}
+                </h2>
+                <span class="text-[11px] text-amber-700 font-bold">30 MCQs Built-in</span>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                ${CATEGORIES.map(cat => `
+                  <button onclick="startQuiz('${cat.id}')"
+                    class="glass-card p-4 rounded-2xl text-left flex flex-col justify-between hover:border-amber-500 active:scale-95 transition">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-xl mb-3">
+                      ${cat.icon}
+                    </div>
+                    <div>
+                      <h3 class="font-extrabold text-sm text-slate-800 leading-snug ${isUr ? 'urdu-text text-right' : ''}">
+                        ${isUr ? cat.ur : cat.en}
+                      </h3>
+                      <p class="text-[11px] text-slate-500 mt-1 ${isUr ? 'urdu-text text-right' : ''}">
+                        ${isUr ? cat.descUr : cat.descEn}
+                      </p>
+                    </div>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (state.tab === 'leaderboard') {
+        const list = state.leaderboard[state.lbMode][state.lbPeriod] || [];
+        mainContent = `
+          <div class="p-4 space-y-4 pb-24">
+            <div class="glass-card p-4 rounded-2xl">
+              <h2 class="text-base font-extrabold text-emerald-900 mb-3 flex items-center gap-2">
+                <span>🏆</span>
+                <span>${isUr ? 'لیڈر بورڈ (درجہ بندی)' : 'Arena Leaderboard'}</span>
+              </h2>
+
+              <div class="grid grid-cols-3 gap-1.5 bg-slate-100 p-1 rounded-xl mb-2.5">
+                ${['easy', 'medium', 'hard'].map(m => `
+                  <button onclick="state.lbMode='${m}'; render();"
+                    class="py-1.5 rounded-lg text-xs font-extrabold capitalize transition
+                    ${state.lbMode === m ? 'bg-white text-emerald-800 shadow-sm' : 'text-slate-500'}">
+                    ${m}
+                  </button>
+                `).join('')}
+              </div>
+
+              <div class="grid grid-cols-2 gap-2">
+                <button onclick="state.lbPeriod='daily'; render();"
+                  class="py-2 rounded-xl text-xs font-bold border transition
+                  ${state.lbPeriod === 'daily' ? 'gold-gradient text-white border-amber-500' : 'bg-white text-slate-600 border-slate-200'}">
+                  ${isUr ? 'آج کا (Daily)' : 'Daily Top'}
+                </button>
+                <button onclick="state.lbPeriod='weekly'; render();"
+                  class="py-2 rounded-xl text-xs font-bold border transition
+                  ${state.lbPeriod === 'weekly' ? 'gold-gradient text-white border-amber-500' : 'bg-white text-slate-600 border-slate-200'}">
+                  ${isUr ? 'ہفتہ وار (Weekly)' : 'Weekly Champions'}
+                </button>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              ${list.map((player, idx) => {
+                const isMe = player.name === state.user.name;
+                const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `#${idx + 1}`;
+                return `
+                  <div class="p-3.5 rounded-2xl flex items-center justify-between border
+                    ${isMe ? 'bg-emerald-50 border-emerald-500 shadow-sm' : 'bg-white border-slate-200'}">
+                    <div class="flex items-center gap-3">
+                      <div class="w-8 h-8 rounded-full bg-amber-100 text-amber-900 font-extrabold text-xs flex items-center justify-center">
+                        ${medal}
+                      </div>
+                      <div>
+                        <div class="font-bold text-sm text-slate-800 flex items-center gap-1.5">
+                          <span>${player.name}</span>
+                          ${isMe ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-600 text-white">YOU</span>' : ''}
+                        </div>
+                        <div class="text-[11px] text-slate-400">
+                          ${player.city} • via ${player.provider}
+                        </div>
+                      </div>
+                    </div>
+                    <div class="text-right">
+                      <div class="font-extrabold text-sm text-emerald-700">${player.score}</div>
+                      <div class="text-[10px] text-amber-600 font-bold">PTS</div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      } else if (state.tab === 'live') {
+        const liveQ = state.liveEvent.questions[state.liveEvent.currentQuestionIndex];
+        mainContent = `
+          <div class="p-4 space-y-4 pb-24">
+            <div class="emerald-gradient text-white p-5 rounded-3xl shadow-lg border border-amber-400/50">
+              <div class="flex items-center justify-between mb-2">
+                <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider
+                  ${state.liveEvent.isLive ? 'bg-red-500 text-white' : 'bg-slate-700 text-slate-300'}">
+                  ${state.liveEvent.isLive ? '● LIVE ON AIR' : 'OFFLINE'}
+                </span>
+                <span class="text-xs font-bold text-amber-300">🎁 ${state.liveEvent.prizePool}</span>
+              </div>
+              <h2 class="text-lg font-extrabold ${isUr ? 'urdu-text' : ''}">
+                ${isUr ? state.liveEvent.titleUr : state.liveEvent.titleEn}
+              </h2>
+
+              ${!state.liveEvent.isLive ? `
+                <p class="text-xs text-emerald-100 mt-2">
+                  ${isUr ? 'ایڈمن کی جانب سے اگلے لائیو شو کا انتظار کریں۔' : 'Waiting for Admin to start the next Live Trivia Show!'}
+                </p>
+              ` : !state.livePlayerJoined ? `
+                <button onclick="joinLiveShow()"
+                  class="mt-4 w-full py-3 rounded-xl gold-gradient text-white font-extrabold text-sm shadow-md">
+                  ${isUr ? 'لائیو مقابلے میں شامل ہوں' : 'Enter Live Competition Room'}
+                </button>
+              ` : `
+                <div class="mt-4 bg-white text-slate-800 p-4 rounded-2xl">
+                  <div class="flex justify-between text-[11px] font-bold text-emerald-700 mb-2">
+                    <span>LIVE QUESTION #${state.liveEvent.currentQuestionIndex + 1}</span>
+                    <span>YOUR LIVE SCORE: ${state.livePlayerScore}</span>
+                  </div>
+                  <p class="font-bold text-sm mb-3 ${isUr ? 'urdu-text text-right' : ''}">
+                    ${isUr ? liveQ.qUr : liveQ.qEn}
+                  </p>
+                  <div class="space-y-2">
+                    ${(isUr ? liveQ.optionsUr : liveQ.optionsEn).map((opt, idx) => {
+                      let cls = 'bg-slate-50 border-slate-200 text-slate-800';
+                      if (state.livePlayerAnswered !== null) {
+                        if (idx === liveQ.answer) cls = 'bg-emerald-600 text-white border-emerald-700';
+                        else if (idx === state.livePlayerAnswered) cls = 'bg-red-500 text-white border-red-600';
+                      }
+                      return `
+                        <button onclick="answerLiveQuestion(${idx})" ${state.livePlayerAnswered !== null ? 'disabled' : ''}
+                          class="w-full p-2.5 rounded-xl border text-xs font-bold text-left ${cls} ${isUr ? 'urdu-text text-right' : ''}">
+                          ${opt}
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+              `}
+            </div>
+
+            <div class="glass-card p-4 rounded-2xl">
+              <h3 class="text-xs font-extrabold uppercase text-slate-500 mb-2.5">
+                ${isUr ? 'لائیو شرکاء اور انعامات' : 'Live Participants & Prize Winners'}
+              </h3>
+              <div class="space-y-2">
+                ${state.liveEvent.participants.map(p => `
+                  <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                    <div>
+                      <div class="text-xs font-bold text-slate-800">${p.name} <span class="text-slate-400">(${p.city})</span></div>
+                      ${p.prize ? `<div class="text-[11px] font-extrabold text-amber-600">🏆 Winner: ${p.prize}</div>` : ''}
+                    </div>
+                    <span class="text-xs font-extrabold text-emerald-700">${p.score} pts</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="rounded-3xl p-4 bg-amber-50 border-2 border-amber-400 shadow-sm">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-extrabold text-amber-900 uppercase flex items-center gap-1.5">
+                  <span>👑</span>
+                  <span>${isUr ? 'ایڈمن لائیو اسٹوڈیو' : 'Admin Live Trivia Studio'}</span>
+                </span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-200 text-amber-900">OWNER PANEL</span>
+              </div>
+
+              ${!state.adminUnlocked ? `
+                <p class="text-xs text-amber-800 mb-2.5">
+                  ${isUr ? 'لائیو شو کنٹرول کرنے اور انعامات دینے کے لیے ایڈمن پن (7860) درج کریں:' : 'Unlock Admin Controls to host live questions & award prizes (Demo PIN: 7860):'}
+                </p>
+                <div class="flex gap-2">
+                  <input id="adminPinInput" type="password" placeholder="PIN: 7860"
+                    class="flex-1 px-3 py-2 rounded-xl border border-amber-300 bg-white text-xs font-bold" />
+                  <button onclick="unlockAdmin()" class="px-4 py-2 rounded-xl emerald-gradient text-white text-xs font-bold">
+                    Unlock
+                  </button>
+                </div>
+              ` : `
+                <div class="space-y-3 mt-3">
+                  <div class="flex items-center justify-between bg-white p-3 rounded-xl border border-amber-200">
+                    <span class="text-xs font-bold text-slate-700">Live Broadcast Status</span>
+                    <button onclick="toggleLiveStatus()"
+                      class="px-3 py-1 rounded-lg text-xs font-extrabold ${state.liveEvent.isLive ? 'bg-red-500 text-white' : 'bg-emerald-600 text-white'}">
+                      ${state.liveEvent.isLive ? 'End Live Show' : 'Go Live Now'}
+                    </button>
+                  </div>
+
+                  <div class="bg-white p-3 rounded-xl border border-amber-200">
+                    <div class="text-[11px] font-bold text-slate-500 mb-1.5">Push Active Question to Players:</div>
+                    <div class="flex flex-wrap gap-1.5">
+                      ${state.liveEvent.questions.map((_, i) => `
+                        <button onclick="adminSetQuestionIndex(${i})"
+                          class="px-3 py-1 rounded-lg text-xs font-bold
+                          ${state.liveEvent.currentQuestionIndex === i ? 'emerald-gradient text-white' : 'bg-slate-100 text-slate-700'}">
+                          Live Q${i + 1}
+                        </button>
+                      `).join('')}
+                    </div>
+                  </div>
+
+                  <form onsubmit="adminPushNewQuestion(event)" class="bg-white p-3 rounded-xl border border-amber-200 space-y-2">
+                    <div class="text-[11px] font-extrabold text-emerald-800">+ Push New Live Question</div>
+                    <input id="admQEn" type="text" required placeholder="Question in English" class="w-full p-2 rounded-lg border text-xs" />
+                    <input id="admQUr" type="text" placeholder="سوال اردو میں (اختیاری)" class="w-full p-2 rounded-lg border text-xs text-right" />
+                    <div class="grid grid-cols-2 gap-1.5">
+                      <input id="admOpt0" type="text" required placeholder="Option A" class="p-2 rounded-lg border text-xs" />
+                      <input id="admOpt1" type="text" required placeholder="Option B" class="p-2 rounded-lg border text-xs" />
+                      <input id="admOpt2" type="text" required placeholder="Option C" class="p-2 rounded-lg border text-xs" />
+                      <input id="admOpt3" type="text" required placeholder="Option D" class="p-2 rounded-lg border text-xs" />
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <select id="admAns" class="p-2 rounded-lg border text-xs font-bold">
+                        <option value="0">Correct: A</option>
+                        <option value="1">Correct: B</option>
+                        <option value="2">Correct: C</option>
+                        <option value="3">Correct: D</option>
+                      </select>
+                      <button type="submit" class="flex-1 py-2 rounded-lg gold-gradient text-white text-xs font-extrabold">
+                        Push Live Now
+                      </button>
+                    </div>
+                  </form>
+
+                  <div class="bg-white p-3 rounded-xl border border-amber-200 space-y-2">
+                    <div class="text-[11px] font-extrabold text-amber-800">🎁 Award Prizes to Live Winners</div>
+                    ${state.liveEvent.participants.map((p, idx) => `
+                      <div class="flex items-center justify-between text-xs border-b border-slate-100 pb-1.5">
+                        <span><strong>${p.name}</strong> (${p.score} pts)</span>
+                        <button onclick="adminAwardPrize(${idx})"
+                          class="px-2.5 py-1 rounded bg-amber-100 text-amber-900 font-bold text-[11px]">
+                          ${p.prize ? 'Edit Prize' : '+ Give Prize'}
+                        </button>
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+              `}
+            </div>
+          </div>
+        `;
+      } else if (state.tab === 'profile') {
+        mainContent = `
+          <div class="p-4 space-y-4 pb-24">
+            <div class="glass-card p-5 rounded-3xl text-center border-t-4 border-t-emerald-600">
+              <div class="w-16 h-16 mx-auto rounded-full emerald-gradient text-white text-2xl font-extrabold flex items-center justify-center shadow-md mb-2">
+                ${state.user.name.charAt(0).toUpperCase()}
+              </div>
+              <h2 class="text-lg font-extrabold text-slate-800">${state.user.name}</h2>
+              <p class="text-xs text-slate-500">${state.user.city} • Signed in with <strong>${state.user.provider}</strong></p>
+
+              <div class="grid grid-cols-2 gap-3 mt-5">
+                <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-100">
+                  <div class="text-xl font-extrabold text-emerald-800">${state.user.totalScore || 0}</div>
+                  <div class="text-[11px] text-emerald-600 font-bold">${isUr ? 'کل پوائنٹس' : 'Career Points'}</div>
+                </div>
+                <div class="p-3 rounded-2xl bg-amber-50 border border-amber-100">
+                  <div class="text-xl font-extrabold text-amber-700">${state.user.quizzesPlayed || 0}</div>
+                  <div class="text-[11px] text-amber-600 font-bold">${isUr ? 'کھیلے گئے کوئز' : 'Quizzes Played'}</div>
+                </div>
+              </div>
+            </div>
+
+            <button onclick="logoutUser()"
+              class="w-full py-3 rounded-2xl bg-red-50 border border-red-200 text-red-600 font-bold text-xs">
+              ${isUr ? 'لاگ آؤٹ کریں' : 'Sign Out'}
+            </button>
+          </div>
+        `;
+      }
+
+      app.innerHTML = `
+        <header class="bg-white px-4 py-3 border-b border-slate-200 flex items-center justify-between sticky top-0 z-20">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl emerald-gradient text-amber-300 font-extrabold flex items-center justify-center shadow border border-amber-400">
+              Z
+            </div>
+            <div>
+              <div class="font-extrabold text-sm text-emerald-950 leading-none">ZahanatArena</div>
+              <div class="text-[11px] text-amber-600 font-bold mt-0.5">
+                ${state.user.name} • ${state.user.totalScore || 0} pts
+              </div>
+            </div>
+          </div>
+
+          <button onclick="state.lang = state.lang === 'en' ? 'ur' : 'en'; saveState(); render();"
+            class="px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-extrabold">
+            ${isUr ? 'English' : 'اردو'}
+          </button>
+        </header>
+
+        <main class="flex-1 overflow-y-auto no-scrollbar">
+          ${mainContent}
+        </main>
+
+        <nav class="bg-white border-t border-slate-200 px-2 py-2 grid grid-cols-4 gap-1 sticky bottom-0 z-20">
+          ${[
+            { id: 'home', icon: '🏠', en: 'Arena', ur: 'ہوم' },
+            { id: 'leaderboard', icon: '🏆', en: 'Ranks', ur: 'لیڈربورڈ' },
+            { id: 'live', icon: '📡', en: 'Live Show', ur: 'لائیو شو' },
+            { id: 'profile', icon: '👤', en: 'Profile', ur: 'پروفائل' }
+          ].map(item => `
+            <button onclick="state.tab='${item.id}'; render();"
+              class="py-1.5 rounded-xl flex flex-col items-center justify-center transition
+              ${state.tab === item.id ? 'bg-emerald-50 text-emerald-800 font-extrabold' : 'text-slate-400 font-semibold'}">
+              <span class="text-base">${item.icon}</span>
+              <span class="text-[10px] mt-0.5">${isUr ? item.ur : item.en}</span>
+            </button>
+          `).join('')}
+        </nav>
+      `;
+    }
+
+    render();
+  </script>
+</body>
+</html>
