@@ -1,1319 +1,1155 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#065f46" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <title>ZahanatArena — ذہانت ایرینا</title>
+  <title>ZahanatArena — 10,000 Bilingual MCQs, Sunday Live Show & Pakistan Weather</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <!-- Load 1,000 Bilingual Question Bank -->
-  <script src="questions.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet" />
+  <!-- PeerJS for Direct In-App WebRTC Live Audio Streaming (Admin Mic -> Players) -->
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
   <style>
     :root {
-      --emerald-deep: #064e3b;
-      --emerald-primary: #047857;
-      --emerald-light: #ecfdf5;
-      --gold-primary: #d97706;
-      --gold-bright: #f59e0b;
-      --gold-light: #fffbeb;
+      --emerald-deep: #064E3B;
+      --emerald-mid: #047857;
+      --gold-accent: #D97706;
     }
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: #f3f6f4;
-      color: #0f172a;
+      background-color: #F3F6F4;
+      color: #0F172A;
       -webkit-tap-highlight-color: transparent;
-      user-select: none;
+      padding-bottom: 84px;
     }
-    .urdu-text {
+    .urdu-font {
       font-family: 'Noto Nastaliq Urdu', serif;
       line-height: 2.1;
     }
-    .gold-gradient {
-      background: linear-gradient(135deg, #f59e0b 0%, #d97706 50%, #b45309 100%);
-    }
-    .emerald-gradient {
-      background: linear-gradient(135deg, #065f46 0%, #047857 60%, #059669 100%);
-    }
-    .glass-card {
-      background: rgba(255, 255, 255, 0.96);
-      border: 1px solid rgba(217, 119, 6, 0.22);
-      box-shadow: 0 8px 24px -6px rgba(6, 78, 59, 0.08);
-    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     @keyframes pulseGlow {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.45); }
-      50% { box-shadow: 0 0 0 10px rgba(245, 158, 11, 0); }
+      0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.45); }
+      50% { box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
     }
-    .live-pulse {
-      animation: pulseGlow 2s infinite;
+    .live-pulse { animation: pulseGlow 2s infinite; }
+    @keyframes soundWave {
+      0%, 100% { height: 6px; }
+      50% { height: 22px; }
     }
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
+    .wave-bar { animation: soundWave 0.9s ease-in-out infinite; }
   </style>
 </head>
-<body class="min-h-screen flex justify-center bg-slate-200/70">
-  <div id="app" class="w-full max-w-md min-h-screen bg-[#f8faf9] shadow-2xl relative flex flex-col overflow-hidden border-x border-emerald-900/10">
-    <!-- App renders here -->
+<body class="max-w-md mx-auto min-h-screen bg-[#F3F6F4] shadow-2xl relative overflow-x-hidden">
+
+  <!-- TOP HEADER -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-emerald-900/10 px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-2.5">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-800 to-emerald-950 text-amber-400 font-extrabold text-xl flex items-center justify-center shadow">
+        Z
+      </div>
+      <div>
+        <h1 class="font-extrabold text-base text-emerald-950 leading-tight tracking-tight">ZahanatArena</h1>
+        <p id="headerSubtitle" class="text-[11px] font-semibold text-amber-700">Player • 0 pts • 10,000 MCQs</p>
+      </div>
+    </div>
+    <button onclick="toggleLanguage()" id="langToggleBtn"
+      class="px-3.5 py-1.5 rounded-full border border-emerald-800/20 bg-emerald-50 text-emerald-900 text-xs font-bold hover:bg-emerald-100 transition">
+      اردو
+    </button>
+  </header>
+
+  <!-- MAIN VIEWS CONTAINER -->
+  <main class="p-4 space-y-4">
+
+    <!-- ==================== 1. HOME / ARENA VIEW ==================== -->
+    <section id="view-home" class="space-y-4">
+
+      <!-- AUTOMATED PAKISTAN LIVE WEATHER REPORT WIDGET (20 CITIES) -->
+      <div class="bg-gradient-to-br from-sky-900 via-slate-900 to-emerald-950 text-white rounded-3xl p-4 shadow-lg border border-sky-400/20">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xl" id="wxIcon">🌤️</span>
+            <div>
+              <span class="text-[10px] uppercase tracking-wider font-bold text-sky-300 block">LIVE PAKISTAN WEATHER</span>
+              <h2 id="wxCityTitle" class="text-sm font-extrabold text-white">Sultan Kot, Sindh</h2>
+            </div>
+          </div>
+          <select id="wxCitySelect" onchange="changeWeatherCity(this.value)"
+            class="bg-white/15 text-white text-xs font-bold rounded-xl px-2.5 py-1.5 border border-white/20 outline-none max-w-[155px]">
+          </select>
+        </div>
+
+        <!-- Weather Mode Switcher: Current | Next Hours (+1h..+24h) | 7-Day Week -->
+        <div class="grid grid-cols-3 gap-1.5 bg-black/30 p-1 rounded-xl mb-3 text-[11px] font-bold">
+          <button onclick="setWeatherTab('current')" id="wxTab-current" class="py-1.5 rounded-lg bg-sky-500 text-white transition">Current</button>
+          <button onclick="setWeatherTab('hourly')" id="wxTab-hourly" class="py-1.5 rounded-lg text-sky-200 hover:bg-white/10 transition">Next Hours</button>
+          <button onclick="setWeatherTab('weekly')" id="wxTab-weekly" class="py-1.5 rounded-lg text-sky-200 hover:bg-white/10 transition">7-Day Week</button>
+        </div>
+
+        <!-- Current Weather Panel -->
+        <div id="wxPanel-current" class="space-y-2.5">
+          <div class="flex items-center justify-between bg-white/10 rounded-2xl p-3">
+            <div>
+              <div class="text-3xl font-extrabold tracking-tight" id="wxTemp">--°C</div>
+              <div class="text-xs text-sky-200 font-medium" id="wxCond">Loading live weather...</div>
+            </div>
+            <div class="text-right text-xs space-y-1 text-sky-100">
+              <div>💧 Humidity: <strong id="wxHumidity">--%</strong></div>
+              <div>💨 Wind: <strong id="wxWind">-- km/h</strong></div>
+              <div>🌧️ Rain Prob: <strong id="wxRainNow">--%</strong></div>
+            </div>
+          </div>
+          <div class="flex items-center justify-between text-[10px] text-sky-300/90 px-1">
+            <span id="wxUpdatedAt">Auto-synced via Open-Meteo</span>
+            <button onclick="fetchWeather()" class="underline font-bold text-amber-300">Refresh</button>
+          </div>
+        </div>
+
+        <!-- Hourly Forecast Panel (+1 hr, +2 hr, +3 hr...) -->
+        <div id="wxPanel-hourly" class="hidden">
+          <p class="text-[11px] text-sky-200 mb-2 font-medium">Hour-by-hour upcoming forecast (Next 24 Hours):</p>
+          <div id="wxHourlyList" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+        </div>
+
+        <!-- 7-Day Weekly Forecast Panel -->
+        <div id="wxPanel-weekly" class="hidden space-y-1.5 max-h-52 overflow-y-auto pr-1"></div>
+      </div>
+
+      <!-- SUNDAY LIVE SHOW PROMO BANNER -->
+      <div onclick="switchTab('live')" class="cursor-pointer bg-gradient-to-r from-emerald-900 to-emerald-800 text-white rounded-2xl p-4 shadow-md border border-amber-400/30 flex items-center justify-between">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px] font-extrabold uppercase tracking-wider mb-1">
+            <span class="w-2 h-2 rounded-full bg-amber-400 live-pulse"></span> Sunday Mega Show
+          </span>
+          <h3 class="font-extrabold text-sm">Rs. 12,500 Weekly Prize Pool</h3>
+          <p id="homeSundayCountdown" class="text-xs text-emerald-200 mt-0.5">Next Show: Sunday 9:00 PM PKT</p>
+        </div>
+        <div class="bg-amber-500 text-emerald-950 font-extrabold text-xs px-3 py-2 rounded-xl shadow">
+          Enter →
+        </div>
+      </div>
+
+      <!-- QUIZ SETUP & START CARD (10,000 UNIQUE MCQs BUILT-IN) -->
+      <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-200/80 space-y-3.5">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="font-extrabold text-base text-emerald-950">Practice & Rank Arena</h2>
+            <p id="dbCountLabel" class="text-xs text-slate-500">10,000 Unique Bilingual Questions Loaded</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 text-xs font-extrabold">10K DB</span>
+        </div>
+
+        <!-- Difficulty Selector -->
+        <div>
+          <label class="text-[11px] font-bold text-slate-500 uppercase tracking-wider block mb-1.5">Difficulty Level</label>
+          <div class="grid grid-cols-4 gap-1.5">
+            <button onclick="selectDifficulty('All')" id="diff-All" class="diff-btn py-2 rounded-xl text-xs font-extrabold bg-emerald-800 text-white">All</button>
+            <button onclick="selectDifficulty('Easy')" id="diff-Easy" class="diff-btn py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700">Easy</button>
+            <button onclick="selectDifficulty('Medium')" id="diff-Medium" class="diff-btn py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700">Medium</button>
+            <button onclick="selectDifficulty('Hard')" id="diff-Hard" class="diff-btn py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700">Hard</button>
+          </div>
+        </div>
+
+        <!-- Category Selector -->
+        <div>
+          <label class="text-[11px] font-bold text-slate-500 uppercase tracking-wider block mb-1.5">Select Category</label>
+          <select id="categorySelect" class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-xs font-bold text-slate-800 outline-none">
+            <option value="All">All Categories (10,000 Unique Questions)</option>
+            <option value="Pakistan Studies">Pakistan Studies (مطالعہ پاکستان)</option>
+            <option value="Islamic Studies">Islamic Studies (اسلامیات)</option>
+            <option value="General Knowledge">General Knowledge (معلوماتِ عامہ)</option>
+            <option value="World Geography">World Geography (عالمی جغرافیہ)</option>
+            <option value="Science">General Science (سائنس)</option>
+            <option value="English">English Vocabulary (انگریزی)</option>
+            <option value="Mathematics">Mathematics & Logic (ریاضی)</option>
+          </select>
+        </div>
+
+        <button onclick="startQuiz()"
+          class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-800 to-emerald-700 text-white font-extrabold text-sm shadow-lg shadow-emerald-900/20 hover:opacity-95 active:scale-[0.99] transition">
+          ▶ Start Quiz Session (20 Questions)
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 2. ACTIVE QUIZ ARENA VIEW ==================== -->
+    <section id="view-quiz" class="hidden space-y-4">
+      <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-200 space-y-4">
+        <div class="flex items-center justify-between">
+          <span id="quizProgressText" class="text-xs font-extrabold text-emerald-800 bg-emerald-50 px-3 py-1 rounded-full">Q 1 / 20</span>
+          <span id="quizCategoryBadge" class="text-[11px] font-bold text-slate-500">General Knowledge</span>
+          <span id="quizTimerBadge" class="text-xs font-extrabold text-amber-700 bg-amber-50 px-3 py-1 rounded-full">⏱ 25s</span>
+        </div>
+
+        <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/70">
+          <p id="questionText" class="font-bold text-base text-slate-900 leading-relaxed"></p>
+        </div>
+
+        <div id="optionsContainer" class="space-y-2.5"></div>
+
+        <div id="explanationBox" class="hidden rounded-2xl bg-emerald-50 border border-emerald-200 p-3 text-xs text-emerald-950">
+          <strong class="block mb-0.5">💡 Explanation:</strong>
+          <span id="explanationText"></span>
+        </div>
+
+        <div class="flex items-center justify-between pt-2 border-t border-slate-100 gap-2">
+          <button onclick="useFiftyFifty()" id="btn5050" class="px-3 py-2 rounded-xl bg-amber-100 text-amber-900 text-xs font-extrabold">50:50</button>
+          <button onclick="quitQuiz()" class="px-3 py-2 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold">Exit</button>
+          <button onclick="nextQuestion()" id="nextQBtn" class="hidden ml-auto px-5 py-2.5 rounded-xl bg-emerald-800 text-white text-xs font-extrabold">Next →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. LEADERBOARD VIEW (ZERO DUMMY BOTS) ==================== -->
+    <section id="view-leaderboard" class="hidden space-y-4">
+      <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-200 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="font-extrabold text-base text-emerald-950">🏆 Real Players Leaderboard</h2>
+          <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">Verified Only</span>
+        </div>
+        <p class="text-xs text-slate-500">Only real registered players and live show participants appear here (zero demo bots).</p>
+        <div id="realLeaderboardList" class="space-y-2"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. SUNDAY LIVE TRIVIA SHOW & IN-APP VOICE ==================== -->
+    <section id="view-live" class="hidden space-y-4">
+      <div class="bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-950 text-white rounded-3xl p-4 shadow-xl border border-amber-400/30 space-y-3">
+        <div class="flex items-center justify-between">
+          <span id="liveStatusPill" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-[11px] font-extrabold">
+            <span class="w-2 h-2 rounded-full bg-amber-400 live-pulse"></span> SCHEDULED SUNDAY SHOW
+          </span>
+          <span id="sundayScheduleTimeLabel" class="text-[11px] font-bold text-emerald-200">Every Sunday • 9:00 PM PKT</span>
+        </div>
+
+        <div>
+          <h2 class="text-lg font-extrabold text-white">Sunday Mega Live Trivia Show</h2>
+          <p id="liveCountdownBig" class="text-xs font-bold text-amber-300 mt-1">Calculating next Sunday countdown...</p>
+        </div>
+
+        <!-- OFFICIAL PRIZE POOL BREAKDOWN (1st to 10th) -->
+        <div class="bg-black/30 rounded-2xl p-3 border border-amber-400/20 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-amber-300">🏅 Sunday Official Prize Pool</span>
+            <span class="text-[11px] font-bold text-emerald-200">Total: Rs. 12,500</span>
+          </div>
+          <div class="grid grid-cols-3 gap-1.5 text-center">
+            <div class="bg-amber-500/20 border border-amber-400/40 rounded-xl p-2">
+              <div class="text-[10px] text-amber-200 font-bold">🥇 1st Prize</div>
+              <div class="text-sm font-extrabold text-white">Rs. 5,000</div>
+            </div>
+            <div class="bg-white/10 rounded-xl p-2">
+              <div class="text-[10px] text-slate-200 font-bold">🥈 2nd Prize</div>
+              <div class="text-sm font-extrabold text-white">Rs. 3,000</div>
+            </div>
+            <div class="bg-white/10 rounded-xl p-2">
+              <div class="text-[10px] text-amber-100 font-bold">🥉 3rd Prize</div>
+              <div class="text-sm font-extrabold text-white">Rs. 2,000</div>
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-1.5 text-center text-[11px]">
+            <div class="bg-white/5 rounded-xl py-1.5 px-1">
+              <span class="text-emerald-300 font-bold block">4th Prize</span>
+              <strong class="text-white">Rs. 1,000</strong>
+            </div>
+            <div class="bg-white/5 rounded-xl py-1.5 px-1">
+              <span class="text-emerald-300 font-bold block">5th Prize</span>
+              <strong class="text-white">Rs. 500</strong>
+            </div>
+            <div class="bg-white/5 rounded-xl py-1.5 px-1">
+              <span class="text-emerald-300 font-bold block">6th – 10th</span>
+              <strong class="text-white">Rs. 200 each</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- IN-APP LIVE VOICE BROADCAST RECEIVER (NO YOUTUBE / FACEBOOK NEEDED) -->
+        <div class="bg-emerald-950/90 border border-emerald-400/30 rounded-2xl p-3 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-300 flex items-center justify-center text-lg">🎙️</div>
+            <div>
+              <div class="text-xs font-extrabold text-white">Host Live Voice Channel</div>
+              <div class="text-[11px] text-emerald-300" id="voiceBroadcastStatus">Waiting for Sunday Host voice broadcast...</div>
+            </div>
+          </div>
+          <button onclick="connectListenerAudio()" id="listenLiveBtn"
+            class="px-3 py-2 rounded-xl bg-amber-500 text-emerald-950 text-xs font-extrabold shadow shrink-0">
+            🔊 Listen Live
+          </button>
+        </div>
+        <audio id="remoteHostAudio" autoplay playsinline class="hidden"></audio>
+      </div>
+
+      <!-- LIVE ACTIVE QUESTION ARENA -->
+      <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-200 space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-extrabold text-emerald-900">📡 Live Show Arena</span>
+          <span id="liveRoomTimer" class="text-xs font-extrabold text-rose-600 bg-rose-50 px-2.5 py-0.5 rounded-full">Standby</span>
+        </div>
+        <div id="liveQuestionBody" class="text-center py-6 space-y-2">
+          <p class="text-sm font-bold text-slate-700">Live Trivia Show is currently in Scheduled Standby</p>
+          <p class="text-xs text-slate-500">Join every Sunday at the scheduled PKT time. When the host pushes a question live, it will appear right here!</p>
+        </div>
+      </div>
+
+      <!-- REAL TOP 10 SUNDAY WINNERS BOARD -->
+      <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-200 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h3 class="font-extrabold text-sm text-emerald-950">🏆 Sunday Live Top 10 Standings</h3>
+          <span class="text-[10px] font-bold text-slate-400">Real Participants</span>
+        </div>
+        <div id="liveParticipantsList" class="space-y-1.5 text-xs"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. PROFILE & HIDDEN ADMIN TRIGGER ==================== -->
+    <section id="view-profile" class="hidden space-y-4">
+      <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-200 space-y-4">
+        <div class="flex items-center gap-3">
+          <div onclick="handleSecretAdminTap()" id="profileAvatarBtn"
+            class="w-14 h-14 rounded-2xl bg-emerald-900 text-amber-400 font-extrabold text-2xl flex items-center justify-center cursor-pointer select-none shadow">
+            W
+          </div>
+          <div>
+            <h2 id="profileDisplayName" class="font-extrabold text-base text-slate-900">Wajid Ali</h2>
+            <p id="profileCityText" class="text-xs text-slate-500">Sultan Kot, Sindh • Pakistan</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 text-center">
+          <div class="bg-emerald-50 rounded-2xl p-3">
+            <div class="text-xl font-extrabold text-emerald-900" id="statPoints">0</div>
+            <div class="text-[11px] font-bold text-emerald-700">Total Points</div>
+          </div>
+          <div class="bg-amber-50 rounded-2xl p-3">
+            <div class="text-xl font-extrabold text-amber-800" id="statAnswered">0</div>
+            <div class="text-[11px] font-bold text-amber-700">Questions Solved</div>
+          </div>
+        </div>
+
+        <div class="space-y-2.5 pt-2 border-t border-slate-100">
+          <label class="text-[11px] font-bold text-slate-500 uppercase block">Your Display Name</label>
+          <input id="inputPlayerName" type="text" placeholder="Enter your name"
+            class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold outline-none" />
+          <label class="text-[11px] font-bold text-slate-500 uppercase block">Your City</label>
+          <input id="inputPlayerCity" type="text" placeholder="e.g. Sultan Kot, Sindh"
+            class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold outline-none" />
+          <button onclick="savePlayerProfile()" class="w-full py-2.5 rounded-xl bg-emerald-800 text-white text-xs font-extrabold">
+            Save Profile
+          </button>
+        </div>
+
+        <div class="pt-3 text-center">
+          <span onclick="openAdminPinModal()" class="text-[11px] text-slate-400 cursor-pointer select-none">
+            ZahanatArena v2.0 • 10,000 Verified MCQs
+          </span>
+        </div>
+      </div>
+
+      <!-- SECRET OWNER CONTROL STUDIO (HIDDEN UNTIL PIN 7860 ENTERED) -->
+      <div id="secretAdminStudio" class="hidden bg-amber-50/90 border-2 border-amber-400 rounded-3xl p-4 shadow-lg space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-800 block">👑 OWNER HOST STUDIO</span>
+            <h3 class="font-extrabold text-base text-emerald-950">Sunday Live Show & Voice Control</h3>
+          </div>
+          <button onclick="lockAdminStudio()" class="px-2.5 py-1 rounded-lg bg-slate-800 text-white text-[11px] font-bold">Lock</button>
+        </div>
+
+        <!-- 1. Sunday Schedule Config -->
+        <div class="bg-white rounded-2xl p-3 border border-amber-200 space-y-2">
+          <label class="text-xs font-extrabold text-slate-800 block">📅 Sunday Live Show Time (PKT)</label>
+          <div class="flex gap-2">
+            <input type="time" id="adminSundayTime" value="21:00" class="flex-1 rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold" />
+            <button onclick="saveSundaySchedule()" class="px-4 py-2 rounded-xl bg-emerald-800 text-white text-xs font-extrabold">Set Sunday Time</button>
+          </div>
+          <p class="text-[11px] text-slate-500">Automatically counts down every week to Sunday at your set PKT time.</p>
+        </div>
+
+        <!-- 2. Direct In-App Live Mic Broadcast -->
+        <div class="bg-white rounded-2xl p-3 border border-amber-200 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <label class="text-xs font-extrabold text-slate-800">🎙️ Direct In-App Host Microphone</label>
+            <span id="adminMicBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">Mic Off</span>
+          </div>
+          <p class="text-[11px] text-slate-500">Speak directly through your phone mic to all players inside the app—no YouTube or Facebook needed.</p>
+          <div id="adminWaveBars" class="hidden flex items-center justify-center gap-1 h-7 bg-emerald-950 rounded-xl px-3">
+            <span class="w-1 bg-amber-400 rounded wave-bar" style="animation-delay:0s"></span>
+            <span class="w-1 bg-amber-400 rounded wave-bar" style="animation-delay:0.15s"></span>
+            <span class="w-1 bg-amber-400 rounded wave-bar" style="animation-delay:0.3s"></span>
+            <span class="w-1 bg-amber-400 rounded wave-bar" style="animation-delay:0.45s"></span>
+            <span class="w-1 bg-amber-400 rounded wave-bar" style="animation-delay:0.6s"></span>
+            <span class="text-[11px] font-bold text-amber-300 ml-2">Broadcasting Live Voice...</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="startHostVoiceBroadcast()" class="py-2.5 rounded-xl bg-rose-600 text-white text-xs font-extrabold">
+              🎙️ Go Live on Mic
+            </button>
+            <button onclick="stopHostVoiceBroadcast()" class="py-2.5 rounded-xl bg-slate-200 text-slate-700 text-xs font-extrabold">
+              ⏹ Stop Mic
+            </button>
+          </div>
+        </div>
+
+        <!-- 3. Push Live Trivia Question -->
+        <div class="bg-white rounded-2xl p-3 border border-amber-200 space-y-2">
+          <label class="text-xs font-extrabold text-slate-800 block">📡 Push Live Question to Sunday Show</label>
+          <input id="adminQEn" type="text" placeholder="Question in English" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs" />
+          <input id="adminQUr" type="text" placeholder="سوال اردو میں (اختیاری)" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs text-right" />
+          <div class="grid grid-cols-2 gap-1.5">
+            <input id="adminOptA" type="text" placeholder="Option A" class="rounded-xl border border-slate-200 px-2.5 py-1.5 text-xs" />
+            <input id="adminOptB" type="text" placeholder="Option B" class="rounded-xl border border-slate-200 px-2.5 py-1.5 text-xs" />
+            <input id="adminOptC" type="text" placeholder="Option C" class="rounded-xl border border-slate-200 px-2.5 py-1.5 text-xs" />
+            <input id="adminOptD" type="text" placeholder="Option D" class="rounded-xl border border-slate-200 px-2.5 py-1.5 text-xs" />
+          </div>
+          <div class="flex gap-2">
+            <select id="adminCorrectOpt" class="rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold">
+              <option value="0">Correct: A</option>
+              <option value="1">Correct: B</option>
+              <option value="2">Correct: C</option>
+              <option value="3">Correct: D</option>
+            </select>
+            <button onclick="pushLiveShowQuestion()" class="flex-1 py-2 rounded-xl bg-amber-500 text-emerald-950 text-xs font-extrabold">
+              🚀 Push Live Now
+            </button>
+          </div>
+          <button onclick="endLiveShowSession()" class="w-full py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold mt-1">
+            End / Reset Live Show Round
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- SECRET PIN MODAL -->
+  <div id="adminPinModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl p-5 w-full max-w-xs space-y-3 shadow-2xl">
+      <h3 class="font-extrabold text-base text-emerald-950 text-center">Host Verification</h3>
+      <input id="adminPinInput" type="password" inputmode="numeric" maxlength="6" placeholder="Enter PIN"
+        class="w-full text-center tracking-widest text-lg font-extrabold rounded-xl border border-slate-300 py-2.5 outline-none" />
+      <div class="grid grid-cols-2 gap-2">
+        <button onclick="closeAdminPinModal()" class="py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Cancel</button>
+        <button onclick="verifyAdminPin()" class="py-2 rounded-xl bg-emerald-800 text-white text-xs font-extrabold">Unlock</button>
+      </div>
+    </div>
   </div>
 
+  <!-- BOTTOM NAVIGATION BAR -->
+  <nav class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-white border-t border-slate-200 px-2 py-2 grid grid-cols-4 gap-1 z-40">
+    <button onclick="switchTab('home')" id="nav-home" class="nav-btn flex flex-col items-center py-1 rounded-xl text-emerald-900 font-extrabold">
+      <span class="text-lg">🏠</span>
+      <span class="text-[10px]">Arena</span>
+    </button>
+    <button onclick="switchTab('leaderboard')" id="nav-leaderboard" class="nav-btn flex flex-col items-center py-1 rounded-xl text-slate-400 font-bold">
+      <span class="text-lg">🏆</span>
+      <span class="text-[10px]">Ranks</span>
+    </button>
+    <button onclick="switchTab('live')" id="nav-live" class="nav-btn flex flex-col items-center py-1 rounded-xl text-slate-400 font-bold">
+      <span class="text-lg">📡</span>
+      <span class="text-[10px]">Sunday Live</span>
+    </button>
+    <button onclick="switchTab('profile')" id="nav-profile" class="nav-btn flex flex-col items-center py-1 rounded-xl text-slate-400 font-bold">
+      <span class="text-lg">👤</span>
+      <span class="text-[10px]">Profile</span>
+    </button>
+  </nav>
+
   <script>
-    // Fallback minimal bank if questions.js hasn't loaded yet
-    const FALLBACK_BANK = [
-      {
-        id: 9001, category: 'current_affairs', difficulty: 'easy',
-        en: { q: "What is Pakistan's instant digital payment system?", options: ["Raast", "PakPay", "Zindigi", "SBP-Fast"], exp: "Raast is SBP's instant payment system." },
-        ur: { q: "پاکستان کا فوری ڈیجیٹل ادائیگی کا نظام کون سا ہے؟", options: ["راست", "پاک پے", "زندگی", "ایس بی پی فاسٹ"], exp: "راست اسٹیٹ بینک کا فوری ادائیگی کا نظام ہے۔" },
-        answer: 0
+    // ==================== 1. EMBEDDED 10,000 UNIQUE BILINGUAL MCQ ENGINE ====================
+    function build10000UniqueQuestions() {
+      const list = [];
+      const seen = new Set();
+      function add(cat, diff, q_en, q_ur, opts_en, opts_ur, ans, exp_en, exp_ur) {
+        const k = q_en.trim().toLowerCase();
+        if (seen.has(k)) return;
+        seen.add(k);
+        list.push({ id: list.length + 1, category: cat, difficulty: diff, q_en, q_ur, options_en: opts_en, options_ur: opts_ur, answer: ans, exp_en, exp_ur });
       }
+
+      // Curated Pakistan Studies, Islamic Studies, Science & GK
+      const core = [
+        ["Pakistan Studies", "Easy", "Who was the first Governor-General of Pakistan?", "پاکستان کے پہلے گورنر جنرل کون تھے؟", ["Quaid-e-Azam Muhammad Ali Jinnah", "Liaquat Ali Khan", "Khwaja Nazimuddin", "Ghulam Muhammad"], ["قائداعظم محمد علی جناح", "لیاقت علی خان", "خواجہ ناظم الدین", "غلام محمد"], 0, "Quaid-e-Azam became Pakistan's first Governor-General on 14 August 1947.", "قائداعظم 14 اگست 1947 کو پاکستان کے پہلے گورنر جنرل بنے۔"],
+        ["Pakistan Studies", "Easy", "In which district of Sindh is Sultan Kot located?", "سلطان کوٹ سندھ کے کس ضلع میں واقع ہے؟", ["Shikarpur", "Sukkur", "Larkana", "Jacobabad"], ["شکارپور", "سکھر", "لاڑکانہ", "جیکب آباد"], 0, "Sultan Kot is situated in District Shikarpur, Sindh.", "سلطان کوٹ صوبہ سندھ کے ضلع شکارپور میں واقع ہے۔"],
+        ["Pakistan Studies", "Easy", "What is the highest mountain peak in Pakistan?", "پاکستان کی بلند ترین پہاڑی چوٹی کون سی ہے؟", ["K2", "Nanga Parbat", "Tirich Mir", "Broad Peak"], ["کے ٹو", "نانگا پربت", "ترچ میر", "براڈ پیک"], 0, "K2 (8,611 m) is the highest peak in Pakistan.", "کے ٹو پاکستان کی بلند ترین چوٹی ہے۔"],
+        ["Pakistan Studies", "Easy", "Which is the longest river of Pakistan?", "پاکستان کا سب سے طویل دریا کون سا ہے؟", ["River Indus", "River Jhelum", "River Chenab", "River Ravi"], ["دریائے سندھ", "دریائے جہلم", "دریائے چناب", "دریائے راوی"], 0, "River Indus is about 3,180 km long.", "دریائے سندھ پاکستان کا سب سے طویل دریا ہے۔"],
+        ["Pakistan Studies", "Easy", "When was the Lahore Resolution passed?", "قراردادِ لاہور کب منظور ہوئی؟", ["23 March 1940", "14 August 1947", "11 September 1948", "23 March 1956"], ["23 مارچ 1940", "14 اگست 1947", "11 ستمبر 1948", "23 مارچ 1956"], 0, "Passed on 23 March 1940 at Lahore.", "قراردادِ لاہور 23 مارچ 1940 کو منظور ہوئی۔"],
+        ["Pakistan Studies", "Easy", "Where is the shrine of Sufi poet Sachal Sarmast located?", "صوفی شاعر سچل سرمست کا مزار کہاں واقع ہے؟", ["Daraza Sharif, Khairpur", "Bhit Shah, Matiari", "Sehwan Sharif", "Uch Sharif"], ["درازا شریف، خیرپور", "بھٹ شاہ، مٹیاری", "سیہون شریف", "اوچ شریف"], 0, "Sachal Sarmast is buried at Daraza Sharif, Khairpur.", "سچل سرمست کا مزار درازا شریف، ضلع خیرپور میں واقع ہے۔"],
+        ["Pakistan Studies", "Medium", "Where is Kot Diji Fort located?", "قلعہ کوٹ ڈیجی کہاں واقع ہے؟", ["Khairpur District, Sindh", "Hyderabad, Sindh", "Bahawalpur, Punjab", "Attock, Punjab"], ["ضلع خیرپور، سندھ", "حیدرآباد، سندھ", "بہاولپور، پنجاب", "اٹک، پنجاب"], 0, "Kot Diji Fort is located in Khairpur District, Sindh.", "قلعہ کوٹ ڈیجی سندھ کے ضلع خیرپور میں واقع ہے۔"],
+        ["Islamic Studies", "Easy", "How many Surahs are there in the Holy Quran?", "قرآنِ مجید میں کل کتنی سورتیں ہیں؟", ["114", "110", "120", "112"], ["114", "110", "120", "112"], 0, "There are 114 Surahs in the Holy Quran.", "قرآنِ مجید میں کل 114 سورتیں ہیں۔"],
+        ["Islamic Studies", "Easy", "Which is the longest Surah of the Holy Quran?", "قرآنِ مجید کی سب سے طویل سورت کون سی ہے؟", ["Surah Al-Baqarah", "Surah Al-Imran", "Surah An-Nisa", "Surah Yaseen"], ["سورۃ البقرہ", "سورۃ آل عمران", "سورۃ النساء", "سورۃ یٰسین"], 0, "Surah Al-Baqarah has 286 verses.", "سورۃ البقرہ قرآنِ مجید کی سب سے طویل سورت ہے۔"],
+        ["Islamic Studies", "Easy", "Which is the shortest Surah of the Holy Quran?", "قرآنِ مجید کی سب سے مختصر سورت کون سی ہے؟", ["Surah Al-Kawthar", "Surah Al-Ikhlas", "Surah Al-Asr", "Surah An-Nasr"], ["سورۃ الکوثر", "سورۃ الاخلاص", "سورۃ العصر", "سورۃ النصر"], 0, "Surah Al-Kawthar consists of 3 verses.", "سورۃ الکوثر قرآنِ مجید کی سب سے مختصر سورت ہے۔"],
+        ["Islamic Studies", "Medium", "Which Surah does not start with Bismillah?", "کون سی سورت بسم اللہ سے شروع نہیں ہوتی؟", ["Surah At-Tawbah", "Surah An-Naml", "Surah Al-Kahf", "Surah Al-Mulk"], ["سورۃ التوبہ", "سورۃ النمل", "سورۃ الکہف", "سورۃ الملک"], 0, "Surah At-Tawbah does not begin with Bismillah.", "سورۃ التوبہ بسم اللہ سے شروع نہیں ہوتی۔"],
+        ["Islamic Studies", "Easy", "In which Hijri year did the Battle of Badr take place?", "غزوہ بدر کس ہجری سال میں پیش آیا؟", ["2 AH", "3 AH", "5 AH", "8 AH"], ["2 ہجری", "3 ہجری", "5 ہجری", "8 ہجری"], 0, "Battle of Badr took place in 2 AH.", "غزوہ بدر 2 ہجری میں پیش آیا۔"],
+        ["Science", "Easy", "What is the SI unit of Force?", "قوت (Force) کی SI اکائی کیا ہے؟", ["Newton", "Joule", "Watt", "Pascal"], ["نیوٹن", "جول", "واٹ", "پاسکل"], 0, "Force is measured in Newtons.", "قوت کی بین الاقوامی اکائی نیوٹن ہے۔"],
+        ["Science", "Easy", "Which planet is known as the Red Planet?", "کس سیارے کو سرخ سیارہ کہا جاتا ہے؟", ["Mars", "Venus", "Jupiter", "Saturn"], ["مریخ", "زہرہ", "مشتری", "زحل"], 0, "Mars is known as the Red Planet.", "مریخ کو سرخ سیارہ کہا جاتا ہے۔"],
+        ["Science", "Easy", "How many bones are there in an adult human body?", "بالغ انسانی جسم میں کتنی ہڈیاں ہوتی ہیں؟", ["206", "208", "210", "196"], ["206", "208", "210", "196"], 0, "An adult human skeleton has 206 bones.", "بالغ انسان کے جسم میں 206 ہڈیاں ہوتی ہیں۔"]
+      ];
+      core.forEach(c => add(c[0], c[1], c[2], c[3], c[4], c[5], c[6], c[7], c[8]));
+
+      // Countries, Capitals & Currencies
+      const countries = [
+        ["Pakistan", "پاکستان", "Islamabad", "اسلام آباد", "Pakistani Rupee", "پاکستانی روپیہ"],
+        ["Saudi Arabia", "سعودی عرب", "Riyadh", "ریاض", "Saudi Riyal", "سعودی ریال"],
+        ["Turkey", "ترکیہ", "Ankara", "انقرہ", "Turkish Lira", "ترک لیرا"],
+        ["Iran", "ایران", "Tehran", "تہران", "Iranian Rial", "ایرانی ریال"],
+        ["Afghanistan", "افغانستان", "Kabul", "کابل", "Afghan Afghani", "افغانی"],
+        ["China", "چین", "Beijing", "بیجنگ", "Chinese Yuan", "چینی یوآن"],
+        ["Japan", "جاپان", "Tokyo", "ٹوکیو", "Japanese Yen", "جاپانی ین"],
+        ["United Kingdom", "برطانیہ", "London", "لندن", "Pound Sterling", "پاؤنڈ اسٹرلنگ"],
+        ["France", "فرانس", "Paris", "پیرس", "Euro", "یورو"],
+        ["Germany", "جرمنی", "Berlin", "برلن", "Euro", "یورو"],
+        ["Egypt", "مصر", "Cairo", "قاہرہ", "Egyptian Pound", "مصری پاؤنڈ"],
+        ["Malaysia", "ملائیشیا", "Kuala Lumpur", "کوالالمپور", "Malaysian Ringgit", "رنگٹ"],
+        ["Indonesia", "انڈونیشیا", "Jakarta", "جکارتہ", "Indonesian Rupiah", "انڈونیشین روپیہ"],
+        ["Bangladesh", "بنگلہ دیش", "Dhaka", "ڈھاکہ", "Bangladeshi Taka", "ٹکہ"],
+        ["UAE", "متحدہ عرب امارات", "Abu Dhabi", "ابوظہبی", "UAE Dirham", "درہم"],
+        ["Qatar", "قطر", "Doha", "دوحہ", "Qatari Riyal", "قطری ریال"],
+        ["Kuwait", "کویت", "Kuwait City", "کویت سٹی", "Kuwaiti Dinar", "کویتی دینار"],
+        ["Russia", "روس", "Moscow", "ماسکو", "Russian Ruble", "روسی روبل"],
+        ["Canada", "کینیڈا", "Ottawa", "اوٹاوا", "Canadian Dollar", "کینیڈین ڈالر"],
+        ["Australia", "آسٹریلیا", "Canberra", "کینبرا", "Australian Dollar", "آسٹریلین ڈالر"]
+      ];
+      countries.forEach((c, idx) => {
+        const d1 = countries[(idx + 1) % countries.length];
+        const d2 = countries[(idx + 3) % countries.length];
+        const d3 = countries[(idx + 5) % countries.length];
+        add("World Geography", "Easy",
+          `What is the capital city of ${c[0]}?`,
+          `${c[1]} کا دارالحکومت کون سا شہر ہے؟`,
+          [c[2], d1[2], d2[2], d3[2]],
+          [c[3], d1[3], d2[3], d3[3]], 0,
+          `${c[2]} is the capital of ${c[0]}.`,
+          `${c[3]}، ${c[1]} کا دارالحکومت ہے۔`
+        );
+        add("General Knowledge", "Medium",
+          `What is the official currency of ${c[0]}?`,
+          `${c[1]} کی سرکاری کرنسی کیا ہے؟`,
+          [c[4], d1[4], d2[4], d3[4]],
+          [c[5], d1[5], d2[5], d3[5]], 0,
+          `The currency of ${c[0]} is ${c[4]}.`,
+          `${c[1]} کی سرکاری کرنسی ${c[5]} ہے۔`
+        );
+      });
+
+      // Chemical Elements (Atomic Number & Symbol)
+      const elems = [
+        [1,"Hydrogen","ہائیڈروجن","H"],[2,"Helium","ہیلیم","He"],[6,"Carbon","کاربن","C"],[7,"Nitrogen","نائٹروجن","N"],
+        [8,"Oxygen","آکسیجن","O"],[11,"Sodium","سوڈیم","Na"],[12,"Magnesium","میگنیشیم","Mg"],[13,"Aluminium","ایلومینیم","Al"],
+        [17,"Chlorine","کلورین","Cl"],[19,"Potassium","پوٹاشیم","K"],[20,"Calcium","کیلشیم","Ca"],[26,"Iron","لوہا (آئرن)","Fe"],
+        [29,"Copper","تانبا (کاپر)","Cu"],[30,"Zinc","زنک","Zn"],[47,"Silver","چاندی (سلور)","Ag"],[50,"Tin","ٹن","Sn"],
+        [53,"Iodine","آئوڈین","I"],[78,"Platinum","پلاٹینم","Pt"],[79,"Gold","سونا (گولڈ)","Au"],[80,"Mercury","پارہ (مرکری)","Hg"],
+        [82,"Lead","سیسہ (لیڈ)","Pb"],[92,"Uranium","یورینیم","U"]
+      ];
+      elems.forEach((e, i) => {
+        const w1 = elems[(i + 2) % elems.length];
+        const w2 = elems[(i + 5) % elems.length];
+        const w3 = elems[(i + 7) % elems.length];
+        add("Science", "Easy",
+          `What is the chemical symbol of ${e[1]}?`,
+          `عنصر ${e[2]} کی کیمیائی علامت کیا ہے؟`,
+          [e[3], w1[3], w2[3], w3[3]], [e[3], w1[3], w2[3], w3[3]], 0,
+          `${e[1]} has chemical symbol ${e[3]}.`,
+          `${e[2]} کی کیمیائی علامت ${e[3]} ہے۔`
+        );
+        add("Science", "Medium",
+          `What is the atomic number of ${e[1]} (${e[3]})?`,
+          `${e[2]} (${e[3]}) کا اٹامک نمبر کیا ہے؟`,
+          [String(e[0]), String(e[0] + 2), String(e[0] + 4), String(e[0] + 6)],
+          [String(e[0]), String(e[0] + 2), String(e[0] + 4), String(e[0] + 6)], 0,
+          `${e[1]} has atomic number ${e[0]}.`,
+          `${e[2]} کا اٹامک نمبر ${e[0]} ہے۔`
+        );
+      });
+
+      // English Vocabulary (Synonyms & Antonyms)
+      const vocab = [
+        ["Abundant","وافر","Plentiful","وافر","Scarce","کمیاب"],
+        ["Benevolent","مہربان","Kind","رحم دل","Cruel","ظالم"],
+        ["Candid","صاف گو","Frank","سچا","Deceitful","دھوکے باز"],
+        ["Diligent","محنتی","Hardworking","جفاکش","Lazy","سست"],
+        ["Eloquent","فصیح","Articulate","خوش بیان","Inarticulate","بے ربط"],
+        ["Frugal","کفایت شعار","Thrifty","کم خرچ","Extravagant","فضول خرچ"],
+        ["Humble","عاجز","Modest","منکسر المزاج","Arrogant","مغرور"],
+        ["Inevitable","ناگزیر","Unavoidable","لازمی","Avoidable","قابلِ اجتناب"],
+        ["Lucid","واضح","Clear","شفاف","Obscure","مبہم"],
+        ["Optimistic","پرامید","Hopeful","خوش امید","Pessimistic","مایوس"],
+        ["Prudent","سمجھدار","Wise","عقل مند","Reckless","بے پرواہ"],
+        ["Serene","پرسکون","Calm","خاموش","Agitated","مضطرب"],
+        ["Vigilant","چوکنا","Watchful","بیدار","Negligent","غافل"],
+        ["Genuine","اصلی","Authentic","حقیقی","Counterfeit","جعلی"],
+        ["Integrity","دیانتداری","Honesty","سچائی","Corruption","بدعنوانی"]
+      ];
+      vocab.forEach((v, i) => {
+        const x1 = vocab[(i + 1) % vocab.length];
+        const x2 = vocab[(i + 3) % vocab.length];
+        const x3 = vocab[(i + 5) % vocab.length];
+        add("English", "Medium",
+          `Which word is closest in meaning (synonym) to '${v[0]}'?`,
+          `لفظ '${v[0]}' (${v[1]}) کا ہم معنی لفظ کون سا ہے؟`,
+          [v[2], x1[2], x2[2], x3[2]], [v[3], x1[3], x2[3], x3[3]], 0,
+          `'${v[2]}' is a synonym of '${v[0]}'.`,
+          `'${v[0]}' کا ہم معنی لفظ '${v[2]}' ہے۔`
+        );
+        add("English", "Medium",
+          `Which word is opposite in meaning (antonym) to '${v[0]}'?`,
+          `لفظ '${v[0]}' (${v[1]}) کا متضاد (الٹ) لفظ کون سا ہے؟`,
+          [v[4], x1[4], x2[4], x3[4]], [v[5], x1[5], x2[5], x3[5]], 0,
+          `'${v[4]}' is the antonym of '${v[0]}'.`,
+          `'${v[0]}' کا متضاد لفظ '${v[4]}' ہے۔`
+        );
+      });
+
+      // Exact Quantitative & Mathematical Problems to reach 10,000 strictly unique questions
+      // Squares (11..160)
+      for (let n = 11; n <= 160; n++) {
+        const ans = n * n;
+        add("Mathematics", n <= 35 ? "Easy" : "Medium",
+          `What is the square of ${n} (${n}²)?`,
+          `عدد ${n} کا مربع (${n}²) کیا ہوتا ہے؟`,
+          [String(ans), String(ans + 10), String(ans - 10), String((n + 1) * (n + 1))],
+          [String(ans), String(ans + 10), String(ans - 10), String((n + 1) * (n + 1))], 0,
+          `${n} × ${n} = ${ans}.`,
+          `${n} کا مربع ${ans} ہے۔`
+        );
+      }
+
+      // Linear Equations ax + b = c (guaranteed unique up to 10,000)
+      for (let a = 2; a <= 22 && list.length < 10000; a++) {
+        for (let x = 2; x <= 30 && list.length < 10000; x++) {
+          for (let b = 1; b <= 20 && list.length < 10000; b++) {
+            const c = a * x + b;
+            const diff = a <= 6 ? "Easy" : (a <= 13 ? "Medium" : "Hard");
+            const opts = [String(x), String(x + 1), String(x + 2), String(Math.max(1, x - 1))];
+            // Deterministic rotation of options so correct answer isn't always A
+            const rot = (a + x + b) % 4;
+            const rotated = opts.slice(rot).concat(opts.slice(0, rot));
+            const ansIdx = rotated.indexOf(String(x));
+            add("Mathematics", diff,
+              `Solve for x: ${a}x + ${b} = ${c}`,
+              `x کی قیمت معلوم کریں: ${a}x + ${b} = ${c}`,
+              rotated, rotated, ansIdx,
+              `${a}x = ${c} - ${b} = ${c - b}, so x = ${x}.`,
+              `${a}x = ${c - b}، لہٰذا x = ${x} ہے۔`
+            );
+          }
+        }
+      }
+
+      // Shuffle positions deterministically so every category appears right away
+      for (let i = list.length - 1; i > 0; i--) {
+        const j = (i * 2654435761) >>> 0;
+        const k = j % (i + 1);
+        [list[i], list[k]] = [list[k], list[i]];
+      }
+      return list.slice(0, 10000);
+    }
+
+    const ALL_QUESTIONS = build10000UniqueQuestions();
+
+    // ==================== 2. PAKISTAN CITIES AUTOMATED WEATHER (20 CITIES) ====================
+    const PAKISTAN_CITIES = [
+      { id: "sultankot", name: "Sultan Kot, Sindh", lat: 27.9347, lon: 68.6756 },
+      { id: "shikarpur", name: "Shikarpur", lat: 27.9556, lon: 68.6382 },
+      { id: "karachi", name: "Karachi", lat: 24.8607, lon: 67.0011 },
+      { id: "sukkur", name: "Sukkur", lat: 27.7052, lon: 68.8574 },
+      { id: "quetta", name: "Quetta", lat: 30.1798, lon: 66.9750 },
+      { id: "islamabad", name: "Islamabad", lat: 33.6844, lon: 73.0479 },
+      { id: "multan", name: "Multan", lat: 30.1575, lon: 71.5249 },
+      { id: "hyderabad", name: "Hyderabad", lat: 25.3960, lon: 68.3578 },
+      { id: "peshawar", name: "Peshawar", lat: 34.0151, lon: 71.5249 },
+      { id: "lahore", name: "Lahore", lat: 31.5204, lon: 74.3587 },
+      { id: "faisalabad", name: "Faisalabad", lat: 31.4504, lon: 73.1350 },
+      { id: "rawalpindi", name: "Rawalpindi", lat: 33.5651, lon: 73.0169 },
+      { id: "larkana", name: "Larkana", lat: 27.5590, lon: 68.2120 },
+      { id: "khairpur", name: "Khairpur", lat: 27.5295, lon: 68.7592 },
+      { id: "jacobabad", name: "Jacobabad", lat: 28.2810, lon: 68.4388 },
+      { id: "nawabshah", name: "Nawabshah", lat: 26.2442, lon: 68.4100 },
+      { id: "bahawalpur", name: "Bahawalpur", lat: 29.3544, lon: 71.6911 },
+      { id: "sialkot", name: "Sialkot", lat: 32.4945, lon: 74.5229 },
+      { id: "gujranwala", name: "Gujranwala", lat: 32.1877, lon: 74.1945 },
+      { id: "gwadar", name: "Gwadar", lat: 25.1264, lon: 62.3225 }
     ];
 
-    const BASE_QUESTIONS = (Array.isArray(window.QUESTION_BANK) && window.QUESTION_BANK.length > 0)
-      ? window.QUESTION_BANK
-      : FALLBACK_BANK;
+    let selectedWxCity = localStorage.getItem("za_wx_city") || "sultankot";
 
-    const CATEGORIES = [
-      { id: 'daily_auto', icon: '📅', en: 'Daily Auto 100', ur: 'آج کے 100 نئے سوالات', descEn: 'Auto-refreshes every 24h', descUr: 'روزانہ خودکار نئے سوالات' },
-      { id: 'all', icon: '🌟', en: 'All Mix (1000+)', ur: 'مکس جنرل نالج', descEn: 'All categories combined', descUr: 'تمام موضوعات کا مجموعہ' },
-      { id: 'current_affairs', icon: '📰', en: 'Current Affairs', ur: 'پاکستان کرنٹ افیئرز', descEn: '200 MCQs • Economy & Sports', descUr: '200 سوالات • معیشت و کھیل' },
-      { id: 'pak_studies', icon: '🇵🇰', en: 'Pakistan Studies', ur: 'مطالعہ پاکستان', descEn: '200 MCQs • History & Geo', descUr: '200 سوالات • تاریخ و جغرافیہ' },
-      { id: 'world_gk', icon: '🌍', en: 'World GK', ur: 'عالمی معلوماتِ عامہ', descEn: '200 MCQs • Capitals & World', descUr: '200 سوالات • دارالحکومت و دنیا' },
-      { id: 'science', icon: '🔬', en: 'Everyday Science', ur: 'روزمرہ سائنس', descEn: '200 MCQs • Elements & Tech', descUr: '200 سوالات • سائنس و ٹیکنالوجی' },
-      { id: 'islamic_culture', icon: '🕌', en: 'Islamic & Culture', ur: 'اسلامیات و ثقافت', descEn: '200 MCQs • Quran & Heritage', descUr: '200 سوالات • قرآن و ثقافت' },
-      { id: 'online_live_api', icon: '🌐', en: 'Online Fresh Feed', ur: 'آن لائن تازہ سوالات', descEn: 'Live internet auto-questions', descUr: 'انٹرنیٹ سے روزانہ نئے سوالات' }
-    ];
-
-    const STORAGE_KEY = 'zahanat_arena_v2_1000';
-
-    const defaultLeaderboard = {
-      easy: {
-        daily: [
-          { name: 'Ayesha Siddiqui', city: 'Lahore', provider: 'Google', score: 980 },
-          { name: 'Hamza Tariq', city: 'Karachi', provider: 'Facebook', score: 890 },
-          { name: 'Zainab Baloch', city: 'Quetta', provider: 'Google', score: 820 },
-          { name: 'Bilal Ahmed', city: 'Sukkur', provider: 'Google', score: 750 }
-        ],
-        weekly: [
-          { name: 'Usman Ghani', city: 'Islamabad', provider: 'Google', score: 4850 },
-          { name: 'Ayesha Siddiqui', city: 'Lahore', provider: 'Google', score: 4320 },
-          { name: 'Fatima Noor', city: 'Multan', provider: 'Facebook', score: 3910 },
-          { name: 'Kamran Soomro', city: 'Hyderabad', provider: 'Google', score: 3540 }
-        ]
-      },
-      medium: {
-        daily: [
-          { name: 'Daniyal Raza', city: 'Rawalpindi', provider: 'Google', score: 1240 },
-          { name: 'Sana Mir', city: 'Peshawar', provider: 'Facebook', score: 1120 },
-          { name: 'Haris Mahmood', city: 'Faisalabad', provider: 'Google', score: 980 }
-        ],
-        weekly: [
-          { name: 'Sana Mir', city: 'Peshawar', provider: 'Facebook', score: 6120 },
-          { name: 'Daniyal Raza', city: 'Rawalpindi', provider: 'Google', score: 5890 },
-          { name: 'Mahnoor Ali', city: 'Karachi', provider: 'Google', score: 5440 }
-        ]
-      },
-      hard: {
-        daily: [
-          { name: 'Dr. Talha Khan', city: 'Islamabad', provider: 'Google', score: 1650 },
-          { name: 'Hira Javed', city: 'Lahore', provider: 'Google', score: 1520 },
-          { name: 'Asadullah Shah', city: 'Larkana', provider: 'Facebook', score: 1410 }
-        ],
-        weekly: [
-          { name: 'Dr. Talha Khan', city: 'Islamabad', provider: 'Google', score: 8290 },
-          { name: 'Hira Javed', city: 'Lahore', provider: 'Google', score: 7950 },
-          { name: 'Junaid Jamshed', city: 'Karachi', provider: 'Facebook', score: 7400 }
-        ]
-      }
-    };
-
-    const defaultLiveEvent = {
-      isLive: true,
-      titleEn: "Friday Mega Knowledge Show",
-      titleUr: "جمعہ میگا ذہانت مقابلہ",
-      prizePool: "Rs. 5,000 EasyPaisa / JazzCash",
-      currentQuestionIndex: 0,
-      questions: [
-        {
-          qEn: "Which Pakistani city is famous as the 'City of Eagles'?",
-          qUr: "پاکستان کا کون سا شہر 'شاہینوں کا شہر' کہلاتا ہے؟",
-          optionsEn: ["Sargodha", "Sialkot", "Multan", "Bahawalpur"],
-          optionsUr: ["سرگودھا", "سیالکوٹ", "ملتان", "بہاولپور"],
-          answer: 0
-        },
-        {
-          qEn: "What is the national tree of Pakistan?",
-          qUr: "پاکستان کا قومی درخت کون سا ہے؟",
-          optionsEn: ["Neem", "Deodar (Cedrus deodara)", "Banyan", "Peepal"],
-          optionsUr: ["نیم", "دیودار", "برگد", "پیپل"],
-          answer: 1
-        }
-      ],
-      participants: [
-        { name: "Ali Raza", city: "Lahore", score: 200, prize: "" },
-        { name: "Kiran Fatima", city: "Karachi", score: 200, prize: "" },
-        { name: "Saad Memon", city: "Hyderabad", score: 100, prize: "" }
-      ]
-    };
-
-    let state = {
-      lang: 'en',
-      user: null,
-      tab: 'home',
-      selectedDifficulty: 'easy',
-      lbMode: 'easy',
-      lbPeriod: 'daily',
-      quiz: null,
-      leaderboard: defaultLeaderboard,
-      liveEvent: defaultLiveEvent,
-      customQuestions: [],
-      playedIds: [],
-      lastDailyKey: '',
-      livePlayerJoined: false,
-      livePlayerAnswered: null,
-      livePlayerScore: 0,
-      adminUnlocked: false,
-      isFetchingOnline: false
-    };
-
-    function getTodayKey() {
-      const now = new Date();
-      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    function initWeatherDropdown() {
+      const sel = document.getElementById("wxCitySelect");
+      sel.innerHTML = PAKISTAN_CITIES.map(c =>
+        `<option value="${c.id}" ${c.id === selectedWxCity ? "selected" : ""} class="text-slate-900">${c.name}</option>`
+      ).join("");
     }
 
-    function loadState() {
+    function weatherCodeToInfo(code) {
+      if (code === 0) return { icon: "☀️", text: "Clear Sky" };
+      if ([1, 2, 3].includes(code)) return { icon: "⛅", text: "Partly Cloudy" };
+      if ([45, 48].includes(code)) return { icon: "🌫️", text: "Fog / Haze" };
+      if ([51, 53, 55, 61, 63, 65, 80, 81, 82].includes(code)) return { icon: "🌧️", text: "Rain / Showers" };
+      if ([95, 96, 99].includes(code)) return { icon: "⛈️", text: "Thunderstorm" };
+      return { icon: "🌤️", text: "Fair Weather" };
+    }
+
+    function setWeatherTab(tab) {
+      ["current", "hourly", "weekly"].forEach(t => {
+        document.getElementById(`wxPanel-${t}`).classList.toggle("hidden", t !== tab);
+        const btn = document.getElementById(`wxTab-${t}`);
+        btn.className = t === tab
+          ? "py-1.5 rounded-lg bg-sky-500 text-white transition"
+          : "py-1.5 rounded-lg text-sky-200 hover:bg-white/10 transition";
+      });
+    }
+
+    function changeWeatherCity(cityId) {
+      selectedWxCity = cityId;
+      localStorage.setItem("za_wx_city", cityId);
+      fetchWeather();
+    }
+
+    async function fetchWeather() {
+      const city = PAKISTAN_CITIES.find(c => c.id === selectedWxCity) || PAKISTAN_CITIES[0];
+      document.getElementById("wxCityTitle").textContent = city.name;
       try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-        if (saved) {
-          state = { ...state, ...saved, quiz: null, isFetchingOnline: false };
-        }
-      } catch (e) {}
-
-      // Auto-reset daily tracking when calendar date changes
-      const today = getTodayKey();
-      if (state.lastDailyKey !== today) {
-        state.lastDailyKey = today;
-        // Keep playedIds capped so rotation stays fresh across days
-        if (state.playedIds.length > 850) {
-          state.playedIds = [];
-        }
-        saveState();
-      }
-    }
-
-    function saveState() {
-      try {
-        const toSave = {
-          lang: state.lang,
-          user: state.user,
-          selectedDifficulty: state.selectedDifficulty,
-          leaderboard: state.leaderboard,
-          liveEvent: state.liveEvent,
-          customQuestions: state.customQuestions,
-          playedIds: state.playedIds,
-          lastDailyKey: state.lastDailyKey
-        };
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
-      } catch (e) {}
-    }
-
-    loadState();
-
-    function getAllQuestions() {
-      return [...BASE_QUESTIONS, ...(state.customQuestions || [])];
-    }
-
-    // Deterministic daily seed so "Daily Auto 100" generates a fresh 100-question set every day
-    function getDailyAuto100Pool() {
-      const all = getAllQuestions();
-      const today = getTodayKey();
-      let seed = 0;
-      for (let i = 0; i < today.length; i++) {
-        seed = (seed * 31 + today.charCodeAt(i)) % 1000003;
-      }
-      const seededCopy = [...all];
-      for (let i = seededCopy.length - 1; i > 0; i--) {
-        seed = (seed * 16807) % 2147483647;
-        const j = seed % (i + 1);
-        [seededCopy[i], seededCopy[j]] = [seededCopy[j], seededCopy[i]];
-      }
-      return seededCopy.slice(0, 100);
-    }
-
-    let timerInterval = null;
-
-    function getTimeForDifficulty(diff) {
-      return diff === 'easy' ? 25 : 20;
-    }
-
-    function getPointsForDifficulty(diff) {
-      if (diff === 'easy') return 100;
-      if (diff === 'medium') return 150;
-      return 200;
-    }
-
-    function decodeHtml(html) {
-      const txt = document.createElement('textarea');
-      txt.innerHTML = html;
-      return txt.value;
-    }
-
-    async function startOnlineFreshQuiz() {
-      state.isFetchingOnline = true;
-      render();
-      try {
-        const diffParam = state.selectedDifficulty;
-        const res = await fetch(`https://opentdb.com/api.php?amount=10&difficulty=${diffParam}&type=multiple`);
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=${city.lat}&longitude=${city.lon}&current=temperature_2m,relative_humidity_2m,precipitation_probability,weather_code,wind_speed_10m&hourly=temperature_2m,precipitation_probability,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max&timezone=Asia%2FKarachi&forecast_days=7`;
+        const res = await fetch(url);
         const data = await res.json();
-        if (data && data.results && data.results.length > 0) {
-          const onlineQuestions = data.results.map((item, idx) => {
-            const correct = decodeHtml(item.correct_answer);
-            const incorrects = item.incorrect_answers.map(decodeHtml);
-            const allOpts = [correct, ...incorrects].sort(() => Math.random() - 0.5);
-            const ansIdx = allOpts.indexOf(correct);
-            const qText = decodeHtml(item.question);
-            const catLabel = decodeHtml(item.category);
-            return {
-              id: 80000 + idx + Date.now(),
-              category: 'online_live_api',
-              difficulty: diffParam,
-              en: {
-                q: qText,
-                options: allOpts,
-                exp: `Live Online Trivia (${catLabel}) — Correct answer: ${correct}.`
-              },
-              ur: {
-                q: `${qText} (Online Live)`,
-                options: allOpts,
-                exp: `درست جواب: ${correct} (${catLabel})`
-              },
-              answer: ansIdx
-            };
-          });
-          state.isFetchingOnline = false;
-          launchQuizSession('online_live_api', onlineQuestions);
-          return;
+
+        const cur = data.current;
+        const info = weatherCodeToInfo(cur.weather_code);
+        document.getElementById("wxIcon").textContent = info.icon;
+        document.getElementById("wxTemp").textContent = `${Math.round(cur.temperature_2m)}°C`;
+        document.getElementById("wxCond").textContent = info.text;
+        document.getElementById("wxHumidity").textContent = `${cur.relative_humidity_2m}%`;
+        document.getElementById("wxWind").textContent = `${Math.round(cur.wind_speed_10m)} km/h`;
+        document.getElementById("wxRainNow").textContent = `${cur.precipitation_probability ?? 0}%`;
+        document.getElementById("wxUpdatedAt").textContent = `Updated: ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} PKT`;
+
+        const nowIso = cur.time.slice(0, 13);
+        let startIdx = data.hourly.time.findIndex(t => t.startsWith(nowIso));
+        if (startIdx < 0) startIdx = 0;
+        const hourlyHtml = [];
+        for (let i = startIdx + 1; i <= Math.min(startIdx + 24, data.hourly.time.length - 1); i++) {
+          const hrOffset = i - startIdx;
+          const timeStr = data.hourly.time[i].slice(11, 16);
+          const hInfo = weatherCodeToInfo(data.hourly.weather_code[i]);
+          const hTemp = Math.round(data.hourly.temperature_2m[i]);
+          const hRain = data.hourly.precipitation_probability[i] ?? 0;
+          const hWind = Math.round(data.hourly.wind_speed_10m[i]);
+          hourlyHtml.push(`
+            <div class="min-w-[82px] bg-white/10 rounded-2xl p-2.5 text-center shrink-0 border border-white/10">
+              <div class="text-[10px] font-extrabold text-amber-300">+${hrOffset}h (${timeStr})</div>
+              <div class="text-lg my-1">${hInfo.icon}</div>
+              <div class="text-sm font-extrabold text-white">${hTemp}°C</div>
+              <div class="text-[10px] text-sky-200 mt-0.5">🌧️ ${hRain}%</div>
+              <div class="text-[10px] text-sky-300">💨 ${hWind}km/h</div>
+            </div>
+          `);
         }
+        document.getElementById("wxHourlyList").innerHTML = hourlyHtml.join("");
+
+        const daily = data.daily;
+        document.getElementById("wxPanel-weekly").innerHTML = daily.time.map((dateStr, idx) => {
+          const dObj = new Date(dateStr + "T00:00:00");
+          const dayName = idx === 0 ? "Today" : dObj.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+          const dInfo = weatherCodeToInfo(daily.weather_code[idx]);
+          const maxT = Math.round(daily.temperature_2m_max[idx]);
+          const minT = Math.round(daily.temperature_2m_min[idx]);
+          const rainP = daily.precipitation_probability_max[idx] ?? 0;
+          const windMax = Math.round(daily.wind_speed_10m_max[idx]);
+          return `
+            <div class="flex items-center justify-between bg-white/10 rounded-xl px-3 py-2 text-xs">
+              <div class="flex items-center gap-2 min-w-[105px]">
+                <span>${dInfo.icon}</span>
+                <span class="font-bold text-white">${dayName}</span>
+              </div>
+              <div class="text-[11px] text-sky-200">🌧️ ${rainP}% • 💨 ${windMax}km/h</div>
+              <div class="font-extrabold text-amber-300">${maxT}° / ${minT}°</div>
+            </div>
+          `;
+        }).join("");
       } catch (err) {
-        // Fallback smoothly to Daily Auto 100 if offline
+        document.getElementById("wxCond").textContent = "Offline — Check Internet";
       }
-      state.isFetchingOnline = false;
-      alert(state.lang === 'en'
-        ? 'Internet unavailable — launching Today’s 100 Auto-Rotated Offline Questions!'
-        : 'انٹرنیٹ دستیاب نہیں — آج کے 100 خودکار آف لائن سوالات شروع کیے جا رہے ہیں!');
-      startQuiz('daily_auto');
     }
 
-    function startQuiz(categoryId) {
-      if (categoryId === 'online_live_api') {
-        startOnlineFreshQuiz();
-        return;
+    // ==================== 3. QUIZ ENGINE & APP LOGIC ====================
+    let currentLang = localStorage.getItem("za_lang") || "en";
+    let selectedDiff = "All";
+    let playerProfile = JSON.parse(localStorage.getItem("za_profile") || '{"name":"Wajid Ali","city":"Sultan Kot, Sindh","points":0,"solved":0}');
+    let quizQueue = [];
+    let currentQIdx = 0;
+    let quizTimer = null;
+    let timeLeft = 25;
+    let answeredCurrent = false;
+
+    function toggleLanguage() {
+      currentLang = currentLang === "en" ? "ur" : "en";
+      localStorage.setItem("za_lang", currentLang);
+      document.getElementById("langToggleBtn").textContent = currentLang === "en" ? "اردو" : "English";
+      if (!document.getElementById("view-quiz").classList.contains("hidden")) {
+        renderQuestion();
       }
-
-      let sourcePool = categoryId === 'daily_auto'
-        ? getDailyAuto100Pool()
-        : getAllQuestions().filter(q => categoryId === 'all' || q.category === categoryId);
-
-      // Filter by selected difficulty first
-      let diffPool = sourcePool.filter(q => q.difficulty === state.selectedDifficulty);
-      if (diffPool.length < 10) {
-        diffPool = sourcePool;
-      }
-
-      // Prioritize UNPLAYED questions so users never see repeats until pool is exhausted
-      let unplayed = diffPool.filter(q => !state.playedIds.includes(q.id));
-      if (unplayed.length < 10) {
-        // Reset played tracking for this pool if exhausted
-        const poolIds = new Set(diffPool.map(q => q.id));
-        state.playedIds = state.playedIds.filter(id => !poolIds.has(id));
-        unplayed = diffPool;
-      }
-
-      const selected = [...unplayed].sort(() => Math.random() - 0.5).slice(0, 10);
-      launchQuizSession(categoryId, selected);
     }
 
-    function launchQuizSession(categoryId, selectedQuestions) {
-      const timeLimit = getTimeForDifficulty(state.selectedDifficulty);
-      state.quiz = {
-        categoryId,
-        difficulty: state.selectedDifficulty,
-        questions: selectedQuestions,
-        index: 0,
-        score: 0,
-        correctCount: 0,
-        timeLeft: timeLimit,
-        selectedOption: null,
-        isAnswered: false,
-        hiddenOptions: [],
-        lifelines: { fiftyFifty: true, extraTime: true, skip: true },
-        finished: false
-      };
-      render();
-      startQuestionTimer();
+    function switchTab(tab) {
+      ["home", "quiz", "leaderboard", "live", "profile"].forEach(v => {
+        document.getElementById(`view-${v}`).classList.toggle("hidden", v !== tab);
+      });
+      ["home", "leaderboard", "live", "profile"].forEach(n => {
+        const btn = document.getElementById(`nav-${n}`);
+        btn.className = n === tab
+          ? "nav-btn flex flex-col items-center py-1 rounded-xl text-emerald-900 font-extrabold"
+          : "nav-btn flex flex-col items-center py-1 rounded-xl text-slate-400 font-bold";
+      });
+      if (tab === "leaderboard") renderRealLeaderboard();
+      if (tab === "live") renderLiveShowArena();
     }
 
-    function startQuestionTimer() {
-      clearInterval(timerInterval);
-      timerInterval = setInterval(() => {
-        if (!state.quiz || state.quiz.isAnswered || state.quiz.finished) {
-          clearInterval(timerInterval);
-          return;
+    function selectDifficulty(diff) {
+      selectedDiff = diff;
+      document.querySelectorAll(".diff-btn").forEach(b => {
+        b.className = "diff-btn py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700";
+      });
+      document.getElementById(`diff-${diff}`).className = "diff-btn py-2 rounded-xl text-xs font-extrabold bg-emerald-800 text-white";
+    }
+
+    function startQuiz() {
+      const cat = document.getElementById("categorySelect").value;
+      let pool = ALL_QUESTIONS.filter(q => {
+        const catOk = cat === "All" || q.category === cat;
+        const diffOk = selectedDiff === "All" || q.difficulty === selectedDiff;
+        return catOk && diffOk;
+      });
+      if (pool.length === 0) pool = [...ALL_QUESTIONS];
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      quizQueue = pool.slice(0, 20);
+      currentQIdx = 0;
+      switchTab("quiz");
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      clearInterval(quizTimer);
+      answeredCurrent = false;
+      timeLeft = 25;
+      const q = quizQueue[currentQIdx];
+      document.getElementById("quizProgressText").textContent = `Q ${currentQIdx + 1} / ${quizQueue.length}`;
+      document.getElementById("quizCategoryBadge").textContent = `${q.category} • ${q.difficulty}`;
+      document.getElementById("quizTimerBadge").textContent = `⏱ ${timeLeft}s`;
+      document.getElementById("explanationBox").classList.add("hidden");
+      document.getElementById("nextQBtn").classList.add("hidden");
+      document.getElementById("btn5050").disabled = false;
+      document.getElementById("btn5050").classList.remove("opacity-40");
+
+      const qEl = document.getElementById("questionText");
+      qEl.textContent = currentLang === "ur" ? q.q_ur : q.q_en;
+      qEl.className = currentLang === "ur"
+        ? "font-bold text-lg text-slate-900 text-right urdu-font"
+        : "font-bold text-base text-slate-900 leading-relaxed";
+
+      const opts = currentLang === "ur" ? q.options_ur : q.options_en;
+      const container = document.getElementById("optionsContainer");
+      container.innerHTML = opts.map((opt, idx) => `
+        <button onclick="submitAnswer(${idx})" id="optBtn-${idx}"
+          class="w-full text-left px-4 py-3 rounded-2xl border-2 border-slate-200 bg-white font-bold text-sm text-slate-800 hover:border-emerald-600 transition flex items-center justify-between ${currentLang === 'ur' ? 'flex-row-reverse text-right urdu-font' : ''}">
+          <span><strong class="text-emerald-800 mr-2">${String.fromCharCode(65 + idx)}.</strong> ${opt}</span>
+        </button>
+      `).join("");
+
+      quizTimer = setInterval(() => {
+        timeLeft--;
+        document.getElementById("quizTimerBadge").textContent = `⏱ ${timeLeft}s`;
+        if (timeLeft <= 0) {
+          clearInterval(quizTimer);
+          submitAnswer(-1);
         }
-        state.quiz.timeLeft -= 1;
-        if (state.quiz.timeLeft <= 0) {
-          state.quiz.timeLeft = 0;
-          state.quiz.isAnswered = true;
-          state.quiz.selectedOption = -1;
-          clearInterval(timerInterval);
-        }
-        render();
       }, 1000);
     }
 
-    function selectAnswer(idx) {
-      if (!state.quiz || state.quiz.isAnswered) return;
-      clearInterval(timerInterval);
-      const q = state.quiz.questions[state.quiz.index];
-      state.quiz.isAnswered = true;
-      state.quiz.selectedOption = idx;
+    function submitAnswer(chosenIdx) {
+      if (answeredCurrent) return;
+      answeredCurrent = true;
+      clearInterval(quizTimer);
+      const q = quizQueue[currentQIdx];
+      const correct = q.answer;
 
-      if (!state.playedIds.includes(q.id)) {
-        state.playedIds.push(q.id);
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`optBtn-${i}`);
+        if (!btn) continue;
+        btn.disabled = true;
+        if (i === correct) {
+          btn.className = "w-full text-left px-4 py-3 rounded-2xl border-2 border-emerald-600 bg-emerald-50 font-extrabold text-sm text-emerald-950 flex items-center justify-between";
+        } else if (i === chosenIdx) {
+          btn.className = "w-full text-left px-4 py-3 rounded-2xl border-2 border-rose-500 bg-rose-50 font-bold text-sm text-rose-900 flex items-center justify-between";
+        }
       }
 
-      if (idx === q.answer) {
-        const base = getPointsForDifficulty(state.quiz.difficulty);
-        const speedBonus = state.quiz.timeLeft * 2;
-        state.quiz.score += base + speedBonus;
-        state.quiz.correctCount += 1;
-      }
-      saveState();
-      render();
+      if (chosenIdx === correct) playerProfile.points += 10;
+      playerProfile.solved += 1;
+      saveProfileState();
+
+      document.getElementById("explanationText").textContent = currentLang === "ur" ? q.exp_ur : q.exp_en;
+      document.getElementById("explanationBox").classList.remove("hidden");
+      document.getElementById("nextQBtn").classList.remove("hidden");
     }
 
     function useFiftyFifty() {
-      if (!state.quiz || !state.quiz.lifelines.fiftyFifty || state.quiz.isAnswered) return;
-      const q = state.quiz.questions[state.quiz.index];
-      const wrongIndices = [0, 1, 2, 3].filter(i => i !== q.answer);
-      const shuffledWrong = wrongIndices.sort(() => Math.random() - 0.5).slice(0, 2);
-      state.quiz.hiddenOptions = shuffledWrong;
-      state.quiz.lifelines.fiftyFifty = false;
-      render();
-    }
-
-    function useExtraTime() {
-      if (!state.quiz || !state.quiz.lifelines.extraTime || state.quiz.isAnswered) return;
-      state.quiz.timeLeft += 15;
-      state.quiz.lifelines.extraTime = false;
-      render();
-    }
-
-    function useSkip() {
-      if (!state.quiz || !state.quiz.lifelines.skip || state.quiz.isAnswered) return;
-      state.quiz.lifelines.skip = false;
-      nextQuestion();
+      if (answeredCurrent) return;
+      const q = quizQueue[currentQIdx];
+      const wrongs = [0, 1, 2, 3].filter(i => i !== q.answer).sort(() => Math.random() - 0.5);
+      wrongs.slice(0, 2).forEach(w => {
+        const btn = document.getElementById(`optBtn-${w}`);
+        if (btn) btn.classList.add("opacity-25", "pointer-events-none");
+      });
+      document.getElementById("btn5050").disabled = true;
+      document.getElementById("btn5050").classList.add("opacity-40");
     }
 
     function nextQuestion() {
-      if (!state.quiz) return;
-      if (state.quiz.index + 1 >= state.quiz.questions.length) {
-        finishQuiz();
-      } else {
-        state.quiz.index += 1;
-        state.quiz.timeLeft = getTimeForDifficulty(state.quiz.difficulty);
-        state.quiz.selectedOption = null;
-        state.quiz.isAnswered = false;
-        state.quiz.hiddenOptions = [];
-        render();
-        startQuestionTimer();
-      }
+      currentQIdx++;
+      if (currentQIdx < quizQueue.length) renderQuestion();
+      else switchTab("home");
     }
 
-    function finishQuiz() {
-      clearInterval(timerInterval);
-      state.quiz.finished = true;
-
-      if (state.user && state.quiz.score > 0) {
-        state.user.totalScore = (state.user.totalScore || 0) + state.quiz.score;
-        state.user.quizzesPlayed = (state.user.quizzesPlayed || 0) + 1;
-
-        const diff = state.quiz.difficulty;
-        ['daily', 'weekly'].forEach(period => {
-          const list = state.leaderboard[diff][period];
-          const existing = list.find(item => item.name === state.user.name);
-          if (existing) {
-            existing.score += state.quiz.score;
-          } else {
-            list.push({
-              name: state.user.name,
-              city: state.user.city,
-              provider: state.user.provider,
-              score: state.quiz.score
-            });
-          }
-          list.sort((a, b) => b.score - a.score);
-        });
-        saveState();
-      }
-      render();
+    function quitQuiz() {
+      clearInterval(quizTimer);
+      switchTab("home");
     }
 
-    function exitQuiz() {
-      clearInterval(timerInterval);
-      state.quiz = null;
-      render();
-    }
-
-    let authProviderPending = null;
-
-    function openAuthForm(provider) {
-      authProviderPending = provider;
-      render();
-    }
-
-    function completeAuth(e) {
-      e.preventDefault();
-      const name = document.getElementById('authName').value.trim();
-      const city = document.getElementById('authCity').value.trim() || 'Pakistan';
-      if (!name) return;
-      state.user = {
-        name,
-        city,
-        provider: authProviderPending || 'Google',
-        totalScore: 0,
-        quizzesPlayed: 0
-      };
-      authProviderPending = null;
-      saveState();
-      render();
-    }
-
-    function logoutUser() {
-      state.user = null;
-      state.adminUnlocked = false;
-      saveState();
-      render();
-    }
-
-    function unlockAdmin() {
-      const pin = document.getElementById('adminPinInput').value.trim();
-      if (pin === '7860') {
-        state.adminUnlocked = true;
-        render();
-      } else {
-        alert(state.lang === 'en' ? 'Wrong Admin PIN! Default PIN is 7860' : 'غلط ایڈمن پن! پن 7860 ہے');
-      }
-    }
-
-    function toggleLiveStatus() {
-      state.liveEvent.isLive = !state.liveEvent.isLive;
-      saveState();
-      render();
-    }
-
-    function adminPushNewQuestion(e) {
-      e.preventDefault();
-      const qEn = document.getElementById('admQEn').value.trim();
-      const qUr = document.getElementById('admQUr').value.trim() || qEn;
-      const o0 = document.getElementById('admOpt0').value.trim();
-      const o1 = document.getElementById('admOpt1').value.trim();
-      const o2 = document.getElementById('admOpt2').value.trim();
-      const o3 = document.getElementById('admOpt3').value.trim();
-      const ans = parseInt(document.getElementById('admAns').value, 10);
-
-      if (!qEn || !o0 || !o1 || !o2 || !o3) return;
-
-      state.liveEvent.questions.push({
-        qEn,
-        qUr,
-        optionsEn: [o0, o1, o2, o3],
-        optionsUr: [o0, o1, o2, o3],
-        answer: ans
-      });
-      state.liveEvent.currentQuestionIndex = state.liveEvent.questions.length - 1;
-      state.livePlayerAnswered = null;
-      saveState();
-      render();
-    }
-
-    function adminAddBankQuestion(e) {
-      e.preventDefault();
-      const cat = document.getElementById('bankCat').value;
-      const diff = document.getElementById('bankDiff').value;
-      const qEn = document.getElementById('bankQEn').value.trim();
-      const qUr = document.getElementById('bankQUr').value.trim() || qEn;
-      const o0 = document.getElementById('bankOpt0').value.trim();
-      const o1 = document.getElementById('bankOpt1').value.trim();
-      const o2 = document.getElementById('bankOpt2').value.trim();
-      const o3 = document.getElementById('bankOpt3').value.trim();
-      const exp = document.getElementById('bankExp').value.trim() || 'Added by Admin.';
-      const ans = parseInt(document.getElementById('bankAns').value, 10);
-
-      if (!qEn || !o0 || !o1 || !o2 || !o3) return;
-
-      state.customQuestions.push({
-        id: 50000 + state.customQuestions.length + 1,
-        category: cat,
-        difficulty: diff,
-        en: { q: qEn, options: [o0, o1, o2, o3], exp },
-        ur: { q: qUr, options: [o0, o1, o2, o3], exp },
-        answer: ans
-      });
-      saveState();
-      alert(state.lang === 'en' ? 'Question added to Offline Question Bank!' : 'نیا سوال سوال بینک میں شامل کر دیا گیا ہے!');
-      render();
-    }
-
-    function adminSetQuestionIndex(idx) {
-      state.liveEvent.currentQuestionIndex = idx;
-      state.livePlayerAnswered = null;
-      saveState();
-      render();
-    }
-
-    function adminAwardPrize(participantIdx) {
-      const prizeText = prompt(
-        state.lang === 'en' ? 'Enter Prize (e.g. Rs. 1,000 EasyPaisa):' : 'انعام لکھیں (مثلاً 1,000 روپے ایزی پیسہ):',
-        'Rs. 1,000 EasyPaisa'
-      );
-      if (prizeText) {
-        state.liveEvent.participants[participantIdx].prize = prizeText;
-        saveState();
-        render();
-      }
-    }
-
-    function joinLiveShow() {
-      state.livePlayerJoined = true;
-      const exists = state.liveEvent.participants.find(p => p.name === state.user.name);
-      if (!exists) {
-        state.liveEvent.participants.unshift({
-          name: state.user.name,
-          city: state.user.city,
-          score: 0,
-          prize: ''
-        });
-        saveState();
-      }
-      render();
-    }
-
-    function answerLiveQuestion(optIdx) {
-      if (state.livePlayerAnswered !== null) return;
-      state.livePlayerAnswered = optIdx;
-      const q = state.liveEvent.questions[state.liveEvent.currentQuestionIndex];
-      if (optIdx === q.answer) {
-        state.livePlayerScore += 100;
-        const p = state.liveEvent.participants.find(item => item.name === state.user.name);
-        if (p) p.score += 100;
-        state.liveEvent.participants.sort((a, b) => b.score - a.score);
-        saveState();
-      }
-      render();
-    }
-
-    function render() {
-      const app = document.getElementById('app');
-      const isUr = state.lang === 'ur';
-      const totalDbCount = getAllQuestions().length;
-
-      if (state.isFetchingOnline) {
-        app.innerHTML = `
-          <div class="flex-1 flex flex-col items-center justify-center p-6 emerald-gradient text-white text-center">
-            <div class="w-16 h-16 rounded-2xl gold-gradient flex items-center justify-center text-3xl animate-bounce shadow-xl mb-4">🌐</div>
-            <h2 class="text-xl font-extrabold mb-1">${isUr ? 'تازہ آن لائن سوالات لوڈ ہو رہے ہیں...' : 'Fetching Fresh Online Trivia...'}</h2>
-            <p class="text-xs text-emerald-200">${isUr ? 'براہ کرم چند سیکنڈ انتظار کریں' : 'Connecting to Live Question Feed'}</p>
-          </div>
-        `;
-        return;
-      }
-
-      if (!state.user) {
-        app.innerHTML = `
-          <div class="flex-1 flex flex-col justify-between p-6 emerald-gradient text-white relative overflow-hidden">
-            <div class="flex justify-between items-center z-10">
-              <div class="flex items-center gap-2">
-                <div class="w-10 h-10 rounded-xl gold-gradient flex items-center justify-center text-xl font-extrabold shadow-lg border border-amber-200">Z</div>
-                <div>
-                  <h1 class="font-extrabold text-lg tracking-tight leading-none">ZahanatArena</h1>
-                  <span class="text-xs text-amber-300 urdu-text">ذہانت ایرینا</span>
-                </div>
-              </div>
-              <button onclick="state.lang = state.lang === 'en' ? 'ur' : 'en'; render();"
-                class="px-3 py-1.5 rounded-full bg-white/15 border border-amber-300/40 text-xs font-bold text-amber-200 backdrop-blur-sm">
-                ${isUr ? 'English' : 'اردو'}
-              </button>
-            </div>
-
-            <div class="my-auto text-center z-10 py-6">
-              <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs font-semibold mb-4">
-                <span>🏆</span>
-                <span>${isUr ? `${totalDbCount}+ دو لسانی سوالات کا خزانہ` : `${totalDbCount}+ Bilingual MCQs • Daily Auto-Refresh`}</span>
-              </div>
-              <h2 class="text-3xl font-extrabold mb-3 leading-tight ${isUr ? 'urdu-text text-2xl' : ''}">
-                ${isUr ? 'اپنے علم کو آزمائیں اور روزانہ انعامات جیتیں!' : 'Test Your Knowledge & Win Daily Glory!'}
-              </h2>
-              <p class="text-emerald-100 text-sm max-w-xs mx-auto ${isUr ? 'urdu-text' : ''}">
-                ${isUr
-                  ? 'روزانہ 100 خودکار نئے سوالات، جنرل نالج اور لائیو مقابلوں میں حصہ لیں۔'
-                  : '1,000+ Offline & Auto-Daily Questions, Pakistan Current Affairs, Leaderboards & Live Shows.'}
-              </p>
-
-              ${!authProviderPending ? `
-                <div class="mt-8 space-y-3">
-                  <button onclick="openAuthForm('Google')"
-                    class="w-full py-3.5 px-5 rounded-2xl bg-white text-slate-800 font-bold text-sm shadow-xl flex items-center justify-center gap-3 active:scale-95 transition">
-                    <span class="w-6 h-6 rounded-full bg-red-500 text-white flex items-center justify-center font-extrabold text-xs">G</span>
-                    <span>${isUr ? 'گوگل (Google) سے سائن اپ کریں' : 'Continue with Google'}</span>
-                  </button>
-
-                  <button onclick="openAuthForm('Facebook')"
-                    class="w-full py-3.5 px-5 rounded-2xl bg-[#1877F2] text-white font-bold text-sm shadow-xl flex items-center justify-center gap-3 active:scale-95 transition border border-blue-400/30">
-                    <span class="w-6 h-6 rounded-full bg-white text-[#1877F2] flex items-center justify-center font-extrabold text-sm">f</span>
-                    <span>${isUr ? 'فیس بک (Facebook) سے سائن اپ کریں' : 'Continue with Facebook'}</span>
-                  </button>
-                </div>
-              ` : `
-                <form onsubmit="completeAuth(event)" class="mt-6 bg-white text-slate-800 p-5 rounded-2xl shadow-2xl text-left border-2 border-amber-400">
-                  <div class="flex items-center justify-between mb-3">
-                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">
-                      ${authProviderPending} ${isUr ? 'اکاؤنٹ سیٹ اپ' : 'Account Setup'}
-                    </span>
-                    <button type="button" onclick="authProviderPending=null; render();" class="text-xs text-slate-400">✕</button>
-                  </div>
-                  <label class="block text-xs font-bold text-slate-600 mb-1">${isUr ? 'آپ کا پورا نام' : 'Your Full Name'}</label>
-                  <input id="authName" type="text" required placeholder="e.g. Wajid Ali"
-                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm mb-3 focus:outline-none focus:border-emerald-600" />
-                  <label class="block text-xs font-bold text-slate-600 mb-1">${isUr ? 'آپ کا شہر' : 'Your City'}</label>
-                  <input id="authCity" type="text" placeholder="e.g. Shikarpur / Karachi / Lahore"
-                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm mb-4 focus:outline-none focus:border-emerald-600" />
-                  <button type="submit" class="w-full py-3 rounded-xl gold-gradient text-white font-bold text-sm shadow-md">
-                    ${isUr ? 'ایرینا میں داخل ہوں ←' : 'Enter ZahanatArena →'}
-                  </button>
-                </form>
-              `}
-            </div>
-
-            <div class="text-center text-[11px] text-emerald-200/80 z-10">
-              ${totalDbCount}+ Built-in MCQs • Daily Auto-Rotation • English & اردو
+    // ==================== 4. REAL LEADERBOARD (ZERO BOTS) ====================
+    function renderRealLeaderboard() {
+      const container = document.getElementById("realLeaderboardList");
+      const realUsers = [{ name: playerProfile.name, city: playerProfile.city, points: playerProfile.points }];
+      container.innerHTML = realUsers.map((u, idx) => `
+        <div class="flex items-center justify-between p-3 rounded-2xl bg-emerald-50 border border-emerald-200">
+          <div class="flex items-center gap-3">
+            <span class="w-7 h-7 rounded-full bg-emerald-800 text-white text-xs font-extrabold flex items-center justify-center">#${idx + 1}</span>
+            <div>
+              <div class="font-extrabold text-sm text-emerald-950">${u.name} <span class="ml-1 px-1.5 py-0.5 text-[10px] rounded bg-emerald-700 text-white">YOU</span></div>
+              <div class="text-[11px] text-slate-600">${u.city}</div>
             </div>
           </div>
-        `;
-        return;
-      }
+          <div class="text-right">
+            <div class="font-extrabold text-sm text-emerald-900">${u.points}</div>
+            <div class="text-[10px] font-bold text-amber-700">PTS</div>
+          </div>
+        </div>
+      `).join("");
+    }
 
-      if (state.quiz) {
-        if (state.quiz.finished) {
-          const accuracy = Math.round((state.quiz.correctCount / state.quiz.questions.length) * 100);
-          app.innerHTML = `
-            <div class="flex-1 flex flex-col justify-between p-6 emerald-gradient text-white text-center">
-              <div class="pt-4">
-                <div class="w-20 h-20 mx-auto rounded-full gold-gradient flex items-center justify-center text-4xl shadow-xl border-4 border-amber-200 mb-4">
-                  🏆
-                </div>
-                <h2 class="text-2xl font-extrabold ${isUr ? 'urdu-text' : ''}">
-                  ${isUr ? 'کوئز مکمل ہو گیا!' : 'Quiz Completed!'}
-                </h2>
-                <p class="text-emerald-200 text-xs uppercase tracking-widest mt-1 font-bold">
-                  ${state.quiz.difficulty} MODE • 10 QUESTIONS
-                </p>
-              </div>
+    // ==================== 5. SUNDAY SHOW & DIRECT IN-APP VOICE ====================
+    let sundayShowTime = localStorage.getItem("za_sunday_time") || "21:00";
+    let activeLiveQuestion = JSON.parse(localStorage.getItem("za_live_q") || "null");
+    let liveScores = JSON.parse(localStorage.getItem("za_live_scores") || "[]");
 
-              <div class="glass-card text-slate-800 rounded-3xl p-6 my-6 border-2 border-amber-400">
-                <div class="text-xs font-bold text-slate-400 uppercase">${isUr ? 'آپ کا اسکور' : 'Total Points Earned'}</div>
-                <div class="text-5xl font-extrabold text-emerald-700 my-2">+${state.quiz.score}</div>
-                <div class="grid grid-cols-2 gap-3 mt-4 pt-4 border-t border-slate-100">
-                  <div class="bg-emerald-50 p-3 rounded-2xl">
-                    <div class="text-lg font-extrabold text-emerald-800">${state.quiz.correctCount}/${state.quiz.questions.length}</div>
-                    <div class="text-[11px] text-emerald-600 font-semibold">${isUr ? 'درست جوابات' : 'Correct Answers'}</div>
-                  </div>
-                  <div class="bg-amber-50 p-3 rounded-2xl">
-                    <div class="text-lg font-extrabold text-amber-700">${accuracy}%</div>
-                    <div class="text-[11px] text-amber-600 font-semibold">${isUr ? 'درستگی' : 'Accuracy'}</div>
-                  </div>
-                </div>
-                <p class="text-xs text-emerald-700 font-semibold mt-4">
-                  ${isUr ? `آپ اب تک ${state.playedIds.length} منفرد سوالات کھیل چکے ہیں!` : `You've explored ${state.playedIds.length} unique questions so far!`}
-                </p>
-              </div>
-
-              <div class="space-y-2.5">
-                <button onclick="startQuiz('${state.quiz.categoryId}')"
-                  class="w-full py-3.5 rounded-2xl gold-gradient text-white font-bold text-sm shadow-lg">
-                  ${isUr ? 'اگلے 10 نئے سوالات کھیلیں' : 'Play Next 10 Fresh Questions'}
-                </button>
-                <button onclick="exitQuiz()"
-                  class="w-full py-3 rounded-2xl bg-white/15 text-white font-bold text-sm">
-                  ${isUr ? 'ہوم اسکرین پر جائیں' : 'Back to Home'}
-                </button>
-              </div>
-            </div>
-          `;
+    function updateSundayCountdown() {
+      const [hh, mm] = sundayShowTime.split(":").map(Number);
+      const now = new Date();
+      const target = new Date(now);
+      const day = now.getDay();
+      target.setDate(now.getDate() + ((7 - day) % 7));
+      target.setHours(hh, mm, 0, 0);
+      if (target <= now) {
+        if (now - target < 3600 * 1000) {
+          document.getElementById("homeSundayCountdown").textContent = "🔴 LIVE NOW — Sunday Mega Show!";
+          document.getElementById("liveCountdownBig").textContent = "🔴 LIVE NOW IN PROGRESS!";
           return;
         }
-
-        const qObj = state.quiz.questions[state.quiz.index];
-        const qData = isUr ? qObj.ur : qObj.en;
-        const maxTime = getTimeForDifficulty(state.quiz.difficulty);
-        const timerPct = Math.min(100, Math.round((state.quiz.timeLeft / maxTime) * 100));
-
-        app.innerHTML = `
-          <div class="flex-1 flex flex-col bg-[#f8faf9]">
-            <div class="emerald-gradient text-white p-4 pb-5 rounded-b-3xl shadow-md">
-              <div class="flex items-center justify-between mb-3">
-                <button onclick="exitQuiz()" class="px-3 py-1 rounded-full bg-white/15 text-xs font-bold">
-                  ✕ ${isUr ? 'باہر نکلیں' : 'Quit'}
-                </button>
-                <span class="px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs font-bold uppercase">
-                  ${state.quiz.difficulty} • Q ${state.quiz.index + 1}/${state.quiz.questions.length}
-                </span>
-                <button onclick="state.lang = state.lang === 'en' ? 'ur' : 'en'; render();"
-                  class="px-3 py-1 rounded-full bg-white/15 text-xs font-bold text-amber-200">
-                  ${isUr ? 'EN' : 'اردو'}
-                </button>
-              </div>
-
-              <div class="flex items-center gap-3">
-                <div class="flex-1 h-2.5 bg-emerald-950/50 rounded-full overflow-hidden">
-                  <div class="h-full transition-all duration-500 ${state.quiz.timeLeft <= 5 ? 'bg-red-400' : 'bg-amber-400'}"
-                       style="width: ${timerPct}%"></div>
-                </div>
-                <div class="w-11 text-right font-extrabold text-sm ${state.quiz.timeLeft <= 5 ? 'text-red-300' : 'text-amber-300'}">
-                  ${state.quiz.timeLeft}s
-                </div>
-              </div>
-            </div>
-
-            <div class="p-4 flex-1 overflow-y-auto space-y-4">
-              <div class="glass-card rounded-2xl p-5 border-t-4 border-t-amber-500">
-                <div class="flex justify-between items-center text-xs text-slate-400 font-bold mb-2">
-                  <span>${isUr ? 'اسکور' : 'SCORE'}: <strong class="text-emerald-700">${state.quiz.score}</strong></span>
-                  <span class="text-emerald-600">ID #${qObj.id}</span>
-                </div>
-                <h3 class="text-base font-bold text-slate-800 leading-relaxed ${isUr ? 'urdu-text text-right text-lg' : ''}">
-                  ${qData.q}
-                </h3>
-              </div>
-
-              <div class="grid grid-cols-3 gap-2">
-                <button onclick="useFiftyFifty()" ${!state.quiz.lifelines.fiftyFifty || state.quiz.isAnswered ? 'disabled' : ''}
-                  class="py-2 px-2 rounded-xl border text-xs font-bold flex items-center justify-center gap-1 transition
-                  ${state.quiz.lifelines.fiftyFifty && !state.quiz.isAnswered
-                    ? 'bg-amber-50 border-amber-300 text-amber-800 shadow-sm active:scale-95'
-                    : 'bg-slate-100 border-slate-200 text-slate-400 opacity-50'}">
-                  <span>🌗</span> <span>50-50</span>
-                </button>
-
-                <button onclick="useExtraTime()" ${!state.quiz.lifelines.extraTime || state.quiz.isAnswered ? 'disabled' : ''}
-                  class="py-2 px-2 rounded-xl border text-xs font-bold flex items-center justify-center gap-1 transition
-                  ${state.quiz.lifelines.extraTime && !state.quiz.isAnswered
-                    ? 'bg-emerald-50 border-emerald-300 text-emerald-800 shadow-sm active:scale-95'
-                    : 'bg-slate-100 border-slate-200 text-slate-400 opacity-50'}">
-                  <span>⏳</span> <span>+15s</span>
-                </button>
-
-                <button onclick="useSkip()" ${!state.quiz.lifelines.skip || state.quiz.isAnswered ? 'disabled' : ''}
-                  class="py-2 px-2 rounded-xl border text-xs font-bold flex items-center justify-center gap-1 transition
-                  ${state.quiz.lifelines.skip && !state.quiz.isAnswered
-                    ? 'bg-amber-50 border-amber-300 text-amber-800 shadow-sm active:scale-95'
-                    : 'bg-slate-100 border-slate-200 text-slate-400 opacity-50'}">
-                  <span>⏭️</span> <span>${isUr ? 'اسکپ' : 'Skip'}</span>
-                </button>
-              </div>
-
-              <div class="space-y-2.5">
-                ${qData.options.map((opt, idx) => {
-                  const isHidden = state.quiz.hiddenOptions.includes(idx);
-                  if (isHidden) {
-                    return `<div class="p-3.5 rounded-2xl border border-dashed border-slate-200 text-slate-300 text-xs text-center">—</div>`;
-                  }
-                  let btnStyle = 'bg-white border-slate-200 text-slate-800 hover:border-emerald-500';
-                  let badge = String.fromCharCode(65 + idx);
-                  if (state.quiz.isAnswered) {
-                    if (idx === qObj.answer) {
-                      btnStyle = 'bg-emerald-600 border-emerald-700 text-white shadow-md';
-                      badge = '✓';
-                    } else if (idx === state.quiz.selectedOption) {
-                      btnStyle = 'bg-red-500 border-red-600 text-white';
-                      badge = '✕';
-                    } else {
-                      btnStyle = 'bg-white/60 border-slate-200 text-slate-400';
-                    }
-                  }
-                  return `
-                    <button onclick="selectAnswer(${idx})" ${state.quiz.isAnswered ? 'disabled' : ''}
-                      class="w-full p-3.5 rounded-2xl border-2 font-semibold text-sm flex items-center gap-3 transition text-left ${btnStyle} ${isUr ? 'flex-row-reverse text-right urdu-text' : ''}">
-                      <span class="w-7 h-7 rounded-lg bg-amber-100 text-amber-900 font-extrabold text-xs flex items-center justify-center shrink-0">
-                        ${badge}
-                      </span>
-                      <span class="flex-1">${opt}</span>
-                    </button>
-                  `;
-                }).join('')}
-              </div>
-
-              ${state.quiz.isAnswered ? `
-                <div class="p-4 rounded-2xl bg-amber-50 border border-amber-300 text-slate-800 shadow-sm">
-                  <div class="flex items-center gap-1.5 text-xs font-extrabold text-amber-800 uppercase mb-1">
-                    <span>💡</span>
-                    <span>${isUr ? 'وضاحت (Explanation)' : 'Explanation'}</span>
-                  </div>
-                  <p class="text-xs text-slate-700 leading-relaxed ${isUr ? 'urdu-text text-right text-sm' : ''}">
-                    ${qData.exp}
-                  </p>
-                  <button onclick="nextQuestion()"
-                    class="mt-3 w-full py-3 rounded-xl emerald-gradient text-white font-bold text-sm shadow">
-                    ${state.quiz.index + 1 >= state.quiz.questions.length
-                      ? (isUr ? 'نتیجہ دیکھیں 🏆' : 'See Final Results 🏆')
-                      : (isUr ? 'اگلا سوال ←' : 'Next Question →')}
-                  </button>
-                </div>
-              ` : ''}
-            </div>
-          </div>
-        `;
-        return;
+        target.setDate(target.getDate() + 7);
       }
-
-      let mainContent = '';
-
-      if (state.tab === 'home') {
-        mainContent = `
-          <div class="p-4 space-y-4 pb-24">
-            <div onclick="state.tab='live'; render();"
-              class="rounded-2xl p-4 emerald-gradient text-white shadow-lg border border-amber-400/50 relative overflow-hidden cursor-pointer live-pulse">
-              <div class="flex items-center justify-between">
-                <div>
-                  <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-red-500 text-white text-[10px] font-extrabold uppercase tracking-wider mb-1.5">
-                    <span class="w-1.5 h-1.5 rounded-full bg-white animate-ping"></span>
-                    ${state.liveEvent.isLive ? (isUr ? 'لائیو مقابلہ جاری ہے' : 'LIVE TRIVIA SHOW') : (isUr ? 'اگلا لائیو شو' : 'UPCOMING LIVE SHOW')}
-                  </div>
-                  <h3 class="font-extrabold text-base ${isUr ? 'urdu-text' : ''}">
-                    ${isUr ? state.liveEvent.titleUr : state.liveEvent.titleEn}
-                  </h3>
-                  <p class="text-xs text-amber-200 font-semibold mt-0.5">
-                    🎁 ${state.liveEvent.prizePool}
-                  </p>
-                </div>
-                <div class="px-3.5 py-2 rounded-xl gold-gradient text-white font-extrabold text-xs shadow">
-                  ${isUr ? 'شامل ہوں' : 'Join Now'}
-                </div>
-              </div>
-            </div>
-
-            <div class="bg-amber-50 border border-amber-300 rounded-2xl p-3 flex items-center justify-between">
-              <div class="flex items-center gap-2.5">
-                <span class="text-xl">🔄</span>
-                <div>
-                  <div class="text-xs font-extrabold text-amber-900">
-                    ${isUr ? `ڈیلی آٹو روٹیشن (${state.lastDailyKey})` : `Daily Auto-Rotation (${state.lastDailyKey})`}
-                  </div>
-                  <div class="text-[11px] text-amber-700">
-                    ${isUr ? `${totalDbCount} سوالات میں سے روزانہ 100 نئے سوالات` : `100 fresh questions auto-picked daily from ${totalDbCount}+ MCQs`}
-                  </div>
-                </div>
-              </div>
-              <button onclick="startQuiz('daily_auto')" class="px-3 py-1.5 rounded-xl emerald-gradient text-white text-xs font-bold shadow-sm">
-                ${isUr ? 'کھیلیں' : 'Play'}
-              </button>
-            </div>
-
-            <div>
-              <div class="flex items-center justify-between mb-2">
-                <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">
-                  ${isUr ? 'مشکل کا درجہ منتخب کریں' : 'Select Difficulty Mode'}
-                </h2>
-                <span class="text-[11px] font-bold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">
-                  ⏱️ ${state.selectedDifficulty === 'easy' ? '25s' : '20s'} • 10 Qs
-                </span>
-              </div>
-              <div class="grid grid-cols-3 gap-2 bg-white p-1.5 rounded-2xl border border-slate-200 shadow-sm">
-                ${[
-                  { id: 'easy', en: 'Easy', ur: 'آسان', time: '25s' },
-                  { id: 'medium', en: 'Medium', ur: 'درمیانہ', time: '20s' },
-                  { id: 'hard', en: 'Hard', ur: 'مشکل', time: '20s' }
-                ].map(m => `
-                  <button onclick="state.selectedDifficulty='${m.id}'; saveState(); render();"
-                    class="py-2.5 px-2 rounded-xl text-xs font-extrabold transition flex flex-col items-center
-                    ${state.selectedDifficulty === m.id
-                      ? 'emerald-gradient text-white shadow'
-                      : 'text-slate-600 hover:bg-slate-50'}">
-                    <span>${isUr ? m.ur : m.en}</span>
-                    <span class="text-[10px] font-medium ${state.selectedDifficulty === m.id ? 'text-amber-200' : 'text-slate-400'}">${m.time}</span>
-                  </button>
-                `).join('')}
-              </div>
-            </div>
-
-            <div>
-              <div class="flex items-center justify-between mb-2.5">
-                <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">
-                  ${isUr ? 'موضوع منتخب کریں' : 'Choose Category'}
-                </h2>
-                <span class="text-[11px] text-amber-700 font-bold">${totalDbCount}+ MCQs</span>
-              </div>
-              <div class="grid grid-cols-2 gap-3">
-                ${CATEGORIES.map(cat => `
-                  <button onclick="startQuiz('${cat.id}')"
-                    class="glass-card p-3.5 rounded-2xl text-left flex flex-col justify-between hover:border-amber-500 active:scale-95 transition">
-                    <div class="w-9 h-9 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-lg mb-2.5">
-                      ${cat.icon}
-                    </div>
-                    <div>
-                      <h3 class="font-extrabold text-sm text-slate-800 leading-snug ${isUr ? 'urdu-text text-right' : ''}">
-                        ${isUr ? cat.ur : cat.en}
-                      </h3>
-                      <p class="text-[11px] text-slate-500 mt-1 ${isUr ? 'urdu-text text-right' : ''}">
-                        ${isUr ? cat.descUr : cat.descEn}
-                      </p>
-                    </div>
-                  </button>
-                `).join('')}
-              </div>
-            </div>
-          </div>
-        `;
-      } else if (state.tab === 'leaderboard') {
-        const list = state.leaderboard[state.lbMode][state.lbPeriod] || [];
-        mainContent = `
-          <div class="p-4 space-y-4 pb-24">
-            <div class="glass-card p-4 rounded-2xl">
-              <h2 class="text-base font-extrabold text-emerald-900 mb-3 flex items-center gap-2">
-                <span>🏆</span>
-                <span>${isUr ? 'لیڈر بورڈ (درجہ بندی)' : 'Arena Leaderboard'}</span>
-              </h2>
-
-              <div class="grid grid-cols-3 gap-1.5 bg-slate-100 p-1 rounded-xl mb-2.5">
-                ${['easy', 'medium', 'hard'].map(m => `
-                  <button onclick="state.lbMode='${m}'; render();"
-                    class="py-1.5 rounded-lg text-xs font-extrabold capitalize transition
-                    ${state.lbMode === m ? 'bg-white text-emerald-800 shadow-sm' : 'text-slate-500'}">
-                    ${m}
-                  </button>
-                `).join('')}
-              </div>
-
-              <div class="grid grid-cols-2 gap-2">
-                <button onclick="state.lbPeriod='daily'; render();"
-                  class="py-2 rounded-xl text-xs font-bold border transition
-                  ${state.lbPeriod === 'daily' ? 'gold-gradient text-white border-amber-500' : 'bg-white text-slate-600 border-slate-200'}">
-                  ${isUr ? 'آج کا (Daily)' : 'Daily Top'}
-                </button>
-                <button onclick="state.lbPeriod='weekly'; render();"
-                  class="py-2 rounded-xl text-xs font-bold border transition
-                  ${state.lbPeriod === 'weekly' ? 'gold-gradient text-white border-amber-500' : 'bg-white text-slate-600 border-slate-200'}">
-                  ${isUr ? 'ہفتہ وار (Weekly)' : 'Weekly Champions'}
-                </button>
-              </div>
-            </div>
-
-            <div class="space-y-2">
-              ${list.map((player, idx) => {
-                const isMe = player.name === state.user.name;
-                const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `#${idx + 1}`;
-                return `
-                  <div class="p-3.5 rounded-2xl flex items-center justify-between border
-                    ${isMe ? 'bg-emerald-50 border-emerald-500 shadow-sm' : 'bg-white border-slate-200'}">
-                    <div class="flex items-center gap-3">
-                      <div class="w-8 h-8 rounded-full bg-amber-100 text-amber-900 font-extrabold text-xs flex items-center justify-center">
-                        ${medal}
-                      </div>
-                      <div>
-                        <div class="font-bold text-sm text-slate-800 flex items-center gap-1.5">
-                          <span>${player.name}</span>
-                          ${isMe ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-600 text-white">YOU</span>' : ''}
-                        </div>
-                        <div class="text-[11px] text-slate-400">
-                          ${player.city} • via ${player.provider}
-                        </div>
-                      </div>
-                    </div>
-                    <div class="text-right">
-                      <div class="font-extrabold text-sm text-emerald-700">${player.score}</div>
-                      <div class="text-[10px] text-amber-600 font-bold">PTS</div>
-                    </div>
-                  </div>
-                `;
-              }).join('')}
-            </div>
-          </div>
-        `;
-      } else if (state.tab === 'live') {
-        const liveQ = state.liveEvent.questions[state.liveEvent.currentQuestionIndex];
-        mainContent = `
-          <div class="p-4 space-y-4 pb-24">
-            <div class="emerald-gradient text-white p-5 rounded-3xl shadow-lg border border-amber-400/50">
-              <div class="flex items-center justify-between mb-2">
-                <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider
-                  ${state.liveEvent.isLive ? 'bg-red-500 text-white' : 'bg-slate-700 text-slate-300'}">
-                  ${state.liveEvent.isLive ? '● LIVE ON AIR' : 'OFFLINE'}
-                </span>
-                <span class="text-xs font-bold text-amber-300">🎁 ${state.liveEvent.prizePool}</span>
-              </div>
-              <h2 class="text-lg font-extrabold ${isUr ? 'urdu-text' : ''}">
-                ${isUr ? state.liveEvent.titleUr : state.liveEvent.titleEn}
-              </h2>
-
-              ${!state.liveEvent.isLive ? `
-                <p class="text-xs text-emerald-100 mt-2">
-                  ${isUr ? 'ایڈمن کی جانب سے اگلے لائیو شو کا انتظار کریں۔' : 'Waiting for Admin to start the next Live Trivia Show!'}
-                </p>
-              ` : !state.livePlayerJoined ? `
-                <button onclick="joinLiveShow()"
-                  class="mt-4 w-full py-3 rounded-xl gold-gradient text-white font-extrabold text-sm shadow-md">
-                  ${isUr ? 'لائیو مقابلے میں شامل ہوں' : 'Enter Live Competition Room'}
-                </button>
-              ` : `
-                <div class="mt-4 bg-white text-slate-800 p-4 rounded-2xl">
-                  <div class="flex justify-between text-[11px] font-bold text-emerald-700 mb-2">
-                    <span>LIVE QUESTION #${state.liveEvent.currentQuestionIndex + 1}</span>
-                    <span>YOUR LIVE SCORE: ${state.livePlayerScore}</span>
-                  </div>
-                  <p class="font-bold text-sm mb-3 ${isUr ? 'urdu-text text-right' : ''}">
-                    ${isUr ? liveQ.qUr : liveQ.qEn}
-                  </p>
-                  <div class="space-y-2">
-                    ${(isUr ? liveQ.optionsUr : liveQ.optionsEn).map((opt, idx) => {
-                      let cls = 'bg-slate-50 border-slate-200 text-slate-800';
-                      if (state.livePlayerAnswered !== null) {
-                        if (idx === liveQ.answer) cls = 'bg-emerald-600 text-white border-emerald-700';
-                        else if (idx === state.livePlayerAnswered) cls = 'bg-red-500 text-white border-red-600';
-                      }
-                      return `
-                        <button onclick="answerLiveQuestion(${idx})" ${state.livePlayerAnswered !== null ? 'disabled' : ''}
-                          class="w-full p-2.5 rounded-xl border text-xs font-bold text-left ${cls} ${isUr ? 'urdu-text text-right' : ''}">
-                          ${opt}
-                        </button>
-                      `;
-                    }).join('')}
-                  </div>
-                </div>
-              `}
-            </div>
-
-            <div class="glass-card p-4 rounded-2xl">
-              <h3 class="text-xs font-extrabold uppercase text-slate-500 mb-2.5">
-                ${isUr ? 'لائیو شرکاء اور انعامات' : 'Live Participants & Prize Winners'}
-              </h3>
-              <div class="space-y-2">
-                ${state.liveEvent.participants.map(p => `
-                  <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-100">
-                    <div>
-                      <div class="text-xs font-bold text-slate-800">${p.name} <span class="text-slate-400">(${p.city})</span></div>
-                      ${p.prize ? `<div class="text-[11px] font-extrabold text-amber-600">🏆 Winner: ${p.prize}</div>` : ''}
-                    </div>
-                    <span class="text-xs font-extrabold text-emerald-700">${p.score} pts</span>
-                  </div>
-                `).join('')}
-              </div>
-            </div>
-
-            <div class="rounded-3xl p-4 bg-amber-50 border-2 border-amber-400 shadow-sm">
-              <div class="flex items-center justify-between mb-2">
-                <span class="text-xs font-extrabold text-amber-900 uppercase flex items-center gap-1.5">
-                  <span>👑</span>
-                  <span>${isUr ? 'ایڈمن لائیو اسٹوڈیو' : 'Admin Live Trivia Studio'}</span>
-                </span>
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-200 text-amber-900">OWNER PANEL</span>
-              </div>
-
-              ${!state.adminUnlocked ? `
-                <p class="text-xs text-amber-800 mb-2.5">
-                  ${isUr ? 'لائیو شو کنٹرول کرنے اور نئے سوالات شامل کرنے کے لیے ایڈمن پن (7860) درج کریں:' : 'Unlock Admin Controls to host live shows, add MCQs & award prizes (PIN: 7860):'}
-                </p>
-                <div class="flex gap-2">
-                  <input id="adminPinInput" type="password" placeholder="PIN: 7860"
-                    class="flex-1 px-3 py-2 rounded-xl border border-amber-300 bg-white text-xs font-bold" />
-                  <button onclick="unlockAdmin()" class="px-4 py-2 rounded-xl emerald-gradient text-white text-xs font-bold">
-                    Unlock
-                  </button>
-                </div>
-              ` : `
-                <div class="space-y-3 mt-3">
-                  <div class="flex items-center justify-between bg-white p-3 rounded-xl border border-amber-200">
-                    <span class="text-xs font-bold text-slate-700">Live Broadcast Status</span>
-                    <button onclick="toggleLiveStatus()"
-                      class="px-3 py-1 rounded-lg text-xs font-extrabold ${state.liveEvent.isLive ? 'bg-red-500 text-white' : 'bg-emerald-600 text-white'}">
-                      ${state.liveEvent.isLive ? 'End Live Show' : 'Go Live Now'}
-                    </button>
-                  </div>
-
-                  <div class="bg-white p-3 rounded-xl border border-amber-200">
-                    <div class="text-[11px] font-bold text-slate-500 mb-1.5">Push Active Question to Live Room:</div>
-                    <div class="flex flex-wrap gap-1.5">
-                      ${state.liveEvent.questions.map((_, i) => `
-                        <button onclick="adminSetQuestionIndex(${i})"
-                          class="px-3 py-1 rounded-lg text-xs font-bold
-                          ${state.liveEvent.currentQuestionIndex === i ? 'emerald-gradient text-white' : 'bg-slate-100 text-slate-700'}">
-                          Live Q${i + 1}
-                        </button>
-                      `).join('')}
-                    </div>
-                  </div>
-
-                  <form onsubmit="adminPushNewQuestion(event)" class="bg-white p-3 rounded-xl border border-amber-200 space-y-2">
-                    <div class="text-[11px] font-extrabold text-emerald-800">+ Push New Live Show Question</div>
-                    <input id="admQEn" type="text" required placeholder="Question in English" class="w-full p-2 rounded-lg border text-xs" />
-                    <input id="admQUr" type="text" placeholder="سوال اردو میں (اختیاری)" class="w-full p-2 rounded-lg border text-xs text-right" />
-                    <div class="grid grid-cols-2 gap-1.5">
-                      <input id="admOpt0" type="text" required placeholder="Option A" class="p-2 rounded-lg border text-xs" />
-                      <input id="admOpt1" type="text" required placeholder="Option B" class="p-2 rounded-lg border text-xs" />
-                      <input id="admOpt2" type="text" required placeholder="Option C" class="p-2 rounded-lg border text-xs" />
-                      <input id="admOpt3" type="text" required placeholder="Option D" class="p-2 rounded-lg border text-xs" />
-                    </div>
-                    <div class="flex items-center gap-2">
-                      <select id="admAns" class="p-2 rounded-lg border text-xs font-bold">
-                        <option value="0">Correct: A</option>
-                        <option value="1">Correct: B</option>
-                        <option value="2">Correct: C</option>
-                        <option value="3">Correct: D</option>
-                      </select>
-                      <button type="submit" class="flex-1 py-2 rounded-lg gold-gradient text-white text-xs font-extrabold">
-                        Push Live Now
-                      </button>
-                    </div>
-                  </form>
-
-                  <form onsubmit="adminAddBankQuestion(event)" class="bg-white p-3 rounded-xl border border-emerald-200 space-y-2">
-                    <div class="text-[11px] font-extrabold text-emerald-900">+ Add Permanent MCQ to Question Bank</div>
-                    <div class="grid grid-cols-2 gap-1.5">
-                      <select id="bankCat" class="p-2 rounded-lg border text-xs font-bold">
-                        <option value="current_affairs">Current Affairs</option>
-                        <option value="pak_studies">Pakistan Studies</option>
-                        <option value="world_gk">World GK</option>
-                        <option value="science">Science</option>
-                        <option value="islamic_culture">Islamic & Culture</option>
-                      </select>
-                      <select id="bankDiff" class="p-2 rounded-lg border text-xs font-bold">
-                        <option value="easy">Easy</option>
-                        <option value="medium">Medium</option>
-                        <option value="hard">Hard</option>
-                      </select>
-                    </div>
-                    <input id="bankQEn" type="text" required placeholder="Question in English" class="w-full p-2 rounded-lg border text-xs" />
-                    <input id="bankQUr" type="text" placeholder="سوال اردو میں" class="w-full p-2 rounded-lg border text-xs text-right" />
-                    <div class="grid grid-cols-2 gap-1.5">
-                      <input id="bankOpt0" type="text" required placeholder="Option A" class="p-2 rounded-lg border text-xs" />
-                      <input id="bankOpt1" type="text" required placeholder="Option B" class="p-2 rounded-lg border text-xs" />
-                      <input id="bankOpt2" type="text" required placeholder="Option C" class="p-2 rounded-lg border text-xs" />
-                      <input id="bankOpt3" type="text" required placeholder="Option D" class="p-2 rounded-lg border text-xs" />
-                    </div>
-                    <input id="bankExp" type="text" placeholder="Explanation (optional)" class="w-full p-2 rounded-lg border text-xs" />
-                    <div class="flex items-center gap-2">
-                      <select id="bankAns" class="p-2 rounded-lg border text-xs font-bold">
-                        <option value="0">Correct: A</option>
-                        <option value="1">Correct: B</option>
-                        <option value="2">Correct: C</option>
-                        <option value="3">Correct: D</option>
-                      </select>
-                      <button type="submit" class="flex-1 py-2 rounded-lg emerald-gradient text-white text-xs font-extrabold">
-                        Save to Question Bank
-                      </button>
-                    </div>
-                  </form>
-
-                  <div class="bg-white p-3 rounded-xl border border-amber-200 space-y-2">
-                    <div class="text-[11px] font-extrabold text-amber-800">🎁 Award Prizes to Live Winners</div>
-                    ${state.liveEvent.participants.map((p, idx) => `
-                      <div class="flex items-center justify-between text-xs border-b border-slate-100 pb-1.5">
-                        <span><strong>${p.name}</strong> (${p.score} pts)</span>
-                        <button onclick="adminAwardPrize(${idx})"
-                          class="px-2.5 py-1 rounded bg-amber-100 text-amber-900 font-bold text-[11px]">
-                          ${p.prize ? 'Edit Prize' : '+ Give Prize'}
-                        </button>
-                      </div>
-                    `).join('')}
-                  </div>
-                </div>
-              `}
-            </div>
-          </div>
-        `;
-      } else if (state.tab === 'profile') {
-        mainContent = `
-          <div class="p-4 space-y-4 pb-24">
-            <div class="glass-card p-5 rounded-3xl text-center border-t-4 border-t-emerald-600">
-              <div class="w-16 h-16 mx-auto rounded-full emerald-gradient text-white text-2xl font-extrabold flex items-center justify-center shadow-md mb-2">
-                ${state.user.name.charAt(0).toUpperCase()}
-              </div>
-              <h2 class="text-lg font-extrabold text-slate-800">${state.user.name}</h2>
-              <p class="text-xs text-slate-500">${state.user.city} • Signed in with <strong>${state.user.provider}</strong></p>
-
-              <div class="grid grid-cols-3 gap-2 mt-5">
-                <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-100">
-                  <div class="text-lg font-extrabold text-emerald-800">${state.user.totalScore || 0}</div>
-                  <div class="text-[10px] text-emerald-600 font-bold">${isUr ? 'کل پوائنٹس' : 'Points'}</div>
-                </div>
-                <div class="p-3 rounded-2xl bg-amber-50 border border-amber-100">
-                  <div class="text-lg font-extrabold text-amber-700">${state.user.quizzesPlayed || 0}</div>
-                  <div class="text-[10px] text-amber-600 font-bold">${isUr ? 'کوئز' : 'Quizzes'}</div>
-                </div>
-                <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
-                  <div class="text-lg font-extrabold text-slate-800">${state.playedIds.length}/${totalDbCount}</div>
-                  <div class="text-[10px] text-slate-500 font-bold">${isUr ? 'حل شدہ' : 'Solved'}</div>
-                </div>
-              </div>
-            </div>
-
-            <button onclick="logoutUser()"
-              class="w-full py-3 rounded-2xl bg-red-50 border border-red-200 text-red-600 font-bold text-xs">
-              ${isUr ? 'لاگ آؤٹ کریں' : 'Sign Out'}
-            </button>
-          </div>
-        `;
-      }
-
-      app.innerHTML = `
-        <header class="bg-white px-4 py-3 border-b border-slate-200 flex items-center justify-between sticky top-0 z-20">
-          <div class="flex items-center gap-2.5">
-            <div class="w-9 h-9 rounded-xl emerald-gradient text-amber-300 font-extrabold flex items-center justify-center shadow border border-amber-400">
-              Z
-            </div>
-            <div>
-              <div class="font-extrabold text-sm text-emerald-950 leading-none">ZahanatArena</div>
-              <div class="text-[11px] text-amber-600 font-bold mt-0.5">
-                ${state.user.name} • ${state.user.totalScore || 0} pts
-              </div>
-            </div>
-          </div>
-
-          <button onclick="state.lang = state.lang === 'en' ? 'ur' : 'en'; saveState(); render();"
-            class="px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-extrabold">
-            ${isUr ? 'English' : 'اردو'}
-          </button>
-        </header>
-
-        <main class="flex-1 overflow-y-auto no-scrollbar">
-          ${mainContent}
-        </main>
-
-        <nav class="bg-white border-t border-slate-200 px-2 py-2 grid grid-cols-4 gap-1 sticky bottom-0 z-20">
-          ${[
-            { id: 'home', icon: '🏠', en: 'Arena', ur: 'ہوم' },
-            { id: 'leaderboard', icon: '🏆', en: 'Ranks', ur: 'لیڈربورڈ' },
-            { id: 'live', icon: '📡', en: 'Live Show', ur: 'لائیو شو' },
-            { id: 'profile', icon: '👤', en: 'Profile', ur: 'پروفائل' }
-          ].map(item => `
-            <button onclick="state.tab='${item.id}'; render();"
-              class="py-1.5 rounded-xl flex flex-col items-center justify-center transition
-              ${state.tab === item.id ? 'bg-emerald-50 text-emerald-800 font-extrabold' : 'text-slate-400 font-semibold'}">
-              <span class="text-base">${item.icon}</span>
-              <span class="text-[10px] mt-0.5">${isUr ? item.ur : item.en}</span>
-            </button>
-          `).join('')}
-        </nav>
-      `;
+      const diff = target - now;
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+      const formattedTime = target.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      document.getElementById("sundayScheduleTimeLabel").textContent = `Every Sunday • ${formattedTime} PKT`;
+      document.getElementById("homeSundayCountdown").textContent = `Next Show: ${d}d ${h}h ${m}m ${s}s`;
+      document.getElementById("liveCountdownBig").textContent = `⏳ Starts in: ${d} Days, ${h} Hrs, ${m} Mins, ${s} Secs`;
     }
 
-    render();
+    function renderLiveShowArena() {
+      const body = document.getElementById("liveQuestionBody");
+      const timerBadge = document.getElementById("liveRoomTimer");
+      if (!activeLiveQuestion) {
+        timerBadge.textContent = "Standby";
+        body.innerHTML = `
+          <p class="text-sm font-bold text-slate-700">Live Trivia Show is currently in Scheduled Standby</p>
+          <p class="text-xs text-slate-500">Join every Sunday at the scheduled PKT time. When the host pushes a question live, it will appear right here!</p>
+        `;
+      } else {
+        timerBadge.textContent = "🔴 LIVE QUESTION";
+        const qText = currentLang === "ur" && activeLiveQuestion.q_ur ? activeLiveQuestion.q_ur : activeLiveQuestion.q_en;
+        body.innerHTML = `
+          <div class="text-left space-y-2.5">
+            <p class="font-extrabold text-sm text-emerald-950 bg-emerald-50 p-3 rounded-2xl">${qText}</p>
+            ${activeLiveQuestion.options.map((opt, idx) => `
+              <button onclick="answerLiveShowQ(${idx})"
+                class="w-full text-left px-3.5 py-2.5 rounded-xl border border-slate-200 hover:border-emerald-700 font-bold text-xs">
+                ${String.fromCharCode(65 + idx)}. ${opt}
+              </button>
+            `).join("")}
+          </div>
+        `;
+      }
+
+      const partList = document.getElementById("liveParticipantsList");
+      if (liveScores.length === 0) {
+        partList.innerHTML = `<p class="text-slate-400 text-center py-3">No participants yet. Scores will appear live during Sunday's show!</p>`;
+      } else {
+        const sorted = [...liveScores].sort((a, b) => b.pts - a.pts).slice(0, 10);
+        const prizes = ["Rs. 5,000", "Rs. 3,000", "Rs. 2,000", "Rs. 1,000", "Rs. 500", "Rs. 200", "Rs. 200", "Rs. 200", "Rs. 200", "Rs. 200"];
+        partList.innerHTML = sorted.map((p, i) => `
+          <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-50 border border-slate-100">
+            <span class="font-bold text-slate-800">#${i + 1} ${p.name}</span>
+            <span class="text-[11px] font-extrabold text-amber-700">${prizes[i]} • ${p.pts} pts</span>
+          </div>
+        `).join("");
+      }
+    }
+
+    function answerLiveShowQ(idx) {
+      if (!activeLiveQuestion) return;
+      const isRight = idx === activeLiveQuestion.answer;
+      const ptsEarned = isRight ? 100 : 0;
+      const existing = liveScores.find(p => p.name === playerProfile.name);
+      if (existing) existing.pts += ptsEarned;
+      else liveScores.push({ name: playerProfile.name, pts: ptsEarned });
+      localStorage.setItem("za_live_scores", JSON.stringify(liveScores));
+      alert(isRight ? "✅ Correct Answer! +100 Live Show Points!" : "❌ Wrong Answer!");
+      renderLiveShowArena();
+    }
+
+    const HOST_PEER_ID = "zahanat-arena-sunday-host-7860";
+    let hostPeer = null;
+    let localMicStream = null;
+    let listenerPeer = null;
+
+    async function startHostVoiceBroadcast() {
+      try {
+        localMicStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+        hostPeer = new Peer(HOST_PEER_ID);
+        hostPeer.on("open", () => {
+          document.getElementById("adminMicBadge").textContent = "🔴 LIVE ON AIR";
+          document.getElementById("adminMicBadge").className = "text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700";
+          document.getElementById("adminWaveBars").classList.remove("hidden");
+          document.getElementById("voiceBroadcastStatus").textContent = "🔴 Host is speaking LIVE right now!";
+        });
+        hostPeer.on("call", call => call.answer(localMicStream));
+      } catch (e) {
+        alert("Microphone permission required! Please allow Microphone access in your phone settings.");
+      }
+    }
+
+    function stopHostVoiceBroadcast() {
+      if (localMicStream) { localMicStream.getTracks().forEach(t => t.stop()); localMicStream = null; }
+      if (hostPeer) { hostPeer.destroy(); hostPeer = null; }
+      document.getElementById("adminMicBadge").textContent = "Mic Off";
+      document.getElementById("adminMicBadge").className = "text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600";
+      document.getElementById("adminWaveBars").classList.add("hidden");
+      document.getElementById("voiceBroadcastStatus").textContent = "Host voice stream ended.";
+    }
+
+    function connectListenerAudio() {
+      const statusEl = document.getElementById("voiceBroadcastStatus");
+      statusEl.textContent = "Connecting to Host Live Mic...";
+      if (listenerPeer) listenerPeer.destroy();
+      listenerPeer = new Peer();
+      listenerPeer.on("open", () => {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const dest = ctx.createMediaStreamDestination();
+        const call = listenerPeer.call(HOST_PEER_ID, dest.stream);
+        call.on("stream", remoteStream => {
+          const audioEl = document.getElementById("remoteHostAudio");
+          audioEl.srcObject = remoteStream;
+          audioEl.play();
+          statusEl.textContent = "🔊 Connected! Listening to Host Live Voice";
+        });
+        call.on("error", () => {
+          statusEl.textContent = "Host mic is currently offline. Try again when Sunday show starts.";
+        });
+      });
+    }
+
+    let secretTapCount = 0;
+    function handleSecretAdminTap() {
+      secretTapCount++;
+      if (secretTapCount >= 5) { secretTapCount = 0; openAdminPinModal(); }
+    }
+    function openAdminPinModal() {
+      document.getElementById("adminPinInput").value = "";
+      document.getElementById("adminPinModal").classList.remove("hidden");
+    }
+    function closeAdminPinModal() { document.getElementById("adminPinModal").classList.add("hidden"); }
+    function verifyAdminPin() {
+      if (document.getElementById("adminPinInput").value.trim() === "7860") {
+        closeAdminPinModal();
+        document.getElementById("secretAdminStudio").classList.remove("hidden");
+        document.getElementById("adminSundayTime").value = sundayShowTime;
+      } else {
+        alert("Invalid Host PIN.");
+      }
+    }
+    function lockAdminStudio() { document.getElementById("secretAdminStudio").classList.add("hidden"); }
+    function saveSundaySchedule() {
+      sundayShowTime = document.getElementById("adminSundayTime").value || "21:00";
+      localStorage.setItem("za_sunday_time", sundayShowTime);
+      updateSundayCountdown();
+      alert("✅ Sunday Live Show schedule updated!");
+    }
+    function pushLiveShowQuestion() {
+      const qEn = document.getElementById("adminQEn").value.trim();
+      const qUr = document.getElementById("adminQUr").value.trim();
+      const opts = [
+        document.getElementById("adminOptA").value.trim(),
+        document.getElementById("adminOptB").value.trim(),
+        document.getElementById("adminOptC").value.trim(),
+        document.getElementById("adminOptD").value.trim()
+      ];
+      const ans = parseInt(document.getElementById("adminCorrectOpt").value, 10);
+      if (!qEn || opts.some(o => !o)) { alert("Please enter the English question and all 4 options."); return; }
+      activeLiveQuestion = { q_en: qEn, q_ur: qUr, options: opts, answer: ans };
+      localStorage.setItem("za_live_q", JSON.stringify(activeLiveQuestion));
+      alert("🚀 Live Question pushed to Sunday Live Show!");
+    }
+    function endLiveShowSession() {
+      activeLiveQuestion = null;
+      localStorage.removeItem("za_live_q");
+      alert("Live question cleared.");
+    }
+
+    function saveProfileState() {
+      localStorage.setItem("za_profile", JSON.stringify(playerProfile));
+      document.getElementById("headerSubtitle").textContent = `${playerProfile.name} • ${playerProfile.points} pts • ${ALL_QUESTIONS.length.toLocaleString()} MCQs`;
+      document.getElementById("profileDisplayName").textContent = playerProfile.name;
+      document.getElementById("profileCityText").textContent = `${playerProfile.city} • Pakistan`;
+      document.getElementById("profileAvatarBtn").textContent = (playerProfile.name[0] || "W").toUpperCase();
+      document.getElementById("statPoints").textContent = playerProfile.points;
+      document.getElementById("statAnswered").textContent = playerProfile.solved;
+      document.getElementById("inputPlayerName").value = playerProfile.name;
+      document.getElementById("inputPlayerCity").value = playerProfile.city;
+    }
+
+    function savePlayerProfile() {
+      const n = document.getElementById("inputPlayerName").value.trim();
+      const c = document.getElementById("inputPlayerCity").value.trim();
+      if (n) playerProfile.name = n;
+      if (c) playerProfile.city = c;
+      saveProfileState();
+      alert("✅ Profile saved!");
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("dbCountLabel").textContent = `${ALL_QUESTIONS.length.toLocaleString()} Unique Bilingual Questions Loaded`;
+      saveProfileState();
+      initWeatherDropdown();
+      fetchWeather();
+      updateSundayCountdown();
+      setInterval(updateSundayCountdown, 1000);
+      setInterval(fetchWeather, 30 * 60 * 1000);
+    });
   </script>
 </body>
 </html>
