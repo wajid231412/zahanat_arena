@@ -11,6 +11,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Load 1,000 Bilingual Question Bank -->
+  <script src="questions.js"></script>
   <style>
     :root {
       --emerald-deep: #064e3b;
@@ -64,477 +66,70 @@
   </div>
 
   <script>
-    const QUESTION_BANK = [
+    // Fallback minimal bank if questions.js hasn't loaded yet
+    const FALLBACK_BANK = [
       {
-        id: 1, category: 'current_affairs', difficulty: 'easy',
-        en: {
-          q: "Which city hosted the main ceremonies for Pakistan's 79th Independence Day in August 2026?",
-          options: ["Lahore", "Islamabad", "Karachi", "Quetta"],
-          exp: "Islamabad, the federal capital, hosted the central flag-hoisting ceremony at Jinnah Convention Centre."
-        },
-        ur: {
-          q: "اگست 2026 میں پاکستان کے 79ویں یومِ آزادی کی مرکزی تقریب کس شہر میں منعقد ہوئی؟",
-          options: ["لاہور", "اسلام آباد", "کراچی", "کوئٹہ"],
-          exp: "وفاقی دارالحکومت اسلام آباد کے جناح کنونشن سینٹر میں پرچم کشائی کی مرکزی تقریب منعقد ہوئی۔"
-        },
-        answer: 1
-      },
-      {
-        id: 2, category: 'current_affairs', difficulty: 'easy',
-        en: {
-          q: "What is the official digital payment instant transfer system operated by the State Bank of Pakistan?",
-          options: ["Raast", "PakPay", "Zindigi", "SBP-Fast"],
-          exp: "Raast is Pakistan's first instant payment system developed by the State Bank of Pakistan for fast digital transactions."
-        },
-        ur: {
-          q: "اسٹیٹ بینک آف پاکستان کا سرکاری فوری ڈیجیٹل ادائیگی کا نظام کون سا ہے؟",
-          options: ["راست (Raast)", "پاک پے", "زندگی", "ایس بی پی فاسٹ"],
-          exp: "راست (Raast) اسٹیٹ بینک آف پاکستان کا تیار کردہ پہلا فوری ڈیجیٹل ادائیگی کا نظام ہے۔"
-        },
+        id: 9001, category: 'current_affairs', difficulty: 'easy',
+        en: { q: "What is Pakistan's instant digital payment system?", options: ["Raast", "PakPay", "Zindigi", "SBP-Fast"], exp: "Raast is SBP's instant payment system." },
+        ur: { q: "پاکستان کا فوری ڈیجیٹل ادائیگی کا نظام کون سا ہے؟", options: ["راست", "پاک پے", "زندگی", "ایس بی پی فاسٹ"], exp: "راست اسٹیٹ بینک کا فوری ادائیگی کا نظام ہے۔" },
         answer: 0
-      },
-      {
-        id: 3, category: 'current_affairs', difficulty: 'medium',
-        en: {
-          q: "Which major corridor project connects Gwadar Port in Balochistan with Kashgar in China?",
-          options: ["TAPI", "CPEC", "CASA-1000", "ECO Rail"],
-          exp: "The China-Pakistan Economic Corridor (CPEC) links Gwadar Port to China's Xinjiang region."
-        },
-        ur: {
-          q: "کون سا بڑا راہداری منصوبہ بلوچستان کی گوادر بندرگاہ کو چین کے شہر کاشغر سے ملاتا ہے؟",
-          options: ["تاپی (TAPI)", "سی پیک (CPEC)", "کاسا 1000", "ایکو ریل"],
-          exp: "چین پاکستان اقتصادی راہداری (CPEC) گوادر بندرگاہ کو چین کے علاقے سنکیانگ سے منسلک کرتی ہے۔"
-        },
-        answer: 1
-      },
-      {
-        id: 4, category: 'current_affairs', difficulty: 'medium',
-        en: {
-          q: "Which Pakistani javelin thrower won Pakistan's historic Olympic gold medal in Paris 2024?",
-          options: ["Yasir Sultan", "Arshad Nadeem", "Muhammad Inam", "Talha Talib"],
-          exp: "Arshad Nadeem won gold at the 2024 Paris Olympics with an Olympic-record throw of 92.97 meters."
-        },
-        ur: {
-          q: "پیرس اولمپکس 2024 میں پاکستان کے لیے تاریخی گولڈ میڈل جیتنے والے نیزہ باز کون ہیں؟",
-          options: ["یاسر سلطان", "ارشد ندیم", "محمد انعام", "طلحہ طالب"],
-          exp: "ارشد ندیم نے پیرس اولمپکس 2024 میں 92.97 میٹر کی ریکارڈ تھرو کے ساتھ گولڈ میڈل جیتا۔"
-        },
-        answer: 1
-      },
-      {
-        id: 5, category: 'current_affairs', difficulty: 'hard',
-        en: {
-          q: "Which international organization approved Pakistan's 37-month Extended Fund Facility (EFF) program in 2024–2026?",
-          options: ["World Bank", "Asian Development Bank", "IMF", "Islamic Development Bank"],
-          exp: "The International Monetary Fund (IMF) Executive Board approved a $7 billion, 37-month EFF arrangement for Pakistan."
-        },
-        ur: {
-          q: "کس عالمی ادارے نے پاکستان کے لیے 37 ماہ کے توسیعی فنڈ سہولت (EFF) پروگرام کی منظوری دی؟",
-          options: ["ورلڈ بینک", "ایشیائی ترقیاتی بینک", "آئی ایم ایف (IMF)", "اسلامی ترقیاتی بینک"],
-          exp: "بین الاقوامی مالیاتی فنڈ (IMF) نے پاکستان کے لیے 7 ارب ڈالر کے 37 ماہ کے EFF پروگرام کی منظوری دی۔"
-        },
-        answer: 2
-      },
-      {
-        id: 6, category: 'current_affairs', difficulty: 'hard',
-        en: {
-          q: "What is the name of Pakistan's lunar mission satellite launched aboard China's Chang'e-6?",
-          options: ["PakSat-MM1", "iCube-Qamar", "Badr-III", "PRSS-2"],
-          exp: "iCube-Qamar was Pakistan's first lunar CubeSat developed by IST in collaboration with Shanghai University."
-        },
-        ur: {
-          q: "چین کے چانگ ای-6 مشن کے ساتھ چاند پر بھیجے جانے والے پاکستانی سیٹلائٹ کا نام کیا ہے؟",
-          options: ["پاک سیٹ ایم ایم 1", "آئی کیوب قمر", "بدر سوم", "پی آر ایس ایس 2"],
-          exp: "آئی کیوب قمر (iCube-Qamar) پاکستان کا پہلا قمری سیٹلائٹ ہے جسے انسٹی ٹیوٹ آف اسپیس ٹیکنالوجی نے تیار کیا۔"
-        },
-        answer: 1
-      },
-      {
-        id: 7, category: 'pak_studies', difficulty: 'easy',
-        en: {
-          q: "In which year was the Lahore Resolution (Pakistan Resolution) passed?",
-          options: ["1930", "1940", "1942", "1947"],
-          exp: "The Lahore Resolution was passed on 23 March 1940 at Minto Park (now Iqbal Park), Lahore."
-        },
-        ur: {
-          q: "قراردادِ لاہور (قراردادِ پاکستان) کس سال منظور ہوئی؟",
-          options: ["1930", "1940", "1942", "1947"],
-          exp: "قراردادِ لاہور 23 مارچ 1940 کو منٹو پارک (موجودہ اقبال پارک) لاہور میں منظور کی گئی۔"
-        },
-        answer: 1
-      },
-      {
-        id: 8, category: 'pak_studies', difficulty: 'easy',
-        en: {
-          q: "Which is the highest mountain peak in Pakistan and the second highest in the world?",
-          options: ["Nanga Parbat", "Tirich Mir", "K2 (Mount Godwin-Austen)", "Rakaposhi"],
-          exp: "K2 stands at 8,611 meters in the Karakoram range and is the second-highest peak globally."
-        },
-        ur: {
-          q: "پاکستان کی بلند ترین اور دنیا کی دوسری بلند ترین چوٹی کون سی ہے؟",
-          options: ["نانگا پربت", "ترچ میر", "کے ٹو (K2)", "راکاپوشی"],
-          exp: "کے ٹو سلسلہ کوہ قراقرم میں واقع ہے جس کی بلندی 8,611 میٹر ہے۔"
-        },
-        answer: 2
-      },
-      {
-        id: 9, category: 'pak_studies', difficulty: 'medium',
-        en: {
-          q: "Who wrote the lyrics of Pakistan's National Anthem (Qaumi Tarana)?",
-          options: ["Allama Iqbal", "Hafeez Jalandhari", "Faiz Ahmed Faiz", "Josh Malihabadi"],
-          exp: "Hafeez Jalandhari wrote the lyrics in 1952, while Ahmed G. Chagla composed the music."
-        },
-        ur: {
-          q: "پاکستان کے قومی ترانے کے خالق (شاعر) کون ہیں؟",
-          options: ["علامہ اقبال", "حفیظ جالندھری", "فیض احمد فیض", "جوش ملیح آبادی"],
-          exp: "قومی ترانے کے بول حفیظ جالندھری نے لکھے جبکہ اس کی دھن احمد جی چھاگلہ نے ترتیب دی۔"
-        },
-        answer: 1
-      },
-      {
-        id: 10, category: 'pak_studies', difficulty: 'medium',
-        en: {
-          q: "Which pass connects Peshawar in Pakistan with Kabul in Afghanistan?",
-          options: ["Bolan Pass", "Khunjerab Pass", "Khyber Pass", "Lowari Pass"],
-          exp: "The historic Khyber Pass cuts through the Spin Ghar mountains linking Peshawar and Kabul."
-        },
-        ur: {
-          q: "کون سا درہ پاکستان کے شہر پشاور کو افغانستان کے دارالحکومت کابل سے ملاتا ہے؟",
-          options: ["درہ بولان", "درہ خنجراب", "درہ خیبر", "درہ لواری"],
-          exp: "تاریخی درہ خیبر پشاور اور کابل کے درمیان ایک اہم تجارتی اور تاریخی گزرگاہ ہے۔"
-        },
-        answer: 2
-      },
-      {
-        id: 11, category: 'pak_studies', difficulty: 'hard',
-        en: {
-          q: "When was the Indus Waters Treaty signed between Pakistan and India?",
-          options: ["September 1960", "August 1958", "January 1966", "July 1972"],
-          exp: "The Indus Waters Treaty was brokered by the World Bank and signed in Karachi on 19 September 1960."
-        },
-        ur: {
-          q: "پاکستان اور بھارت کے درمیان سندھ طاس معاہدہ کب طے پایا؟",
-          options: ["ستمبر 1960", "اگست 1958", "جنوری 1966", "جولائی 1972"],
-          exp: "سندھ طاس معاہدہ عالمی بینک کی ثالثی میں 19 ستمبر 1960 کو کراچی میں دستخط ہوا۔"
-        },
-        answer: 0
-      },
-      {
-        id: 12, category: 'pak_studies', difficulty: 'hard',
-        en: {
-          q: "Who was the first woman Governor of the State Bank of Pakistan?",
-          options: ["Dr. Shamshad Akhtar", "Hina Rabbani Khar", "Maleeha Lodhi", "Sania Nishtar"],
-          exp: "Dr. Shamshad Akhtar served as the first female Governor of the State Bank of Pakistan (2006–2009)."
-        },
-        ur: {
-          q: "اسٹیٹ بینک آف پاکستان کی پہلی خاتون گورنر کون تھیں؟",
-          options: ["ڈاکٹر شمشاد اختر", "حنا ربانی کھر", "ملیحہ لودھی", "ثانیہ نشتر"],
-          exp: "ڈاکٹر شمشاد اختر 2006 سے 2009 تک اسٹیٹ بینک آف پاکستان کی پہلی خاتون گورنر رہیں۔"
-        },
-        answer: 0
-      },
-      {
-        id: 13, category: 'world_gk', difficulty: 'easy',
-        en: {
-          q: "Which is the largest continent on Earth by both area and population?",
-          options: ["Africa", "Asia", "Europe", "North America"],
-          exp: "Asia covers about 30% of Earth's land area and is home to over 4.7 billion people."
-        },
-        ur: {
-          q: "رقبے اور آبادی کے لحاظ سے دنیا کا سب سے بڑا براعظم کون سا ہے؟",
-          options: ["افریقہ", "ایشیا", "یورپ", "شمالی امریکہ"],
-          exp: "ایشیا زمین کے تقریباً 30 فیصد خشکی کے رقبے پر پھیلا ہوا ہے اور آبادی میں بھی سب سے بڑا ہے۔"
-        },
-        answer: 1
-      },
-      {
-        id: 14, category: 'world_gk', difficulty: 'easy',
-        en: {
-          q: "What is the currency of Japan?",
-          options: ["Yuan", "Won", "Yen", "Ringgit"],
-          exp: "The Japanese Yen (¥) is the official currency of Japan."
-        },
-        ur: {
-          q: "جاپان کی سرکاری کرنسی کیا ہے؟",
-          options: ["یوآن", "وون", "ین (Yen)", "رنگٹ"],
-          exp: "جاپانی ین (Yen) جاپان کی سرکاری کرنسی ہے۔"
-        },
-        answer: 2
-      },
-      {
-        id: 15, category: 'world_gk', difficulty: 'medium',
-        en: {
-          q: "Which strait separates Asia from North America?",
-          options: ["Strait of Hormuz", "Bering Strait", "Strait of Gibraltar", "Malacca Strait"],
-          exp: "The Bering Strait lies between Russia (Asia) and Alaska (North America)."
-        },
-        ur: {
-          q: "کون سی آبنائے براعظم ایشیا کو شمالی امریکہ سے الگ کرتی ہے؟",
-          options: ["آبنائے ہرمز", "آبنائے بیرنگ", "آبنائے جبل الطارق", "آبنائے ملاکا"],
-          exp: "آبنائے بیرنگ روس (ایشیا) اور الاسکا (شمالی امریکہ) کے درمیان واقع ہے۔"
-        },
-        answer: 1
-      },
-      {
-        id: 16, category: 'world_gk', difficulty: 'medium',
-        en: {
-          q: "Where is the headquarters of the United Nations (UN) located?",
-          options: ["Geneva", "New York", "Vienna", "The Hague"],
-          exp: "The main headquarters of the United Nations is located in New York City, USA."
-        },
-        ur: {
-          q: "اقوامِ متحدہ (UN) کا مرکزی ہیڈکوارٹر کس شہر میں واقع ہے؟",
-          options: ["جنیوا", "نیویارک", "ویانا", "دی ہیگ"],
-          exp: "اقوامِ متحدہ کا مرکزی دفتر امریکہ کے شہر نیویارک میں واقع ہے۔"
-        },
-        answer: 1
-      },
-      {
-        id: 17, category: 'world_gk', difficulty: 'hard',
-        en: {
-          q: "Which country is known as the 'Land of a Thousand Lakes'?",
-          options: ["Norway", "Canada", "Finland", "Sweden"],
-          exp: "Finland has over 187,000 lakes, earning it the title 'Land of a Thousand Lakes'."
-        },
-        ur: {
-          q: "کس ملک کو 'ہزار جھیلوں کی سرزمین' کہا جاتا ہے؟",
-          options: ["ناروے", "کینیڈا", "فن لینڈ", "سویڈن"],
-          exp: "فن لینڈ میں ایک لاکھ ستاسی ہزار سے زائد جھیلیں ہیں، اسی لیے اسے ہزار جھیلوں کی سرزمین کہا جاتا ہے۔"
-        },
-        answer: 2
-      },
-      {
-        id: 18, category: 'world_gk', difficulty: 'hard',
-        en: {
-          q: "Which river carries the largest volume of fresh water in the world?",
-          options: ["Nile River", "Amazon River", "Yangtze River", "Mississippi River"],
-          exp: "While the Nile is the longest, the Amazon River in South America discharges the greatest volume of water."
-        },
-        ur: {
-          q: "پانی کے حجم (مقدار) کے لحاظ سے دنیا کا سب سے بڑا دریا کون سا ہے؟",
-          options: ["دریائے نیل", "دریائے ایمیزون", "دریائے یانگتزی", "دریائے مسیسیپی"],
-          exp: "لمبائی میں دریائے نیل سب سے بڑا ہے جبکہ پانی کے بہاؤ اور مقدار میں ایمیزون دنیا کا سب سے بڑا دریا ہے۔"
-        },
-        answer: 1
-      },
-      {
-        id: 19, category: 'science', difficulty: 'easy',
-        en: {
-          q: "Which gas do plants absorb from the atmosphere during photosynthesis?",
-          options: ["Oxygen", "Nitrogen", "Carbon Dioxide", "Hydrogen"],
-          exp: "Plants use sunlight, water, and carbon dioxide to make food and release oxygen."
-        },
-        ur: {
-          q: "ضیائی تالیف (Photosynthesis) کے دوران پودے فضا سے کون سی گیس جذب کرتے ہیں؟",
-          options: ["آکسیجن", "نائٹروجن", "کاربن ڈائی آکسائیڈ", "ہائیڈروجن"],
-          exp: "پودے سورج کی روشنی، پانی اور کاربن ڈائی آکسائیڈ کی مدد سے خوراک بناتے ہیں اور آکسیجن خارج کرتے ہیں۔"
-        },
-        answer: 2
-      },
-      {
-        id: 20, category: 'science', difficulty: 'easy',
-        en: {
-          q: "Which planet in our solar system is known as the 'Red Planet'?",
-          options: ["Venus", "Mars", "Jupiter", "Saturn"],
-          exp: "Mars appears reddish due to iron oxide (rust) rich dust on its surface."
-        },
-        ur: {
-          q: "ہمارے نظامِ شمسی کے کس سیارے کو 'سرخ سیارہ' کہا جاتا ہے؟",
-          options: ["زہرہ (Venus)", "مریخ (Mars)", "مشتری (Jupiter)", "زحل (Saturn)"],
-          exp: "مریخ کی سطح پر آئرن آکسائیڈ کی کثرت کی وجہ سے یہ سرخ دکھائی دیتا ہے۔"
-        },
-        answer: 1
-      },
-      {
-        id: 21, category: 'science', difficulty: 'medium',
-        en: {
-          q: "Which vitamin is produced in the human skin when exposed to sunlight?",
-          options: ["Vitamin A", "Vitamin B12", "Vitamin C", "Vitamin D"],
-          exp: "Ultraviolet B (UVB) rays from sunlight trigger Vitamin D synthesis in the skin."
-        },
-        ur: {
-          q: "سورج کی روشنی پڑنے پر انسانی جلد میں کون سا وٹامن بنتا ہے؟",
-          options: ["وٹامن اے", "وٹامن بی 12", "وٹامن سی", "وٹامن ڈی"],
-          exp: "سورج کی شعاعیں انسانی جلد میں وٹامن ڈی پیدا کرنے میں مدد دیتی ہیں جو ہڈیوں کے لیے ضروری ہے۔"
-        },
-        answer: 3
-      },
-      {
-        id: 22, category: 'science', difficulty: 'medium',
-        en: {
-          q: "What is the chemical symbol for Gold?",
-          options: ["Go", "Gd", "Au", "Ag"],
-          exp: "Au comes from the Latin word for gold, 'Aurum'."
-        },
-        ur: {
-          q: "سونے (Gold) کی کیمیائی علامت کیا ہے؟",
-          options: ["Go", "Gd", "Au", "Ag"],
-          exp: "سونے کی علامت Au لاطینی لفظ 'Aurum' سے اخذ کی گئی ہے۔"
-        },
-        answer: 2
-      },
-      {
-        id: 23, category: 'science', difficulty: 'hard',
-        en: {
-          q: "Which part of the human brain controls balance, posture, and muscle coordination?",
-          options: ["Cerebrum", "Cerebellum", "Medulla", "Hypothalamus"],
-          exp: "The cerebellum at the back of the brain coordinates voluntary movements and balance."
-        },
-        ur: {
-          q: "انسانی دماغ کا کون سا حصہ جسمانی توازن اور پٹھوں کی ہم آہنگی کو کنٹرول کرتا ہے؟",
-          options: ["سیریبرم", "سیریبیلم (Cerebellum)", "میڈولا", "ہائپوتھیلمس"],
-          exp: "دماغ کے پچھلے حصے میں موجود سیریبیلم جسمانی توازن اور حرکات کو کنٹرول کرتا ہے۔"
-        },
-        answer: 1
-      },
-      {
-        id: 24, category: 'science', difficulty: 'hard',
-        en: {
-          q: "What is the approximate speed of light in a vacuum?",
-          options: ["300,000 km/s", "150,000 km/s", "30,000 km/s", "3,000 km/s"],
-          exp: "Light travels at approximately 299,792 kilometers per second (about 300,000 km/s) in a vacuum."
-        },
-        ur: {
-          q: "خلا (Vacuum) میں روشنی کی رفتار تقریباً کتنی ہوتی ہے؟",
-          options: ["300,000 کلومیٹر فی سیکنڈ", "150,000 کلومیٹر فی سیکنڈ", "30,000 کلومیٹر فی سیکنڈ", "3,000 کلومیٹر فی سیکنڈ"],
-          exp: "خلا میں روشنی تقریباً تین لاکھ کلومیٹر فی سیکنڈ کی رفتار سے سفر کرتی ہے۔"
-        },
-        answer: 0
-      },
-      {
-        id: 25, category: 'islamic_culture', difficulty: 'easy',
-        en: {
-          q: "How many Surahs (chapters) are there in the Holy Quran?",
-          options: ["110", "112", "114", "116"],
-          exp: "The Holy Quran consists of 114 Surahs and 30 Juz (Paras)."
-        },
-        ur: {
-          q: "قرآنِ مجید میں کل کتنی سورتیں ہیں؟",
-          options: ["110", "112", "114", "116"],
-          exp: "قرآنِ مجید میں کل 114 سورتیں اور 30 پارے ہیں۔"
-        },
-        answer: 2
-      },
-      {
-        id: 26, category: 'islamic_culture', difficulty: 'easy',
-        en: {
-          q: "In which Islamic month was the Holy Quran first revealed?",
-          options: ["Muharram", "Rajab", "Ramadan", "Shawwal"],
-          exp: "The revelation of the Holy Quran began on Laylat al-Qadr in the month of Ramadan."
-        },
-        ur: {
-          q: "قرآنِ مجید کا نزول کس اسلامی مہینے میں شروع ہوا؟",
-          options: ["محرم", "رجب", "رمضان المبارک", "شوال"],
-          exp: "قرآنِ مجید کا نزول ماہِ رمضان المبارک کی شبِ قدر میں شروع ہوا۔"
-        },
-        answer: 2
-      },
-      {
-        id: 27, category: 'islamic_culture', difficulty: 'medium',
-        en: {
-          q: "Which famous Sufi poet is buried in Bhit Shah, Sindh?",
-          options: ["Bulleh Shah", "Shah Abdul Latif Bhittai", "Sachal Sarmast", "Sultan Bahu"],
-          exp: "Shah Abdul Latif Bhittai, author of Shah Jo Risalo, rests in Bhit Shah, Matiari District."
-        },
-        ur: {
-          q: "سندھ کے شہر بھٹ شاہ میں کس عظیم صوفی شاعر کا مزار واقع ہے؟",
-          options: ["بلھے شاہ", "شاہ عبداللطیف بھٹائی", "سچل سرمست", "سلطان باہو"],
-          exp: "شاہ جو رسالو کے خالق حضرت شاہ عبداللطیف بھٹائی کا مزار بھٹ شاہ (ضلع مٹیاری) میں ہے۔"
-        },
-        answer: 1
-      },
-      {
-        id: 28, category: 'islamic_culture', difficulty: 'medium',
-        en: {
-          q: "Which Surah of the Holy Quran is known as the 'Heart of the Quran'?",
-          options: ["Surah Al-Fatiha", "Surah Al-Baqarah", "Surah Yaseen", "Surah Al-Mulk"],
-          exp: "Surah Yaseen (Chapter 36) is widely referred to in Hadith traditions as the Heart of the Quran."
-        },
-        ur: {
-          q: "قرآنِ مجید کی کس سورت کو 'قرآن کا دل' کہا جاتا ہے؟",
-          options: ["سورۃ الفاتحہ", "سورۃ البقرہ", "سورۃ یٰسین", "سورۃ الملک"],
-          exp: "سورۃ یٰسین کو احادیثِ مبارکہ میں قرآنِ مجید کا دل قرار دیا گیا ہے۔"
-        },
-        answer: 2
-      },
-      {
-        id: 29, category: 'islamic_culture', difficulty: 'hard',
-        en: {
-          q: "Which ancient archaeological site in Sindh is a UNESCO World Heritage Site of the Indus Valley Civilization?",
-          options: ["Taxila", "Mohenjo-daro", "Harappa", "Mehrgarh"],
-          exp: "Mohenjo-daro near Larkana was designated a UNESCO World Heritage Site in 1980."
-        },
-        ur: {
-          q: "سندھ میں وادیٔ سندھ کی تہذیب کا کون سا قدیم آثارِ قدیمہ یونیسکو کے عالمی ورثے میں شامل ہے؟",
-          options: ["ٹیکسلا", "موئن جو دڑو", "ہڑپہ", "مہر گڑھ"],
-          exp: "لاڑکانہ کے قریب واقع موئن جو دڑو کو 1980 میں یونیسکو کے عالمی ثقافتی ورثے میں شامل کیا گیا۔"
-        },
-        answer: 1
-      },
-      {
-        id: 30, category: 'islamic_culture', difficulty: 'hard',
-        en: {
-          q: "In which Hijri year did the Migration (Hijrah) from Makkah to Madinah take place?",
-          options: ["610 CE", "622 CE", "630 CE", "632 CE"],
-          exp: "The Hijrah occurred in 622 CE, marking Year 1 of the Islamic Hijri calendar."
-        },
-        ur: {
-          q: "مکہ مکرمہ سے مدینہ منورہ کی طرف ہجرت کس عیسوی سال میں ہوئی؟",
-          options: ["610 عیسوی", "622 عیسوی", "630 عیسوی", "632 عیسوی"],
-          exp: "ہجرتِ مدینہ 622 عیسوی میں ہوئی، جہاں سے اسلامی ہجری تقویم کا آغاز ہوا۔"
-        },
-        answer: 1
       }
     ];
 
+    const BASE_QUESTIONS = (Array.isArray(window.QUESTION_BANK) && window.QUESTION_BANK.length > 0)
+      ? window.QUESTION_BANK
+      : FALLBACK_BANK;
+
     const CATEGORIES = [
-      { id: 'all', icon: '🌟', en: 'All Mix Arena', ur: 'مکس جنرل نالج', descEn: 'All topics combined', descUr: 'تمام موضوعات کا مجموعہ' },
-      { id: 'current_affairs', icon: '📰', en: 'Pakistan Current Affairs', ur: 'پاکستان کرنٹ افیئرز', descEn: '2024–2026 Events & Economy', descUr: 'حالیہ واقعات، کھیل اور معیشت' },
-      { id: 'pak_studies', icon: '🇵🇰', en: 'Pakistan Studies', ur: 'مطالعہ پاکستان', descEn: 'History, Geography & Heroes', descUr: 'تاریخ، جغرافیہ اور قومی ہیروز' },
-      { id: 'world_gk', icon: '🌍', en: 'World General Knowledge', ur: 'عالمی معلوماتِ عامہ', descEn: 'Capitals, Rivers & Organizations', descUr: 'دارالحکومت، دریا اور عالمی ادارے' },
-      { id: 'science', icon: '🔬', en: 'Everyday Science', ur: 'روزمرہ سائنس', descEn: 'Space, Human Body & Nature', descUr: 'خلا، انسانی جسم اور فطرت' },
-      { id: 'islamic_culture', icon: '🕌', en: 'Islamic & Culture', ur: 'اسلامیات و ثقافت', descEn: 'Quran, History & Heritage', descUr: 'اسلامی تاریخ اور پاکستانی ثقافت' }
+      { id: 'daily_auto', icon: '📅', en: 'Daily Auto 100', ur: 'آج کے 100 نئے سوالات', descEn: 'Auto-refreshes every 24h', descUr: 'روزانہ خودکار نئے سوالات' },
+      { id: 'all', icon: '🌟', en: 'All Mix (1000+)', ur: 'مکس جنرل نالج', descEn: 'All categories combined', descUr: 'تمام موضوعات کا مجموعہ' },
+      { id: 'current_affairs', icon: '📰', en: 'Current Affairs', ur: 'پاکستان کرنٹ افیئرز', descEn: '200 MCQs • Economy & Sports', descUr: '200 سوالات • معیشت و کھیل' },
+      { id: 'pak_studies', icon: '🇵🇰', en: 'Pakistan Studies', ur: 'مطالعہ پاکستان', descEn: '200 MCQs • History & Geo', descUr: '200 سوالات • تاریخ و جغرافیہ' },
+      { id: 'world_gk', icon: '🌍', en: 'World GK', ur: 'عالمی معلوماتِ عامہ', descEn: '200 MCQs • Capitals & World', descUr: '200 سوالات • دارالحکومت و دنیا' },
+      { id: 'science', icon: '🔬', en: 'Everyday Science', ur: 'روزمرہ سائنس', descEn: '200 MCQs • Elements & Tech', descUr: '200 سوالات • سائنس و ٹیکنالوجی' },
+      { id: 'islamic_culture', icon: '🕌', en: 'Islamic & Culture', ur: 'اسلامیات و ثقافت', descEn: '200 MCQs • Quran & Heritage', descUr: '200 سوالات • قرآن و ثقافت' },
+      { id: 'online_live_api', icon: '🌐', en: 'Online Fresh Feed', ur: 'آن لائن تازہ سوالات', descEn: 'Live internet auto-questions', descUr: 'انٹرنیٹ سے روزانہ نئے سوالات' }
     ];
 
-    const STORAGE_KEY = 'zahanat_arena_v1';
+    const STORAGE_KEY = 'zahanat_arena_v2_1000';
 
     const defaultLeaderboard = {
       easy: {
         daily: [
-          { name: 'Ayesha Siddiqui', city: 'Lahore', provider: 'Google', score: 480 },
-          { name: 'Hamza Tariq', city: 'Karachi', provider: 'Facebook', score: 440 },
-          { name: 'Zainab Baloch', city: 'Quetta', provider: 'Google', score: 390 },
-          { name: 'Bilal Ahmed', city: 'Sukkur', provider: 'Google', score: 350 }
+          { name: 'Ayesha Siddiqui', city: 'Lahore', provider: 'Google', score: 980 },
+          { name: 'Hamza Tariq', city: 'Karachi', provider: 'Facebook', score: 890 },
+          { name: 'Zainab Baloch', city: 'Quetta', provider: 'Google', score: 820 },
+          { name: 'Bilal Ahmed', city: 'Sukkur', provider: 'Google', score: 750 }
         ],
         weekly: [
-          { name: 'Usman Ghani', city: 'Islamabad', provider: 'Google', score: 2450 },
-          { name: 'Ayesha Siddiqui', city: 'Lahore', provider: 'Google', score: 2180 },
-          { name: 'Fatima Noor', city: 'Multan', provider: 'Facebook', score: 1920 },
-          { name: 'Kamran Soomro', city: 'Hyderabad', provider: 'Google', score: 1740 }
+          { name: 'Usman Ghani', city: 'Islamabad', provider: 'Google', score: 4850 },
+          { name: 'Ayesha Siddiqui', city: 'Lahore', provider: 'Google', score: 4320 },
+          { name: 'Fatima Noor', city: 'Multan', provider: 'Facebook', score: 3910 },
+          { name: 'Kamran Soomro', city: 'Hyderabad', provider: 'Google', score: 3540 }
         ]
       },
       medium: {
         daily: [
-          { name: 'Daniyal Raza', city: 'Rawalpindi', provider: 'Google', score: 620 },
-          { name: 'Sana Mir', city: 'Peshawar', provider: 'Facebook', score: 560 },
-          { name: 'Haris Mahmood', city: 'Faisalabad', provider: 'Google', score: 510 }
+          { name: 'Daniyal Raza', city: 'Rawalpindi', provider: 'Google', score: 1240 },
+          { name: 'Sana Mir', city: 'Peshawar', provider: 'Facebook', score: 1120 },
+          { name: 'Haris Mahmood', city: 'Faisalabad', provider: 'Google', score: 980 }
         ],
         weekly: [
-          { name: 'Sana Mir', city: 'Peshawar', provider: 'Facebook', score: 3120 },
-          { name: 'Daniyal Raza', city: 'Rawalpindi', provider: 'Google', score: 2890 },
-          { name: 'Mahnoor Ali', city: 'Karachi', provider: 'Google', score: 2640 }
+          { name: 'Sana Mir', city: 'Peshawar', provider: 'Facebook', score: 6120 },
+          { name: 'Daniyal Raza', city: 'Rawalpindi', provider: 'Google', score: 5890 },
+          { name: 'Mahnoor Ali', city: 'Karachi', provider: 'Google', score: 5440 }
         ]
       },
       hard: {
         daily: [
-          { name: 'Dr. Talha Khan', city: 'Islamabad', provider: 'Google', score: 850 },
-          { name: 'Hira Javed', city: 'Lahore', provider: 'Google', score: 780 },
-          { name: 'Asadullah Shah', city: 'Larkana', provider: 'Facebook', score: 710 }
+          { name: 'Dr. Talha Khan', city: 'Islamabad', provider: 'Google', score: 1650 },
+          { name: 'Hira Javed', city: 'Lahore', provider: 'Google', score: 1520 },
+          { name: 'Asadullah Shah', city: 'Larkana', provider: 'Facebook', score: 1410 }
         ],
         weekly: [
-          { name: 'Dr. Talha Khan', city: 'Islamabad', provider: 'Google', score: 4290 },
-          { name: 'Hira Javed', city: 'Lahore', provider: 'Google', score: 3950 },
-          { name: 'Junaid Jamshed', city: 'Karachi', provider: 'Facebook', score: 3600 }
+          { name: 'Dr. Talha Khan', city: 'Islamabad', provider: 'Google', score: 8290 },
+          { name: 'Hira Javed', city: 'Lahore', provider: 'Google', score: 7950 },
+          { name: 'Junaid Jamshed', city: 'Karachi', provider: 'Facebook', score: 7400 }
         ]
       }
     };
@@ -578,19 +173,39 @@
       quiz: null,
       leaderboard: defaultLeaderboard,
       liveEvent: defaultLiveEvent,
+      customQuestions: [],
+      playedIds: [],
+      lastDailyKey: '',
       livePlayerJoined: false,
       livePlayerAnswered: null,
       livePlayerScore: 0,
-      adminUnlocked: false
+      adminUnlocked: false,
+      isFetchingOnline: false
     };
+
+    function getTodayKey() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    }
 
     function loadState() {
       try {
         const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
         if (saved) {
-          state = { ...state, ...saved, quiz: null };
+          state = { ...state, ...saved, quiz: null, isFetchingOnline: false };
         }
       } catch (e) {}
+
+      // Auto-reset daily tracking when calendar date changes
+      const today = getTodayKey();
+      if (state.lastDailyKey !== today) {
+        state.lastDailyKey = today;
+        // Keep playedIds capped so rotation stays fresh across days
+        if (state.playedIds.length > 850) {
+          state.playedIds = [];
+        }
+        saveState();
+      }
     }
 
     function saveState() {
@@ -600,13 +215,37 @@
           user: state.user,
           selectedDifficulty: state.selectedDifficulty,
           leaderboard: state.leaderboard,
-          liveEvent: state.liveEvent
+          liveEvent: state.liveEvent,
+          customQuestions: state.customQuestions,
+          playedIds: state.playedIds,
+          lastDailyKey: state.lastDailyKey
         };
         localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
       } catch (e) {}
     }
 
     loadState();
+
+    function getAllQuestions() {
+      return [...BASE_QUESTIONS, ...(state.customQuestions || [])];
+    }
+
+    // Deterministic daily seed so "Daily Auto 100" generates a fresh 100-question set every day
+    function getDailyAuto100Pool() {
+      const all = getAllQuestions();
+      const today = getTodayKey();
+      let seed = 0;
+      for (let i = 0; i < today.length; i++) {
+        seed = (seed * 31 + today.charCodeAt(i)) % 1000003;
+      }
+      const seededCopy = [...all];
+      for (let i = seededCopy.length - 1; i > 0; i--) {
+        seed = (seed * 16807) % 2147483647;
+        const j = seed % (i + 1);
+        [seededCopy[i], seededCopy[j]] = [seededCopy[j], seededCopy[i]];
+      }
+      return seededCopy.slice(0, 100);
+    }
 
     let timerInterval = null;
 
@@ -620,21 +259,93 @@
       return 200;
     }
 
-    function startQuiz(categoryId) {
-      let pool = QUESTION_BANK.filter(q =>
-        (categoryId === 'all' || q.category === categoryId) &&
-        q.difficulty === state.selectedDifficulty
-      );
-      if (pool.length === 0) {
-        pool = QUESTION_BANK.filter(q => q.difficulty === state.selectedDifficulty);
-      }
-      pool = [...pool].sort(() => Math.random() - 0.5).slice(0, 5);
+    function decodeHtml(html) {
+      const txt = document.createElement('textarea');
+      txt.innerHTML = html;
+      return txt.value;
+    }
 
+    async function startOnlineFreshQuiz() {
+      state.isFetchingOnline = true;
+      render();
+      try {
+        const diffParam = state.selectedDifficulty;
+        const res = await fetch(`https://opentdb.com/api.php?amount=10&difficulty=${diffParam}&type=multiple`);
+        const data = await res.json();
+        if (data && data.results && data.results.length > 0) {
+          const onlineQuestions = data.results.map((item, idx) => {
+            const correct = decodeHtml(item.correct_answer);
+            const incorrects = item.incorrect_answers.map(decodeHtml);
+            const allOpts = [correct, ...incorrects].sort(() => Math.random() - 0.5);
+            const ansIdx = allOpts.indexOf(correct);
+            const qText = decodeHtml(item.question);
+            const catLabel = decodeHtml(item.category);
+            return {
+              id: 80000 + idx + Date.now(),
+              category: 'online_live_api',
+              difficulty: diffParam,
+              en: {
+                q: qText,
+                options: allOpts,
+                exp: `Live Online Trivia (${catLabel}) — Correct answer: ${correct}.`
+              },
+              ur: {
+                q: `${qText} (Online Live)`,
+                options: allOpts,
+                exp: `درست جواب: ${correct} (${catLabel})`
+              },
+              answer: ansIdx
+            };
+          });
+          state.isFetchingOnline = false;
+          launchQuizSession('online_live_api', onlineQuestions);
+          return;
+        }
+      } catch (err) {
+        // Fallback smoothly to Daily Auto 100 if offline
+      }
+      state.isFetchingOnline = false;
+      alert(state.lang === 'en'
+        ? 'Internet unavailable — launching Today’s 100 Auto-Rotated Offline Questions!'
+        : 'انٹرنیٹ دستیاب نہیں — آج کے 100 خودکار آف لائن سوالات شروع کیے جا رہے ہیں!');
+      startQuiz('daily_auto');
+    }
+
+    function startQuiz(categoryId) {
+      if (categoryId === 'online_live_api') {
+        startOnlineFreshQuiz();
+        return;
+      }
+
+      let sourcePool = categoryId === 'daily_auto'
+        ? getDailyAuto100Pool()
+        : getAllQuestions().filter(q => categoryId === 'all' || q.category === categoryId);
+
+      // Filter by selected difficulty first
+      let diffPool = sourcePool.filter(q => q.difficulty === state.selectedDifficulty);
+      if (diffPool.length < 10) {
+        diffPool = sourcePool;
+      }
+
+      // Prioritize UNPLAYED questions so users never see repeats until pool is exhausted
+      let unplayed = diffPool.filter(q => !state.playedIds.includes(q.id));
+      if (unplayed.length < 10) {
+        // Reset played tracking for this pool if exhausted
+        const poolIds = new Set(diffPool.map(q => q.id));
+        state.playedIds = state.playedIds.filter(id => !poolIds.has(id));
+        unplayed = diffPool;
+      }
+
+      const selected = [...unplayed].sort(() => Math.random() - 0.5).slice(0, 10);
+      launchQuizSession(categoryId, selected);
+    }
+
+    function launchQuizSession(categoryId, selectedQuestions) {
       const timeLimit = getTimeForDifficulty(state.selectedDifficulty);
       state.quiz = {
         categoryId,
         difficulty: state.selectedDifficulty,
-        questions: pool,
+        questions: selectedQuestions,
         index: 0,
         score: 0,
         correctCount: 0,
@@ -674,12 +385,17 @@
       state.quiz.isAnswered = true;
       state.quiz.selectedOption = idx;
 
+      if (!state.playedIds.includes(q.id)) {
+        state.playedIds.push(q.id);
+      }
+
       if (idx === q.answer) {
         const base = getPointsForDifficulty(state.quiz.difficulty);
         const speedBonus = state.quiz.timeLeft * 2;
         state.quiz.score += base + speedBonus;
         state.quiz.correctCount += 1;
       }
+      saveState();
       render();
     }
 
@@ -793,7 +509,7 @@
         state.adminUnlocked = true;
         render();
       } else {
-        alert(state.lang === 'en' ? 'Wrong Admin PIN! Default demo PIN is 7860' : 'غلط ایڈمن پن! ڈیمو پن 7860 ہے');
+        alert(state.lang === 'en' ? 'Wrong Admin PIN! Default PIN is 7860' : 'غلط ایڈمن پن! پن 7860 ہے');
       }
     }
 
@@ -825,6 +541,34 @@
       state.liveEvent.currentQuestionIndex = state.liveEvent.questions.length - 1;
       state.livePlayerAnswered = null;
       saveState();
+      render();
+    }
+
+    function adminAddBankQuestion(e) {
+      e.preventDefault();
+      const cat = document.getElementById('bankCat').value;
+      const diff = document.getElementById('bankDiff').value;
+      const qEn = document.getElementById('bankQEn').value.trim();
+      const qUr = document.getElementById('bankQUr').value.trim() || qEn;
+      const o0 = document.getElementById('bankOpt0').value.trim();
+      const o1 = document.getElementById('bankOpt1').value.trim();
+      const o2 = document.getElementById('bankOpt2').value.trim();
+      const o3 = document.getElementById('bankOpt3').value.trim();
+      const exp = document.getElementById('bankExp').value.trim() || 'Added by Admin.';
+      const ans = parseInt(document.getElementById('bankAns').value, 10);
+
+      if (!qEn || !o0 || !o1 || !o2 || !o3) return;
+
+      state.customQuestions.push({
+        id: 50000 + state.customQuestions.length + 1,
+        category: cat,
+        difficulty: diff,
+        en: { q: qEn, options: [o0, o1, o2, o3], exp },
+        ur: { q: qUr, options: [o0, o1, o2, o3], exp },
+        answer: ans
+      });
+      saveState();
+      alert(state.lang === 'en' ? 'Question added to Offline Question Bank!' : 'نیا سوال سوال بینک میں شامل کر دیا گیا ہے!');
       render();
     }
 
@@ -879,6 +623,18 @@
     function render() {
       const app = document.getElementById('app');
       const isUr = state.lang === 'ur';
+      const totalDbCount = getAllQuestions().length;
+
+      if (state.isFetchingOnline) {
+        app.innerHTML = `
+          <div class="flex-1 flex flex-col items-center justify-center p-6 emerald-gradient text-white text-center">
+            <div class="w-16 h-16 rounded-2xl gold-gradient flex items-center justify-center text-3xl animate-bounce shadow-xl mb-4">🌐</div>
+            <h2 class="text-xl font-extrabold mb-1">${isUr ? 'تازہ آن لائن سوالات لوڈ ہو رہے ہیں...' : 'Fetching Fresh Online Trivia...'}</h2>
+            <p class="text-xs text-emerald-200">${isUr ? 'براہ کرم چند سیکنڈ انتظار کریں' : 'Connecting to Live Question Feed'}</p>
+          </div>
+        `;
+        return;
+      }
 
       if (!state.user) {
         app.innerHTML = `
@@ -900,15 +656,15 @@
             <div class="my-auto text-center z-10 py-6">
               <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs font-semibold mb-4">
                 <span>🏆</span>
-                <span>${isUr ? 'پاکستان کی نمبر 1 ٹریویا ایپ' : "Pakistan's #1 Bilingual Trivia Arena"}</span>
+                <span>${isUr ? `${totalDbCount}+ دو لسانی سوالات کا خزانہ` : `${totalDbCount}+ Bilingual MCQs • Daily Auto-Refresh`}</span>
               </div>
               <h2 class="text-3xl font-extrabold mb-3 leading-tight ${isUr ? 'urdu-text text-2xl' : ''}">
                 ${isUr ? 'اپنے علم کو آزمائیں اور روزانہ انعامات جیتیں!' : 'Test Your Knowledge & Win Daily Glory!'}
               </h2>
               <p class="text-emerald-100 text-sm max-w-xs mx-auto ${isUr ? 'urdu-text' : ''}">
                 ${isUr
-                  ? 'جنرل نالج، پاکستان کرنٹ افیئرز اور سائنس کے دلچسپ مقابلوں میں حصہ لیں۔'
-                  : 'Offline General Knowledge, Pakistan Current Affairs, Daily Leaderboards & Live Trivia Shows.'}
+                  ? 'روزانہ 100 خودکار نئے سوالات، جنرل نالج اور لائیو مقابلوں میں حصہ لیں۔'
+                  : '1,000+ Offline & Auto-Daily Questions, Pakistan Current Affairs, Leaderboards & Live Shows.'}
               </p>
 
               ${!authProviderPending ? `
@@ -947,7 +703,7 @@
             </div>
 
             <div class="text-center text-[11px] text-emerald-200/80 z-10">
-              100% Offline Question Bank • English & اردو • Live Shows
+              ${totalDbCount}+ Built-in MCQs • Daily Auto-Rotation • English & اردو
             </div>
           </div>
         `;
@@ -967,7 +723,7 @@
                   ${isUr ? 'کوئز مکمل ہو گیا!' : 'Quiz Completed!'}
                 </h2>
                 <p class="text-emerald-200 text-xs uppercase tracking-widest mt-1 font-bold">
-                  ${state.quiz.difficulty} MODE
+                  ${state.quiz.difficulty} MODE • 10 QUESTIONS
                 </p>
               </div>
 
@@ -985,14 +741,14 @@
                   </div>
                 </div>
                 <p class="text-xs text-emerald-700 font-semibold mt-4">
-                  ${isUr ? 'آپ کا اسکور ڈیلی اور ویکلی لیڈر بورڈ میں شامل کر دیا گیا ہے!' : 'Score synced to Daily & Weekly Leaderboards!'}
+                  ${isUr ? `آپ اب تک ${state.playedIds.length} منفرد سوالات کھیل چکے ہیں!` : `You've explored ${state.playedIds.length} unique questions so far!`}
                 </p>
               </div>
 
               <div class="space-y-2.5">
                 <button onclick="startQuiz('${state.quiz.categoryId}')"
                   class="w-full py-3.5 rounded-2xl gold-gradient text-white font-bold text-sm shadow-lg">
-                  ${isUr ? 'دوبارہ کھیلیں' : 'Play Again'}
+                  ${isUr ? 'اگلے 10 نئے سوالات کھیلیں' : 'Play Next 10 Fresh Questions'}
                 </button>
                 <button onclick="exitQuiz()"
                   class="w-full py-3 rounded-2xl bg-white/15 text-white font-bold text-sm">
@@ -1040,7 +796,7 @@
               <div class="glass-card rounded-2xl p-5 border-t-4 border-t-amber-500">
                 <div class="flex justify-between items-center text-xs text-slate-400 font-bold mb-2">
                   <span>${isUr ? 'اسکور' : 'SCORE'}: <strong class="text-emerald-700">${state.quiz.score}</strong></span>
-                  <span class="text-emerald-600">● OFFLINE READY</span>
+                  <span class="text-emerald-600">ID #${qObj.id}</span>
                 </div>
                 <h3 class="text-base font-bold text-slate-800 leading-relaxed ${isUr ? 'urdu-text text-right text-lg' : ''}">
                   ${qData.q}
@@ -1131,7 +887,7 @@
 
       if (state.tab === 'home') {
         mainContent = `
-          <div class="p-4 space-y-5 pb-24">
+          <div class="p-4 space-y-4 pb-24">
             <div onclick="state.tab='live'; render();"
               class="rounded-2xl p-4 emerald-gradient text-white shadow-lg border border-amber-400/50 relative overflow-hidden cursor-pointer live-pulse">
               <div class="flex items-center justify-between">
@@ -1153,13 +909,30 @@
               </div>
             </div>
 
+            <div class="bg-amber-50 border border-amber-300 rounded-2xl p-3 flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <span class="text-xl">🔄</span>
+                <div>
+                  <div class="text-xs font-extrabold text-amber-900">
+                    ${isUr ? `ڈیلی آٹو روٹیشن (${state.lastDailyKey})` : `Daily Auto-Rotation (${state.lastDailyKey})`}
+                  </div>
+                  <div class="text-[11px] text-amber-700">
+                    ${isUr ? `${totalDbCount} سوالات میں سے روزانہ 100 نئے سوالات` : `100 fresh questions auto-picked daily from ${totalDbCount}+ MCQs`}
+                  </div>
+                </div>
+              </div>
+              <button onclick="startQuiz('daily_auto')" class="px-3 py-1.5 rounded-xl emerald-gradient text-white text-xs font-bold shadow-sm">
+                ${isUr ? 'کھیلیں' : 'Play'}
+              </button>
+            </div>
+
             <div>
               <div class="flex items-center justify-between mb-2">
                 <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">
                   ${isUr ? 'مشکل کا درجہ منتخب کریں' : 'Select Difficulty Mode'}
                 </h2>
                 <span class="text-[11px] font-bold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">
-                  ⏱️ ${state.selectedDifficulty === 'easy' ? '25s' : '20s'} / Q
+                  ⏱️ ${state.selectedDifficulty === 'easy' ? '25s' : '20s'} • 10 Qs
                 </span>
               </div>
               <div class="grid grid-cols-3 gap-2 bg-white p-1.5 rounded-2xl border border-slate-200 shadow-sm">
@@ -1183,15 +956,15 @@
             <div>
               <div class="flex items-center justify-between mb-2.5">
                 <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">
-                  ${isUr ? 'موضوع منتخب کریں (آف لائن)' : 'Choose Category (Offline)'}
+                  ${isUr ? 'موضوع منتخب کریں' : 'Choose Category'}
                 </h2>
-                <span class="text-[11px] text-amber-700 font-bold">30 MCQs Built-in</span>
+                <span class="text-[11px] text-amber-700 font-bold">${totalDbCount}+ MCQs</span>
               </div>
               <div class="grid grid-cols-2 gap-3">
                 ${CATEGORIES.map(cat => `
                   <button onclick="startQuiz('${cat.id}')"
-                    class="glass-card p-4 rounded-2xl text-left flex flex-col justify-between hover:border-amber-500 active:scale-95 transition">
-                    <div class="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-xl mb-3">
+                    class="glass-card p-3.5 rounded-2xl text-left flex flex-col justify-between hover:border-amber-500 active:scale-95 transition">
+                    <div class="w-9 h-9 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-lg mb-2.5">
                       ${cat.icon}
                     </div>
                     <div>
@@ -1354,7 +1127,7 @@
 
               ${!state.adminUnlocked ? `
                 <p class="text-xs text-amber-800 mb-2.5">
-                  ${isUr ? 'لائیو شو کنٹرول کرنے اور انعامات دینے کے لیے ایڈمن پن (7860) درج کریں:' : 'Unlock Admin Controls to host live questions & award prizes (Demo PIN: 7860):'}
+                  ${isUr ? 'لائیو شو کنٹرول کرنے اور نئے سوالات شامل کرنے کے لیے ایڈمن پن (7860) درج کریں:' : 'Unlock Admin Controls to host live shows, add MCQs & award prizes (PIN: 7860):'}
                 </p>
                 <div class="flex gap-2">
                   <input id="adminPinInput" type="password" placeholder="PIN: 7860"
@@ -1374,7 +1147,7 @@
                   </div>
 
                   <div class="bg-white p-3 rounded-xl border border-amber-200">
-                    <div class="text-[11px] font-bold text-slate-500 mb-1.5">Push Active Question to Players:</div>
+                    <div class="text-[11px] font-bold text-slate-500 mb-1.5">Push Active Question to Live Room:</div>
                     <div class="flex flex-wrap gap-1.5">
                       ${state.liveEvent.questions.map((_, i) => `
                         <button onclick="adminSetQuestionIndex(${i})"
@@ -1387,7 +1160,7 @@
                   </div>
 
                   <form onsubmit="adminPushNewQuestion(event)" class="bg-white p-3 rounded-xl border border-amber-200 space-y-2">
-                    <div class="text-[11px] font-extrabold text-emerald-800">+ Push New Live Question</div>
+                    <div class="text-[11px] font-extrabold text-emerald-800">+ Push New Live Show Question</div>
                     <input id="admQEn" type="text" required placeholder="Question in English" class="w-full p-2 rounded-lg border text-xs" />
                     <input id="admQUr" type="text" placeholder="سوال اردو میں (اختیاری)" class="w-full p-2 rounded-lg border text-xs text-right" />
                     <div class="grid grid-cols-2 gap-1.5">
@@ -1405,6 +1178,44 @@
                       </select>
                       <button type="submit" class="flex-1 py-2 rounded-lg gold-gradient text-white text-xs font-extrabold">
                         Push Live Now
+                      </button>
+                    </div>
+                  </form>
+
+                  <form onsubmit="adminAddBankQuestion(event)" class="bg-white p-3 rounded-xl border border-emerald-200 space-y-2">
+                    <div class="text-[11px] font-extrabold text-emerald-900">+ Add Permanent MCQ to Question Bank</div>
+                    <div class="grid grid-cols-2 gap-1.5">
+                      <select id="bankCat" class="p-2 rounded-lg border text-xs font-bold">
+                        <option value="current_affairs">Current Affairs</option>
+                        <option value="pak_studies">Pakistan Studies</option>
+                        <option value="world_gk">World GK</option>
+                        <option value="science">Science</option>
+                        <option value="islamic_culture">Islamic & Culture</option>
+                      </select>
+                      <select id="bankDiff" class="p-2 rounded-lg border text-xs font-bold">
+                        <option value="easy">Easy</option>
+                        <option value="medium">Medium</option>
+                        <option value="hard">Hard</option>
+                      </select>
+                    </div>
+                    <input id="bankQEn" type="text" required placeholder="Question in English" class="w-full p-2 rounded-lg border text-xs" />
+                    <input id="bankQUr" type="text" placeholder="سوال اردو میں" class="w-full p-2 rounded-lg border text-xs text-right" />
+                    <div class="grid grid-cols-2 gap-1.5">
+                      <input id="bankOpt0" type="text" required placeholder="Option A" class="p-2 rounded-lg border text-xs" />
+                      <input id="bankOpt1" type="text" required placeholder="Option B" class="p-2 rounded-lg border text-xs" />
+                      <input id="bankOpt2" type="text" required placeholder="Option C" class="p-2 rounded-lg border text-xs" />
+                      <input id="bankOpt3" type="text" required placeholder="Option D" class="p-2 rounded-lg border text-xs" />
+                    </div>
+                    <input id="bankExp" type="text" placeholder="Explanation (optional)" class="w-full p-2 rounded-lg border text-xs" />
+                    <div class="flex items-center gap-2">
+                      <select id="bankAns" class="p-2 rounded-lg border text-xs font-bold">
+                        <option value="0">Correct: A</option>
+                        <option value="1">Correct: B</option>
+                        <option value="2">Correct: C</option>
+                        <option value="3">Correct: D</option>
+                      </select>
+                      <button type="submit" class="flex-1 py-2 rounded-lg emerald-gradient text-white text-xs font-extrabold">
+                        Save to Question Bank
                       </button>
                     </div>
                   </form>
@@ -1436,14 +1247,18 @@
               <h2 class="text-lg font-extrabold text-slate-800">${state.user.name}</h2>
               <p class="text-xs text-slate-500">${state.user.city} • Signed in with <strong>${state.user.provider}</strong></p>
 
-              <div class="grid grid-cols-2 gap-3 mt-5">
+              <div class="grid grid-cols-3 gap-2 mt-5">
                 <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-100">
-                  <div class="text-xl font-extrabold text-emerald-800">${state.user.totalScore || 0}</div>
-                  <div class="text-[11px] text-emerald-600 font-bold">${isUr ? 'کل پوائنٹس' : 'Career Points'}</div>
+                  <div class="text-lg font-extrabold text-emerald-800">${state.user.totalScore || 0}</div>
+                  <div class="text-[10px] text-emerald-600 font-bold">${isUr ? 'کل پوائنٹس' : 'Points'}</div>
                 </div>
                 <div class="p-3 rounded-2xl bg-amber-50 border border-amber-100">
-                  <div class="text-xl font-extrabold text-amber-700">${state.user.quizzesPlayed || 0}</div>
-                  <div class="text-[11px] text-amber-600 font-bold">${isUr ? 'کھیلے گئے کوئز' : 'Quizzes Played'}</div>
+                  <div class="text-lg font-extrabold text-amber-700">${state.user.quizzesPlayed || 0}</div>
+                  <div class="text-[10px] text-amber-600 font-bold">${isUr ? 'کوئز' : 'Quizzes'}</div>
+                </div>
+                <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200">
+                  <div class="text-lg font-extrabold text-slate-800">${state.playedIds.length}/${totalDbCount}</div>
+                  <div class="text-[10px] text-slate-500 font-bold">${isUr ? 'حل شدہ' : 'Solved'}</div>
                 </div>
               </div>
             </div>
