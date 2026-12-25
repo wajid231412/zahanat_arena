@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ZahanatArena — 10,000 Bilingual MCQs, Sunday Live Show & Pakistan Weather</title>
+  <title>ZahanatArena — 10,000 Bilingual MCQs, Automated Sunday Live Show & Pakistan Weather</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600;700&display=swap" rel="stylesheet" />
   <!-- PeerJS for Direct In-App WebRTC Live Audio Streaming (Admin Mic -> Players) -->
@@ -59,7 +59,7 @@
     <!-- ==================== 1. HOME / ARENA VIEW ==================== -->
     <section id="view-home" class="space-y-4">
 
-      <!-- TOP HERO CARD: SUNDAY MEGA LIVE TRIVIA SHOW (REPLACING WEATHER AT TOP) -->
+      <!-- TOP HERO CARD: SUNDAY MEGA LIVE TRIVIA SHOW -->
       <div onclick="switchTab('live')" class="cursor-pointer bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-900 text-white rounded-3xl p-4 shadow-xl border border-amber-400/35 space-y-3 active:scale-[0.99] transition">
         <div class="flex items-center justify-between">
           <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 text-[10px] font-extrabold uppercase tracking-wider">
@@ -70,7 +70,7 @@
 
         <div class="flex items-center justify-between gap-2">
           <div>
-            <h2 class="text-lg font-extrabold text-white leading-snug">Live Voice Trivia Show</h2>
+            <h2 class="text-lg font-extrabold text-white leading-snug">30-Question Live Voice Show</h2>
             <p id="homeSundayCountdown" class="text-xs font-bold text-amber-300 mt-0.5">Next Show: Calculating...</p>
           </div>
           <div class="bg-amber-500 text-emerald-950 font-extrabold text-xs px-3.5 py-2.5 rounded-2xl shadow-md shrink-0">
@@ -148,7 +148,7 @@
             class="text-left bg-white rounded-3xl p-4 shadow-sm border border-slate-200/80 hover:border-emerald-600 active:scale-[0.98] transition flex flex-col justify-between min-h-[115px]">
             <div class="flex items-center justify-between">
               <span class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-800 flex items-center justify-center text-2xl">🇵🇰</span>
-              <span id="cnt-Pakistan Studies" class="text-[10px] font-extrabold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-full">1,400+</span>
+              <span id="cnt-Pakistan Studies" class="text-[10px] font-extrabold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-full">1,430</span>
             </div>
             <div class="mt-3">
               <div class="font-extrabold text-sm text-slate-900">Pakistan Studies</div>
@@ -161,7 +161,7 @@
             class="text-left bg-white rounded-3xl p-4 shadow-sm border border-slate-200/80 hover:border-emerald-600 active:scale-[0.98] transition flex flex-col justify-between min-h-[115px]">
             <div class="flex items-center justify-between">
               <span class="w-11 h-11 rounded-2xl bg-teal-50 text-teal-800 flex items-center justify-center text-2xl">🕌</span>
-              <span id="cnt-Islamic Studies" class="text-[10px] font-extrabold text-teal-800 bg-teal-50 px-2 py-0.5 rounded-full">1,400+</span>
+              <span id="cnt-Islamic Studies" class="text-[10px] font-extrabold text-teal-800 bg-teal-50 px-2 py-0.5 rounded-full">1,430</span>
             </div>
             <div class="mt-3">
               <div class="font-extrabold text-sm text-slate-900">Islamic Studies</div>
@@ -174,7 +174,7 @@
             class="text-left bg-white rounded-3xl p-4 shadow-sm border border-slate-200/80 hover:border-emerald-600 active:scale-[0.98] transition flex flex-col justify-between min-h-[115px]">
             <div class="flex items-center justify-between">
               <span class="w-11 h-11 rounded-2xl bg-indigo-50 text-indigo-800 flex items-center justify-center text-2xl">🧠</span>
-              <span id="cnt-General Knowledge" class="text-[10px] font-extrabold text-indigo-800 bg-indigo-50 px-2 py-0.5 rounded-full">1,500+</span>
+              <span id="cnt-General Knowledge" class="text-[10px] font-extrabold text-indigo-800 bg-indigo-50 px-2 py-0.5 rounded-full">1,430</span>
             </div>
             <div class="mt-3">
               <div class="font-extrabold text-sm text-slate-900">General Knowledge</div>
@@ -187,7 +187,7 @@
             class="text-left bg-white rounded-3xl p-4 shadow-sm border border-slate-200/80 hover:border-emerald-600 active:scale-[0.98] transition flex flex-col justify-between min-h-[115px]">
             <div class="flex items-center justify-between">
               <span class="w-11 h-11 rounded-2xl bg-cyan-50 text-cyan-800 flex items-center justify-center text-2xl">🌍</span>
-              <span id="cnt-World Geography" class="text-[10px] font-extrabold text-cyan-800 bg-cyan-50 px-2 py-0.5 rounded-full">1,400+</span>
+              <span id="cnt-World Geography" class="text-[10px] font-extrabold text-cyan-800 bg-cyan-50 px-2 py-0.5 rounded-full">1,430</span>
             </div>
             <div class="mt-3">
               <div class="font-extrabold text-sm text-slate-900">World Geography</div>
@@ -200,7 +200,7 @@
             class="text-left bg-white rounded-3xl p-4 shadow-sm border border-slate-200/80 hover:border-emerald-600 active:scale-[0.98] transition flex flex-col justify-between min-h-[115px]">
             <div class="flex items-center justify-between">
               <span class="w-11 h-11 rounded-2xl bg-purple-50 text-purple-800 flex items-center justify-center text-2xl">🔬</span>
-              <span id="cnt-Science" class="text-[10px] font-extrabold text-purple-800 bg-purple-50 px-2 py-0.5 rounded-full">1,500+</span>
+              <span id="cnt-Science" class="text-[10px] font-extrabold text-purple-800 bg-purple-50 px-2 py-0.5 rounded-full">1,425</span>
             </div>
             <div class="mt-3">
               <div class="font-extrabold text-sm text-slate-900">General Science</div>
@@ -213,7 +213,7 @@
             class="text-left bg-white rounded-3xl p-4 shadow-sm border border-slate-200/80 hover:border-emerald-600 active:scale-[0.98] transition flex flex-col justify-between min-h-[115px]">
             <div class="flex items-center justify-between">
               <span class="w-11 h-11 rounded-2xl bg-rose-50 text-rose-800 flex items-center justify-center text-2xl">📚</span>
-              <span id="cnt-English" class="text-[10px] font-extrabold text-rose-800 bg-rose-50 px-2 py-0.5 rounded-full">1,400+</span>
+              <span id="cnt-English" class="text-[10px] font-extrabold text-rose-800 bg-rose-50 px-2 py-0.5 rounded-full">1,425</span>
             </div>
             <div class="mt-3">
               <div class="font-extrabold text-sm text-slate-900">English & Grammar</div>
@@ -231,13 +231,13 @@
                 <div class="text-[11px] text-slate-500">ریاضی اور ذہنی آزمائش</div>
               </div>
             </div>
-            <span id="cnt-Mathematics" class="text-[10px] font-extrabold text-amber-800 bg-amber-50 px-2.5 py-1 rounded-full">1,400+</span>
+            <span id="cnt-Mathematics" class="text-[10px] font-extrabold text-amber-800 bg-amber-50 px-2.5 py-1 rounded-full">1,430</span>
           </button>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 1B. DEDICATED WEATHER REPORT VIEW (OPENED ON WEATHER ICON TAP) ==================== -->
+    <!-- ==================== 1B. DEDICATED WEATHER REPORT VIEW ==================== -->
     <section id="view-weather" class="hidden space-y-4">
       <div class="flex items-center justify-between">
         <button onclick="switchTab('home')" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-extrabold text-emerald-950 shadow-sm">
@@ -260,14 +260,12 @@
           </select>
         </div>
 
-        <!-- Mode Tabs: Current | Next Hours (+1h..+24h) | 7-Day Week -->
         <div class="grid grid-cols-3 gap-1.5 bg-black/35 p-1 rounded-xl text-[11px] font-bold">
           <button onclick="setWeatherTab('current')" id="wxTab-current" class="py-2 rounded-lg bg-sky-500 text-white transition">Current</button>
           <button onclick="setWeatherTab('hourly')" id="wxTab-hourly" class="py-2 rounded-lg text-sky-200 hover:bg-white/10 transition">Next Hours</button>
           <button onclick="setWeatherTab('weekly')" id="wxTab-weekly" class="py-2 rounded-lg text-sky-200 hover:bg-white/10 transition">7-Day Week</button>
         </div>
 
-        <!-- Current Weather Panel -->
         <div id="wxPanel-current" class="space-y-3">
           <div class="flex items-center justify-between bg-white/10 rounded-2xl p-4">
             <div>
@@ -286,18 +284,16 @@
           </div>
         </div>
 
-        <!-- Hourly Forecast Panel (+1 hr, +2 hr, +3 hr...) -->
         <div id="wxPanel-hourly" class="hidden space-y-2">
           <p class="text-xs text-sky-200 font-medium">Hour-by-hour upcoming forecast (+1 hr, +2 hr, +3 hr...):</p>
           <div id="wxHourlyList" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
         </div>
 
-        <!-- 7-Day Weekly Forecast Panel -->
         <div id="wxPanel-weekly" class="hidden space-y-2"></div>
       </div>
     </section>
 
-    <!-- ==================== 2. ACTIVE QUIZ ARENA VIEW ==================== -->
+    <!-- ==================== 2. ACTIVE PRACTICE QUIZ VIEW ==================== -->
     <section id="view-quiz" class="hidden space-y-4">
       <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-200 space-y-4">
         <div class="flex items-center justify-between">
@@ -341,7 +337,7 @@
     <section id="view-live" class="hidden space-y-4">
       <div class="bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-950 text-white rounded-3xl p-4 shadow-xl border border-amber-400/30 space-y-3">
         <div class="flex items-center justify-between">
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-[11px] font-extrabold">
+          <span id="liveShowHeaderPill" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-[11px] font-extrabold">
             <span class="w-2 h-2 rounded-full bg-amber-400 live-pulse"></span> SCHEDULED SUNDAY SHOW
           </span>
           <span id="sundayScheduleTimeLabel" class="text-[11px] font-bold text-emerald-200">Every Sunday • 9:00 PM PKT</span>
@@ -350,6 +346,7 @@
         <div>
           <h2 class="text-lg font-extrabold text-white">Sunday Mega Live Trivia Show</h2>
           <p id="liveCountdownBig" class="text-xs font-bold text-amber-300 mt-1">Calculating next Sunday countdown...</p>
+          <p class="text-[11px] text-emerald-200 mt-0.5">30 Questions (15 Medium + 15 Hard) • 25 Seconds per Question</p>
         </div>
 
         <!-- OFFICIAL PRIZE POOL BREAKDOWN (1st to 10th) -->
@@ -388,13 +385,13 @@
           </div>
         </div>
 
-        <!-- IN-APP LIVE VOICE BROADCAST RECEIVER (NO YOUTUBE / FACEBOOK NEEDED) -->
+        <!-- IN-APP LIVE VOICE BROADCAST RECEIVER -->
         <div class="bg-emerald-950/90 border border-emerald-400/30 rounded-2xl p-3 flex items-center justify-between gap-3">
           <div class="flex items-center gap-2.5">
             <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-300 flex items-center justify-center text-lg">🎙️</div>
             <div>
               <div class="text-xs font-extrabold text-white">Host Live Voice Channel</div>
-              <div class="text-[11px] text-emerald-300" id="voiceBroadcastStatus">Waiting for Sunday Host voice broadcast...</div>
+              <div class="text-[11px] text-emerald-300" id="voiceBroadcastStatus">Tap Listen Live when Sunday Show begins</div>
             </div>
           </div>
           <button onclick="connectListenerAudio()" id="listenLiveBtn"
@@ -405,15 +402,21 @@
         <audio id="remoteHostAudio" autoplay playsinline class="hidden"></audio>
       </div>
 
-      <!-- LIVE ACTIVE QUESTION ARENA -->
+      <!-- LIVE ACTIVE 25-SECOND QUESTION ARENA -->
       <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-200 space-y-3">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-extrabold text-emerald-900">📡 Live Show Arena</span>
-          <span id="liveRoomTimer" class="text-xs font-extrabold text-rose-600 bg-rose-50 px-2.5 py-0.5 rounded-full">Standby</span>
+          <span id="liveQuestionNumberBadge" class="text-xs font-extrabold text-emerald-900">📡 Live Show Arena</span>
+          <span id="liveRoomTimer" class="text-xs font-extrabold text-rose-600 bg-rose-50 px-3 py-1 rounded-full">Standby</span>
         </div>
+
+        <!-- Progress bar for 25s live countdown -->
+        <div id="liveTimerBarWrap" class="hidden w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+          <div id="liveTimerBar" class="bg-amber-500 h-full transition-all duration-1000" style="width: 100%"></div>
+        </div>
+
         <div id="liveQuestionBody" class="text-center py-6 space-y-2">
           <p class="text-sm font-bold text-slate-700">Live Trivia Show is currently in Scheduled Standby</p>
-          <p class="text-xs text-slate-500">Join every Sunday at the scheduled PKT time. When the host pushes a question live, it will appear right here!</p>
+          <p class="text-xs text-slate-500">Every Sunday at the scheduled PKT time, 30 automatic questions (15 Medium + 15 Hard) run here with a 25-second timer per question!</p>
         </div>
       </div>
 
@@ -466,7 +469,7 @@
 
         <div class="pt-3 text-center">
           <span onclick="openAdminPinModal()" class="text-[11px] text-slate-400 cursor-pointer select-none">
-            ZahanatArena v2.1 • 10,000 Verified MCQs
+            ZahanatArena v2.2 • 10,000 Verified MCQs
           </span>
         </div>
       </div>
@@ -476,7 +479,7 @@
         <div class="flex items-center justify-between">
           <div>
             <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-800 block">👑 OWNER HOST STUDIO</span>
-            <h3 class="font-extrabold text-base text-emerald-950">Sunday Live Show & Voice Control</h3>
+            <h3 class="font-extrabold text-base text-emerald-950">Hands-Free Sunday Live Control</h3>
           </div>
           <button onclick="lockAdminStudio()" class="px-2.5 py-1 rounded-lg bg-slate-800 text-white text-[11px] font-bold">Lock</button>
         </div>
@@ -486,9 +489,9 @@
           <label class="text-xs font-extrabold text-slate-800 block">📅 Sunday Live Show Time (PKT)</label>
           <div class="flex gap-2">
             <input type="time" id="adminSundayTime" value="21:00" class="flex-1 rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold" />
-            <button onclick="saveSundaySchedule()" class="px-4 py-2 rounded-xl bg-emerald-800 text-white text-xs font-extrabold">Set Sunday Time</button>
+            <button onclick="saveSundaySchedule()" class="px-4 py-2 rounded-xl bg-emerald-800 text-white text-xs font-extrabold">Set Time</button>
           </div>
-          <p class="text-[11px] text-slate-500">Automatically counts down every week to Sunday at your set PKT time.</p>
+          <p class="text-[11px] text-slate-500">Show runs automatically every Sunday at this PKT time.</p>
         </div>
 
         <!-- 2. Direct In-App Live Mic Broadcast -->
@@ -497,7 +500,7 @@
             <label class="text-xs font-extrabold text-slate-800">🎙️ Direct In-App Host Microphone</label>
             <span id="adminMicBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">Mic Off</span>
           </div>
-          <p class="text-[11px] text-slate-500">Speak directly through your phone mic to all players inside the app—no YouTube or Facebook needed.</p>
+          <p class="text-[11px] text-slate-500">Turn on your mic and talk freely—questions will advance automatically on their own!</p>
           <div id="adminWaveBars" class="hidden flex items-center justify-center gap-1 h-7 bg-emerald-950 rounded-xl px-3">
             <span class="w-1 bg-amber-400 rounded wave-bar" style="animation-delay:0s"></span>
             <span class="w-1 bg-amber-400 rounded wave-bar" style="animation-delay:0.15s"></span>
@@ -516,31 +519,31 @@
           </div>
         </div>
 
-        <!-- 3. Push Live Trivia Question -->
-        <div class="bg-white rounded-2xl p-3 border border-amber-200 space-y-2">
-          <label class="text-xs font-extrabold text-slate-800 block">📡 Push Live Question to Sunday Show</label>
-          <input id="adminQEn" type="text" placeholder="Question in English" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs" />
-          <input id="adminQUr" type="text" placeholder="سوال اردو میں (اختیاری)" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs text-right" />
-          <div class="grid grid-cols-2 gap-1.5">
-            <input id="adminOptA" type="text" placeholder="Option A" class="rounded-xl border border-slate-200 px-2.5 py-1.5 text-xs" />
-            <input id="adminOptB" type="text" placeholder="Option B" class="rounded-xl border border-slate-200 px-2.5 py-1.5 text-xs" />
-            <input id="adminOptC" type="text" placeholder="Option C" class="rounded-xl border border-slate-200 px-2.5 py-1.5 text-xs" />
-            <input id="adminOptD" type="text" placeholder="Option D" class="rounded-xl border border-slate-200 px-2.5 py-1.5 text-xs" />
+        <!-- 3. Hands-Free Automated 30-Question Show Engine (15 Medium + 15 Hard, 25s each) -->
+        <div class="bg-white rounded-2xl p-3 border border-amber-200 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <label class="text-xs font-extrabold text-slate-800">⚡ Automated 30-Question Engine</label>
+            <span id="adminAutoShowStatus" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Ready</span>
           </div>
-          <div class="flex gap-2">
-            <select id="adminCorrectOpt" class="rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold">
-              <option value="0">Correct: A</option>
-              <option value="1">Correct: B</option>
-              <option value="2">Correct: C</option>
-              <option value="3">Correct: D</option>
-            </select>
-            <button onclick="pushLiveShowQuestion()" class="flex-1 py-2 rounded-xl bg-amber-500 text-emerald-950 text-xs font-extrabold">
-              🚀 Push Live Now
+          <p class="text-[11px] text-slate-600 leading-relaxed">
+            Starts automatically on Sunday at scheduled PKT time (or tap below to start immediately). Runs <strong>15 Medium</strong> + <strong>15 Hard</strong> unique questions automatically with a <strong>25-second countdown</strong> each—no typing or button pressing needed while you speak!
+          </p>
+
+          <!-- Live Host Cue Box (Shows current question & correct answer to Admin while speaking) -->
+          <div id="adminHostCueBox" class="hidden bg-emerald-950 text-white rounded-2xl p-3 text-xs space-y-1">
+            <div class="text-[10px] font-extrabold text-amber-300 uppercase" id="adminCueProgress">LIVE ON SCREEN: Q 1 / 30</div>
+            <div class="font-bold text-white" id="adminCueQuestion"></div>
+            <div class="text-[11px] text-emerald-300 font-bold" id="adminCueAnswer"></div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="triggerAutomatedSundayShow()" class="py-2.5 rounded-xl bg-amber-500 text-emerald-950 text-xs font-extrabold shadow">
+              ▶ Start 30-Q Show Now
+            </button>
+            <button onclick="stopAutomatedSundayShow()" class="py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">
+              ⏹ Stop / Reset Show
             </button>
           </div>
-          <button onclick="endLiveShowSession()" class="w-full py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold mt-1">
-            End / Reset Live Show Round
-          </button>
         </div>
       </div>
     </section>
@@ -582,7 +585,6 @@
 
   <script>
     // ==================== 1. BALANCED 10,000 UNIQUE BILINGUAL MCQ ENGINE ====================
-    // Balanced ~1,400+ unique questions in EACH of the 7 categories (total = 10,000 exact unique MCQs)
     function build10000BalancedQuestions() {
       const list = [];
       const seen = new Set();
@@ -593,7 +595,6 @@
         list.push({ id: list.length + 1, category: cat, difficulty: diff, q_en, q_ur, options_en: opts_en, options_ur: opts_ur, answer: ans, exp_en, exp_ur });
       }
 
-      // A. PAKISTAN STUDIES (~1,430 unique questions)
       const pkCore = [
         ["Easy", "Who was the first Governor-General of Pakistan?", "پاکستان کے پہلے گورنر جنرل کون تھے؟", ["Quaid-e-Azam Muhammad Ali Jinnah", "Liaquat Ali Khan", "Khwaja Nazimuddin", "Ghulam Muhammad"], ["قائداعظم محمد علی جناح", "لیاقت علی خان", "خواجہ ناظم الدین", "غلام محمد"], 0, "Quaid-e-Azam became Pakistan's first Governor-General on 14 August 1947.", "قائداعظم 14 اگست 1947 کو پاکستان کے پہلے گورنر جنرل بنے۔"],
         ["Easy", "In which district of Sindh is Sultan Kot located?", "سلطان کوٹ سندھ کے کس ضلع میں واقع ہے؟", ["Shikarpur", "Sukkur", "Larkana", "Jacobabad"], ["شکارپور", "سکھر", "لاڑکانہ", "جیکب آباد"], 0, "Sultan Kot is situated in District Shikarpur, Sindh.", "سلطان کوٹ صوبہ سندھ کے ضلع شکارپور میں واقع ہے۔"],
@@ -635,80 +636,15 @@
       const provEn = ["Sindh", "Punjab", "Khyber Pakhtunkhwa", "Balochistan"];
       const provUr = ["سندھ", "پنجاب", "خیبر پختونخوا", "بلوچستان"];
       pkDistricts.forEach((d, idx) => {
-        const ans = provEn.indexOf(d[2]);
         add("Pakistan Studies", idx < 30 ? "Easy" : "Medium",
           `In which province of Pakistan is District ${d[0]} located?`,
           `ضلع ${d[1]} پاکستان کے کس صوبے میں واقع ہے؟`,
-          provEn, provUr, ans,
+          provEn, provUr, provEn.indexOf(d[2]),
           `${d[0]} is an administrative district of ${d[2]}.`,
           `ضلع ${d[1]} صوبہ ${d[3]} میں واقع ہے۔`
         );
       });
 
-      const pkMilestones = [
-        [1906, "All-India Muslim League was founded in Dhaka", "آل انڈیا مسلم لیگ کا قیام ڈھاکہ میں عمل میں آیا"],
-        [1913, "Quaid-e-Azam Muhammad Ali Jinnah joined the All-India Muslim League", "قائداعظم محمد علی جناح نے مسلم لیگ میں شمولیت اختیار کی"],
-        [1929, "Quaid-e-Azam presented his historic Fourteen Points", "قائداعظم نے اپنے تاریخی چودہ نکات پیش کیے"],
-        [1930, "Allama Iqbal delivered his Allahabad Presidential Address", "علامہ اقبال نے خطبہ الہ آباد پیش کیا"],
-        [1940, "The historic Lahore Resolution (Pakistan Resolution) was passed", "تاریخی قراردادِ لاہور (قراردادِ پاکستان) منظور ہوئی"],
-        [1947, "Pakistan emerged as an independent sovereign state on 14 August", "پاکستان 14 اگست کو ایک آزاد مملکت کے طور پر وجود میں آیا"],
-        [1948, "State Bank of Pakistan was inaugurated by Quaid-e-Azam", "قائداعظم نے اسٹیٹ بینک آف پاکستان کا افتتاح کیا"],
-        [1949, "The Objectives Resolution was passed by the Constituent Assembly", "دستور ساز اسمبلی نے قراردادِ مقاصد منظور کی"],
-        [1956, "Pakistan's first Constitution was enforced and Pakistan became an Islamic Republic", "پاکستان کا پہلا آئین نافذ ہوا"],
-        [1962, "Pakistan's second Constitution was promulgated", "پاکستان کا دوسرا آئین نافذ کیا گیا"],
-        [1965, "Pakistan successfully defended its borders in the September War", "ستمبر کی جنگ میں پاکستان نے کامیابی سے دفاع کیا"],
-        [1973, "The unanimous 1973 Constitution of Pakistan was enforced on 14 August", "پاکستان کا متفقہ 1973 کا آئین نافذ ہوا"],
-        [1974, "The Second Islamic Summit Conference was held in Lahore", "لاہور میں دوسری اسلامی سربراہی کانفرنس منعقد ہوئی"],
-        [1992, "Pakistan won the ICC Cricket World Cup under Imran Khan", "پاکستان نے عمران خان کی قیادت میں کرکٹ ورلڈ کپ جیتا"],
-        [1998, "Pakistan conducted its nuclear tests at Chagai on 28 May (Youm-e-Takbir)", "پاکستان نے 28 مئی کو چاغی میں ایٹمی دھماکے کیے"]
-      ];
-      pkMilestones.forEach((m, i) => {
-        const y = m[0];
-        const opts = [String(y), String(y - 2), String(y + 3), String(y + 5)];
-        const rot = i % 4;
-        const rOpts = opts.slice(rot).concat(opts.slice(0, rot));
-        add("Pakistan Studies", "Medium",
-          `In which year did the following event occur: ${m[1]}?`,
-          `یہ تاریخی واقعہ کس سال پیش آیا: ${m[2]}؟`,
-          rOpts, rOpts, rOpts.indexOf(String(y)),
-          `This historic milestone took place in ${y}.`,
-          `یہ تاریخی واقعہ ${y} میں پیش آیا۔`
-        );
-      });
-
-      // Expand Pakistan Studies with verified provincial/city/river/barrage facts to ~1,430
-      const barrages = [
-        ["Sukkur Barrage", "سکھر بیراج", "River Indus", "دریائے سندھ", 1932],
-        ["Guddu Barrage", "گڈو بیراج", "River Indus", "دریائے سندھ", 1962],
-        ["Kotri Barrage", "کوٹری بیراج", "River Indus", "دریائے سندھ", 1955],
-        ["Taunsa Barrage", "تونسہ بیراج", "River Indus", "دریائے سندھ", 1958],
-        ["Chashma Barrage", "چشمہ بیراج", "River Indus", "دریائے سندھ", 1971],
-        ["Jinnah Barrage", "جناح بیراج", "River Indus", "دریائے سندھ", 1946],
-        ["Rasul Barrage", "رسول بیراج", "River Jhelum", "دریائے جہلم", 1968],
-        ["Marala Headworks", "مرالہ ہیڈورکس", "River Chenab", "دریائے چناب", 1968],
-        ["Trimmu Barrage", "تریموں بیراج", "River Chenab", "دریائے چناب", 1939],
-        ["Panjnad Headworks", "پنجند ہیڈورکس", "River Chenab", "دریائے چناب", 1929],
-        ["Balloki Headworks", "بلوکی ہیڈورکس", "River Ravi", "دریائے راوی", 1913],
-        ["Sidhnai Headworks", "سدھنائی ہیڈورکس", "River Ravi", "دریائے راوی", 1965],
-        ["Sulemanki Headworks", "سلیمانکی ہیڈورکس", "River Sutlej", "دریائے ستلج", 1926],
-        ["Islam Headworks", "اسلام ہیڈورکس", "River Sutlej", "دریائے ستلج", 1927]
-      ];
-      barrages.forEach((b, i) => {
-        const rivers = ["River Indus", "River Jhelum", "River Chenab", "River Ravi"];
-        const riversU = ["دریائے سندھ", "دریائے جہلم", "دریائے چناب", "دریائے راوی"];
-        const ans = rivers.indexOf(b[2]) >= 0 ? rivers.indexOf(b[2]) : 0;
-        const oE = ans === 0 ? rivers : [b[2], "River Indus", "River Jhelum", "River Chenab"];
-        const oU = ans === 0 ? riversU : [b[3], "دریائے سندھ", "دریائے جہلم", "دریائے چناب"];
-        add("Pakistan Studies", "Medium",
-          `On which river is ${b[0]} built in Pakistan?`,
-          `پاکستان میں ${b[1]} کس دریا پر تعمیر کیا گیا ہے؟`,
-          oE, oU, ans === 0 ? 0 : 0,
-          `${b[0]} was completed in ${b[4]} on ${b[2]}.`,
-          `${b[1]} سن ${b[4]} میں ${b[3]} پر مکمل ہوا۔`
-        );
-      });
-
-      // B. ISLAMIC STUDIES (~1,430 unique questions)
       const surahs = [
         [1,"Al-Fatihah","الفاتحہ",7,"Makki","مکی"], [2,"Al-Baqarah","البقرہ",286,"Madani","مدنی"],
         [3,"Al-Imran","آل عمران",200,"Madani","مدنی"], [4,"An-Nisa","النساء",176,"Madani","مدنی"],
@@ -720,20 +656,12 @@
         [15,"Al-Hijr","الحجر",99,"Makki","مکی"], [16,"An-Nahl","النحل",128,"Makki","مکی"],
         [17,"Al-Isra","بنی اسرائیل",111,"Makki","مکی"], [18,"Al-Kahf","الکہف",110,"Makki","مکی"],
         [19,"Maryam","مریم",98,"Makki","مکی"], [20,"Ta-Ha","طٰہٰ",135,"Makki","مکی"],
-        [21,"Al-Anbiya","الانبیاء",112,"Makki","مکی"], [22,"Al-Hajj","الحج",78,"Madani","مدنی"],
-        [23,"Al-Mu'minun","المؤمنون",118,"Makki","مکی"], [24,"An-Nur","النور",64,"Madani","مدنی"],
-        [25,"Al-Furqan","الفرقان",77,"Makki","مکی"], [26,"Ash-Shu'ara","الشعراء",227,"Makki","مکی"],
-        [27,"An-Naml","النمل",93,"Makki","مکی"], [28,"Al-Qasas","القصص",88,"Makki","مکی"],
-        [29,"Al-Ankabut","العنکبوت",69,"Makki","مکی"], [30,"Ar-Rum","الروم",60,"Makki","مکی"],
         [36,"Yaseen","یٰسین",83,"Makki","مکی"], [48,"Al-Fath","الفتح",29,"Madani","مدنی"],
-        [49,"Al-Hujurat","الحجرات",18,"Madani","مدنی"], [55,"Ar-Rahman","الرحمٰن",78,"Madani","مدنی"],
-        [56,"Al-Waqi'ah","الواقعہ",96,"Makki","مکی"], [67,"Al-Mulk","الملک",30,"Makki","مکی"],
-        [73,"Al-Muzzammil","المزمل",20,"Makki","مکی"], [78,"An-Naba","النبأ",40,"Makki","مکی"],
-        [87,"Al-A'la","الاعلیٰ",19,"Makki","مکی"], [93,"Ad-Duha","الضحیٰ",11,"Makki","مکی"],
-        [94,"Ash-Sharh","الم نشرح",8,"Makki","مکی"], [96,"Al-Alaq","العلق",19,"Makki","مکی"],
-        [97,"Al-Qadr","القدر",5,"Makki","مکی"], [103,"Al-Asr","العصر",3,"Makki","مکی"],
-        [105,"Al-Fil","الفیل",5,"Makki","مکی"], [108,"Al-Kawthar","الکوثر",3,"Makki","مکی"],
-        [109,"Al-Kafirun","الکافرون",6,"Makki","مکی"], [110,"An-Nasr","النصر",3,"Madani","مدنی"],
+        [55,"Ar-Rahman","الرحمٰن",78,"Madani","مدنی"], [56,"Al-Waqi'ah","الواقعہ",96,"Makki","مکی"],
+        [67,"Al-Mulk","الملک",30,"Makki","مکی"], [78,"An-Naba","النبأ",40,"Makki","مکی"],
+        [96,"Al-Alaq","العلق",19,"Makki","مکی"], [97,"Al-Qadr","القدر",5,"Makki","مکی"],
+        [103,"Al-Asr","العصر",3,"Makki","مکی"], [105,"Al-Fil","الفیل",5,"Makki","مکی"],
+        [108,"Al-Kawthar","الکوثر",3,"Makki","مکی"], [110,"An-Nasr","النصر",3,"Madani","مدنی"],
         [112,"Al-Ikhlas","الاخلاص",4,"Makki","مکی"], [113,"Al-Falaq","الفلق",5,"Makki","مکی"],
         [114,"An-Nas","الناس",6,"Makki","مکی"]
       ];
@@ -749,33 +677,8 @@
           `Surah ${s[1]} is Surah number ${s[0]} and contains ${s[3]} verses (${s[4]}).`,
           `سورۃ ${s[2]} قرآنِ مجید کی ${s[0]} ویں سورت ہے اور اس میں ${s[3]} آیات ہیں۔`
         );
-        const vOpts = [String(s[3]), String(s[3] + 5), String(Math.max(2, s[3] - 2)), String(s[3] + 12)];
-        const vRot = (i + 1) % 4;
-        const vrO = vOpts.slice(vRot).concat(vOpts.slice(0, vRot));
-        add("Islamic Studies", "Medium",
-          `How many verses (Ayat) are in Surah ${s[1]}?`,
-          `سورۃ ${s[2]} میں کل کتنی آیات ہیں؟`,
-          vrO, vrO, vrO.indexOf(String(s[3])),
-          `Surah ${s[1]} has ${s[3]} verses.`,
-          `سورۃ ${s[2]} میں کل ${s[3]} آیات ہیں۔`
-        );
       });
 
-      const islCore = [
-        ["Easy", "How many Surahs are there in the Holy Quran?", "قرآنِ مجید میں کل کتنی سورتیں ہیں؟", ["114", "110", "120", "112"], ["114", "110", "120", "112"], 0, "There are 114 Surahs in the Holy Quran.", "قرآنِ مجید میں کل 114 سورتیں ہیں۔"],
-        ["Easy", "How many Juz (Paras) are in the Holy Quran?", "قرآنِ مجید میں کل کتنے پارے ہیں؟", ["30", "28", "32", "40"], ["30", "28", "32", "40"], 0, "The Holy Quran has 30 Juz.", "قرآنِ مجید 30 پاروں پر مشتمل ہے۔"],
-        ["Easy", "Which Surah is known as the Heart of the Holy Quran?", "کس سورت کو قرآنِ مجید کا دل کہا جاتا ہے؟", ["Surah Yaseen", "Surah Ar-Rahman", "Surah Al-Mulk", "Surah Al-Fatihah"], ["سورۃ یٰسین", "سورۃ الرحمٰن", "سورۃ الملک", "سورۃ الفاتحہ"], 0, "Surah Yaseen is called the Heart of the Quran.", "سورۃ یٰسین کو قرآنِ مجید کا دل کہا جاتا ہے۔"],
-        ["Medium", "Which Surah does not start with Bismillah?", "کون سی سورت بسم اللہ سے شروع نہیں ہوتی؟", ["Surah At-Tawbah", "Surah An-Naml", "Surah Al-Kahf", "Surah Al-Mulk"], ["سورۃ التوبہ", "سورۃ النمل", "سورۃ الکہف", "سورۃ الملک"], 0, "Surah At-Tawbah does not begin with Bismillah.", "سورۃ التوبہ بسم اللہ سے شروع نہیں ہوتی۔"],
-        ["Medium", "In which Surah does Bismillah appear twice?", "کس سورت میں بسم اللہ دو مرتبہ آئی ہے؟", ["Surah An-Naml", "Surah Al-Baqarah", "Surah At-Tawbah", "Surah Al-Imran"], ["سورۃ النمل", "سورۃ البقرہ", "سورۃ التوبہ", "سورۃ آل عمران"], 0, "Bismillah appears twice in Surah An-Naml.", "سورۃ النمل میں بسم اللہ دو مرتبہ آئی ہے۔"],
-        ["Easy", "In which Hijri year did the Battle of Badr take place?", "غزوہ بدر کس ہجری سال میں پیش آیا؟", ["2 AH", "3 AH", "5 AH", "8 AH"], ["2 ہجری", "3 ہجری", "5 ہجری", "8 ہجری"], 0, "The Battle of Badr was fought in 2 AH.", "غزوہ بدر 2 ہجری میں پیش آیا۔"],
-        ["Easy", "Who was the first Caliph of Islam?", "اسلام کے پہلے خلیفہ راشد کون تھے؟", ["Hazrat Abu Bakr Siddique (RA)", "Hazrat Umar Farooq (RA)", "Hazrat Usman Ghani (RA)", "Hazrat Ali (RA)"], ["حضرت ابوبکر صدیق رضی اللہ عنہ", "حضرت عمر فاروق رضی اللہ عنہ", "حضرت عثمان غنی رضی اللہ عنہ", "حضرت علی رضی اللہ عنہ"], 0, "Hazrat Abu Bakr Siddique (RA) was the first Caliph.", "حضرت ابوبکر صدیق رضی اللہ عنہ پہلے خلیفہ راشد تھے۔"],
-        ["Easy", "Which Prophet is titled Kaleemullah?", "کس نبی کا لقب کلیم اللہ ہے؟", ["Hazrat Musa (AS)", "Hazrat Ibrahim (AS)", "Hazrat Isa (AS)", "Hazrat Nuh (AS)"], ["حضرت موسیٰ علیہ السلام", "حضرت ابراہیم علیہ السلام", "حضرت عیسیٰ علیہ السلام", "حضرت نوح علیہ السلام"], 0, "Hazrat Musa (AS) is titled Kaleemullah.", "حضرت موسیٰ علیہ السلام کا لقب کلیم اللہ ہے۔"],
-        ["Easy", "Which Prophet is titled Khalilullah?", "کس نبی کا لقب خلیل اللہ ہے؟", ["Hazrat Ibrahim (AS)", "Hazrat Musa (AS)", "Hazrat Ismail (AS)", "Hazrat Dawood (AS)"], ["حضرت ابراہیم علیہ السلام", "حضرت موسیٰ علیہ السلام", "حضرت اسماعیل علیہ السلام", "حضرت داؤد علیہ السلام"], 0, "Hazrat Ibrahim (AS) is titled Khalilullah.", "حضرت ابراہیم علیہ السلام کا لقب خلیل اللہ ہے۔"],
-        ["Easy", "What was the first word revealed of the Holy Quran?", "قرآنِ مجید کا سب سے پہلا نازل ہونے والا لفظ کیا تھا؟", ["Iqra (Read)", "Alhamdulillah", "Bismillah", "Qul"], ["اقرأ (پڑھو)", "الحمدللہ", "بسم اللہ", "قل"], 0, "Iqra (Read) was the first word revealed.", "پہلی وحی کا پہلا لفظ 'اقرأ' تھا۔"]
-      ];
-      islCore.forEach(q => add("Islamic Studies", q[0], q[1], q[2], q[3], q[4], q[5], q[6], q[7]));
-
-      // C. WORLD GEOGRAPHY & GENERAL KNOWLEDGE (Countries, Capitals, Currencies, Headquarters)
       const countries = [
         ["Pakistan","پاکستان","Islamabad","اسلام آباد","Pakistani Rupee","پاکستانی روپیہ"],
         ["India","بھارت","New Delhi","نئی دہلی","Indian Rupee","بھارتی روپیہ"],
@@ -839,21 +742,8 @@
           `${c[2]} is the official capital of ${c[0]}.`,
           `${c[3]}، ${c[1]} کا سرکاری دارالحکومت ہے۔`
         );
-        const cE = [c[4], d1[4], d2[4], d3[4]];
-        const cU = [c[5], d1[5], d2[5], d3[5]];
-        const r2 = (i + 2) % 4;
-        add("General Knowledge", i < 20 ? "Easy" : "Medium",
-          `What is the official currency of ${c[0]}?`,
-          `${c[1]} کی سرکاری کرنسی کیا ہے؟`,
-          cE.slice(r2).concat(cE.slice(0, r2)),
-          cU.slice(r2).concat(cU.slice(0, r2)),
-          (4 - r2) % 4,
-          `The official currency of ${c[0]} is ${c[4]}.`,
-          `${c[1]} کی سرکاری کرنسی ${c[5]} ہے۔`
-        );
       });
 
-      // D. SCIENCE (118 Elements + Units + Biology)
       const elements = [
         [1,"Hydrogen","ہائیڈروجن","H"],[2,"Helium","ہیلیم","He"],[3,"Lithium","لیتھیم","Li"],[4,"Beryllium","بیریلیم","Be"],
         [5,"Boron","بورون","B"],[6,"Carbon","کاربن","C"],[7,"Nitrogen","نائٹروجن","N"],[8,"Oxygen","آکسیجن","O"],
@@ -882,20 +772,8 @@
           `${e[1]} has chemical symbol ${e[3]} (Atomic Number ${e[0]}).`,
           `${e[2]} کی کیمیائی علامت ${e[3]} ہے۔`
         );
-        const nOpts = [String(e[0]), String(e[0] + 2), String(e[0] + 5), String(Math.max(1, e[0] - 1))];
-        const r2 = (i + 1) % 4;
-        add("Science", e[0] <= 30 ? "Medium" : "Hard",
-          `What is the atomic number of ${e[1]} (${e[3]})?`,
-          `${e[2]} (${e[3]}) کا اٹامک نمبر کیا ہے؟`,
-          nOpts.slice(r2).concat(nOpts.slice(0, r2)),
-          nOpts.slice(r2).concat(nOpts.slice(0, r2)),
-          (4 - r2) % 4,
-          `${e[1]} has atomic number ${e[0]}.`,
-          `${e[2]} کا اٹامک نمبر ${e[0]} ہے۔`
-        );
       });
 
-      // E. ENGLISH VOCABULARY (Synonyms & Antonyms)
       const vocab = [
         ["Abundant","بکثرت","Plentiful","وافر","Scarce","کمیاب"],
         ["Benevolent","مہربان","Kind","رحم دل","Cruel","ظالم"],
@@ -939,27 +817,14 @@
           `'${v[2]}' (${v[3]}) is a synonym of '${v[0]}'.`,
           `'${v[0]}' کا ہم معنی لفظ '${v[2]}' (${v[3]}) ہے۔`
         );
-        const aE = [v[4], x1[4], x2[4], x3[4]];
-        const aU = [v[5], x1[5], x2[5], x3[5]];
-        const r2 = (i + 2) % 4;
-        add("English", "Medium",
-          `Which word is opposite in meaning (antonym) to '${v[0]}'?`,
-          `لفظ '${v[0]}' (${v[1]}) کا متضاد (الٹ) لفظ کون سا ہے؟`,
-          aE.slice(r2).concat(aE.slice(0, r2)),
-          aU.slice(r2).concat(aU.slice(0, r2)),
-          (4 - r2) % 4,
-          `'${v[4]}' (${v[5]}) is the antonym of '${v[0]}'.`,
-          `'${v[0]}' کا متضاد لفظ '${v[4]}' (${v[5]}) ہے۔`
-        );
       });
 
-      // F. BALANCED EXPANSION ACROSS ALL 7 CATEGORIES SO EVERY CATEGORY HAS ~1,428 UNIQUE QUESTIONS (10,000 TOTAL)
-      // 1) Mathematics (~1,430 unique problems: Squares, Percentages, Linear Equations, Speed-Distance)
+      // Balanced Expansion across all 7 categories (with rich Medium & Hard pools for Sunday Show)
       for (let n = 11; n <= 160; n++) {
         const ans = n * n;
         const opts = [String(ans), String(ans + 10), String(ans - 10), String((n + 1) * (n + 1))];
         const rot = n % 4;
-        add("Mathematics", n <= 40 ? "Easy" : "Medium",
+        add("Mathematics", n <= 40 ? "Easy" : (n <= 100 ? "Medium" : "Hard"),
           `What is the square of ${n} (${n}²)?`,
           `عدد ${n} کا مربع (${n}²) کیا ہوتا ہے؟`,
           opts.slice(rot).concat(opts.slice(0, rot)),
@@ -988,7 +853,6 @@
         }
       }
 
-      // 2) Pakistan Studies expansion (District-Province & Barrage-River & Year-Event combinations up to 1,430)
       const pkYears = [
         [1940, "Lahore Resolution", "قراردادِ لاہور"],
         [1947, "Independence of Pakistan", "قیامِ پاکستان"],
@@ -1026,7 +890,6 @@
         }
       }
 
-      // 3) Islamic Studies expansion (Surah order, Ayat count, Revelation type up to 1,430)
       let islIdx = 0;
       while (list.filter(q => q.category === "Islamic Studies").length < 1430) {
         islIdx++;
@@ -1035,11 +898,10 @@
         if (islIdx % 2 === 0) {
           const revOptsE = ["Makki Surah", "Madani Surah", "Revealed in Taif", "Revealed in Tabuk"];
           const revOptsU = ["مکی سورت", "مدنی سورت", "طائف میں نازل ہوئی", "تبوک میں نازل ہوئی"];
-          const ans = s[4] === "Makki" ? 0 : 1;
           add("Islamic Studies", diff,
             `Quranic Studies #${islIdx}: Surah ${s[1]} (Surah #${s[0]}) belongs to which revelation category?`,
             `قرآنی معلومات #${islIdx}: سورۃ ${s[2]} (سورت نمبر ${s[0]}) کس قسم کی سورت ہے؟`,
-            revOptsE, revOptsU, ans,
+            revOptsE, revOptsU, s[4] === "Makki" ? 0 : 1,
             `Surah ${s[1]} is a ${s[4]} Surah with ${s[3]} verses.`,
             `سورۃ ${s[2]} ایک ${s[5]} سورت ہے جس میں ${s[3]} آیات ہیں۔`
           );
@@ -1057,7 +919,6 @@
         }
       }
 
-      // 4) World Geography expansion (Countries, Capitals, Continents up to 1,430)
       let geoIdx = 0;
       while (list.filter(q => q.category === "World Geography").length < 1430) {
         geoIdx++;
@@ -1080,7 +941,6 @@
         );
       }
 
-      // 5) General Knowledge expansion (Currencies & International Organizations up to 1,430)
       let gkIdx = 0;
       while (list.filter(q => q.category === "General Knowledge").length < 1430) {
         gkIdx++;
@@ -1103,7 +963,6 @@
         );
       }
 
-      // 6) Science expansion (Periodic Table symbols & atomic numbers up to 1,425)
       let sciIdx = 0;
       while (list.filter(q => q.category === "Science").length < 1425) {
         sciIdx++;
@@ -1125,7 +984,6 @@
         );
       }
 
-      // 7) English Vocabulary expansion up to exact 10,000 total
       let engIdx = 0;
       while (list.length < 10000) {
         engIdx++;
@@ -1148,7 +1006,6 @@
         );
       }
 
-      // Shuffle deterministically
       for (let i = list.length - 1; i > 0; i--) {
         const j = ((i * 2654435761) >>> 0) % (i + 1);
         [list[i], list[j]] = [list[j], list[i]];
@@ -1158,7 +1015,7 @@
 
     const ALL_QUESTIONS = build10000BalancedQuestions();
 
-    // ==================== 2. PAKISTAN CITIES AUTOMATED WEATHER (20 CITIES, DEFAULT SULTAN KOT) ====================
+    // ==================== 2. PAKISTAN CITIES AUTOMATED WEATHER (20 CITIES) ====================
     const PAKISTAN_CITIES = [
       { id: "sultankot", name: "Sultan Kot, Sindh", lat: 27.9347, lon: 68.6756 },
       { id: "shikarpur", name: "Shikarpur", lat: 27.9556, lon: 68.6382 },
@@ -1292,7 +1149,7 @@
       }
     }
 
-    // ==================== 3. QUIZ ENGINE & APP LOGIC ====================
+    // ==================== 3. PRACTICE QUIZ ENGINE ====================
     let currentLang = localStorage.getItem("za_lang") || "en";
     let selectedDiff = "All";
     let playerProfile = JSON.parse(localStorage.getItem("za_profile") || '{"name":"Wajid Ali","city":"Sultan Kot, Sindh","points":0,"solved":0}');
@@ -1306,9 +1163,8 @@
       currentLang = currentLang === "en" ? "ur" : "en";
       localStorage.setItem("za_lang", currentLang);
       document.getElementById("langToggleBtn").textContent = currentLang === "en" ? "اردو" : "English";
-      if (!document.getElementById("view-quiz").classList.contains("hidden")) {
-        renderQuestion();
-      }
+      if (!document.getElementById("view-quiz").classList.contains("hidden")) renderQuestion();
+      if (!document.getElementById("view-live").classList.contains("hidden")) renderLiveShowArena();
     }
 
     function switchTab(tab) {
@@ -1461,10 +1317,89 @@
       `).join("");
     }
 
-    // ==================== 5. SUNDAY SHOW & DIRECT IN-APP VOICE ====================
+    // ==================== 5. HANDS-FREE 30-QUESTION SUNDAY LIVE SHOW (15 MEDIUM + 15 HARD, 25s EACH) ====================
     let sundayShowTime = localStorage.getItem("za_sunday_time") || "21:00";
-    let activeLiveQuestion = JSON.parse(localStorage.getItem("za_live_q") || "null");
     let liveScores = JSON.parse(localStorage.getItem("za_live_scores") || "[]");
+
+    // Automated Show State (30 questions: 1..15 Medium, 16..30 Hard, 25 seconds each)
+    let liveShowDeck = [];
+    let liveShowIndex = -1; // -1 = standby, 0..29 = active question, 30 = finished
+    let liveQuestionSecondsLeft = 25;
+    let liveShowTicker = null;
+    let answeredLiveIndex = -1;
+
+    function build30SundayShowQuestions() {
+      const medPool = ALL_QUESTIONS.filter(q => q.difficulty === "Medium");
+      const hardPool = ALL_QUESTIONS.filter(q => q.difficulty === "Hard");
+      for (let i = medPool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [medPool[i], medPool[j]] = [medPool[j], medPool[i]];
+      }
+      for (let i = hardPool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [hardPool[i], hardPool[j]] = [hardPool[j], hardPool[i]];
+      }
+      // 15 unique Medium + 15 unique Hard = 30 distinct questions
+      return medPool.slice(0, 15).concat(hardPool.slice(0, 15));
+    }
+
+    function triggerAutomatedSundayShow() {
+      clearInterval(liveShowTicker);
+      liveShowDeck = build30SundayShowQuestions();
+      liveShowIndex = 0;
+      liveQuestionSecondsLeft = 25;
+      answeredLiveIndex = -1;
+      document.getElementById("adminAutoShowStatus").textContent = "🔴 Running (30 Qs)";
+      document.getElementById("adminAutoShowStatus").className = "text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700";
+      document.getElementById("liveShowHeaderPill").innerHTML = `<span class="w-2 h-2 rounded-full bg-rose-400 live-pulse"></span> LIVE SHOW IN PROGRESS`;
+
+      updateAdminHostCue();
+      renderLiveShowArena();
+
+      liveShowTicker = setInterval(() => {
+        liveQuestionSecondsLeft--;
+        if (liveQuestionSecondsLeft <= 0) {
+          liveShowIndex++;
+          answeredLiveIndex = -1;
+          if (liveShowIndex >= 30) {
+            clearInterval(liveShowTicker);
+            liveShowIndex = 30;
+            document.getElementById("adminAutoShowStatus").textContent = "✅ Completed";
+            document.getElementById("adminHostCueBox").classList.add("hidden");
+            renderLiveShowArena();
+            return;
+          }
+          liveQuestionSecondsLeft = 25;
+          updateAdminHostCue();
+        }
+        renderLiveShowArena();
+      }, 1000);
+    }
+
+    function stopAutomatedSundayShow() {
+      clearInterval(liveShowTicker);
+      liveShowDeck = [];
+      liveShowIndex = -1;
+      answeredLiveIndex = -1;
+      document.getElementById("adminAutoShowStatus").textContent = "Ready";
+      document.getElementById("adminAutoShowStatus").className = "text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800";
+      document.getElementById("adminHostCueBox").classList.add("hidden");
+      document.getElementById("liveShowHeaderPill").innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400 live-pulse"></span> SCHEDULED SUNDAY SHOW`;
+      renderLiveShowArena();
+    }
+
+    function updateAdminHostCue() {
+      const cueBox = document.getElementById("adminHostCueBox");
+      if (liveShowIndex >= 0 && liveShowIndex < 30 && liveShowDeck[liveShowIndex]) {
+        const q = liveShowDeck[liveShowIndex];
+        cueBox.classList.remove("hidden");
+        document.getElementById("adminCueProgress").textContent = `LIVE ON SCREEN: Q ${liveShowIndex + 1} / 30 (${q.difficulty.toUpperCase()})`;
+        document.getElementById("adminCueQuestion").textContent = q.q_en;
+        document.getElementById("adminCueAnswer").textContent = `✅ Correct: ${String.fromCharCode(65 + q.answer)}. ${q.options_en[q.answer]}`;
+      } else {
+        cueBox.classList.add("hidden");
+      }
+    }
 
     function updateSundayCountdown() {
       const [hh, mm] = sundayShowTime.split(":").map(Number);
@@ -1473,12 +1408,19 @@
       const day = now.getDay();
       target.setDate(now.getDate() + ((7 - day) % 7));
       target.setHours(hh, mm, 0, 0);
+
+      // Auto-trigger at scheduled Sunday PKT time if not already started
+      if (day === 0 && Math.abs(now - target) < 2000 && liveShowIndex === -1) {
+        triggerAutomatedSundayShow();
+      }
+
+      if (liveShowIndex >= 0 && liveShowIndex < 30) {
+        document.getElementById("homeSundayCountdown").textContent = `🔴 LIVE NOW — Q ${liveShowIndex + 1}/30 (${liveQuestionSecondsLeft}s)`;
+        document.getElementById("liveCountdownBig").textContent = `🔴 LIVE NOW • Question ${liveShowIndex + 1} of 30`;
+        return;
+      }
+
       if (target <= now) {
-        if (now - target < 3600 * 1000) {
-          document.getElementById("homeSundayCountdown").textContent = "🔴 LIVE NOW — Sunday Mega Show!";
-          document.getElementById("liveCountdownBig").textContent = "🔴 LIVE NOW IN PROGRESS!";
-          return;
-        }
         target.setDate(target.getDate() + 7);
       }
       const diff = target - now;
@@ -1496,24 +1438,53 @@
     function renderLiveShowArena() {
       const body = document.getElementById("liveQuestionBody");
       const timerBadge = document.getElementById("liveRoomTimer");
-      if (!activeLiveQuestion) {
+      const numBadge = document.getElementById("liveQuestionNumberBadge");
+      const barWrap = document.getElementById("liveTimerBarWrap");
+      const bar = document.getElementById("liveTimerBar");
+
+      if (liveShowIndex === -1) {
+        numBadge.textContent = "📡 Live Show Arena";
         timerBadge.textContent = "Standby";
+        barWrap.classList.add("hidden");
         body.innerHTML = `
           <p class="text-sm font-bold text-slate-700">Live Trivia Show is currently in Scheduled Standby</p>
-          <p class="text-xs text-slate-500">Join every Sunday at the scheduled PKT time. When the host pushes a question live, it will appear right here!</p>
+          <p class="text-xs text-slate-500">Every Sunday at the scheduled PKT time, 30 automatic questions (15 Medium + 15 Hard) run here with a 25-second timer per question!</p>
+        `;
+      } else if (liveShowIndex >= 30) {
+        numBadge.textContent = "🏁 Show Completed";
+        timerBadge.textContent = "Finished";
+        barWrap.classList.add("hidden");
+        body.innerHTML = `
+          <p class="text-base font-extrabold text-emerald-950">🎉 Sunday Mega Live Show Completed!</p>
+          <p class="text-xs text-slate-600">Check the Top 10 Prize Standings below (1st: Rs. 5,000 up to 10th: Rs. 200).</p>
         `;
       } else {
-        timerBadge.textContent = "🔴 LIVE QUESTION";
-        const qText = currentLang === "ur" && activeLiveQuestion.q_ur ? activeLiveQuestion.q_ur : activeLiveQuestion.q_en;
+        const q = liveShowDeck[liveShowIndex];
+        numBadge.textContent = `📡 Q ${liveShowIndex + 1} / 30 • ${q.difficulty}`;
+        timerBadge.textContent = `⏱ ${liveQuestionSecondsLeft}s`;
+        barWrap.classList.remove("hidden");
+        bar.style.width = `${Math.max(0, (liveQuestionSecondsLeft / 25) * 100)}%`;
+
+        const qText = currentLang === "ur" ? q.q_ur : q.q_en;
+        const opts = currentLang === "ur" ? q.options_ur : q.options_en;
+        const locked = answeredLiveIndex !== -1;
+
         body.innerHTML = `
           <div class="text-left space-y-2.5">
-            <p class="font-extrabold text-sm text-emerald-950 bg-emerald-50 p-3 rounded-2xl">${qText}</p>
-            ${activeLiveQuestion.options.map((opt, idx) => `
-              <button onclick="answerLiveShowQ(${idx})"
-                class="w-full text-left px-3.5 py-2.5 rounded-xl border border-slate-200 hover:border-emerald-700 font-bold text-xs">
-                ${String.fromCharCode(65 + idx)}. ${opt}
-              </button>
-            `).join("")}
+            <p class="font-extrabold text-sm text-emerald-950 bg-emerald-50 p-3.5 rounded-2xl ${currentLang === 'ur' ? 'text-right urdu-font text-base' : ''}">${qText}</p>
+            ${opts.map((opt, idx) => {
+              let cls = "w-full text-left px-3.5 py-2.5 rounded-xl border-2 border-slate-200 font-bold text-xs transition";
+              if (locked) {
+                if (idx === q.answer) cls = "w-full text-left px-3.5 py-2.5 rounded-xl border-2 border-emerald-600 bg-emerald-50 text-emerald-950 font-extrabold text-xs";
+                else if (idx === answeredLiveIndex) cls = "w-full text-left px-3.5 py-2.5 rounded-xl border-2 border-rose-500 bg-rose-50 text-rose-900 font-bold text-xs";
+              }
+              return `
+                <button onclick="answerLiveShowQ(${idx})" ${locked ? "disabled" : ""}
+                  class="${cls} ${currentLang === 'ur' ? 'text-right urdu-font' : ''}">
+                  <strong>${String.fromCharCode(65 + idx)}.</strong> ${opt}
+                </button>
+              `;
+            }).join("")}
           </div>
         `;
       }
@@ -1534,17 +1505,19 @@
     }
 
     function answerLiveShowQ(idx) {
-      if (!activeLiveQuestion) return;
-      const isRight = idx === activeLiveQuestion.answer;
-      const ptsEarned = isRight ? 100 : 0;
+      if (liveShowIndex < 0 || liveShowIndex >= 30 || answeredLiveIndex !== -1) return;
+      answeredLiveIndex = idx;
+      const q = liveShowDeck[liveShowIndex];
+      const isRight = idx === q.answer;
+      const ptsEarned = isRight ? (100 + liveQuestionSecondsLeft * 2) : 0;
       const existing = liveScores.find(p => p.name === playerProfile.name);
       if (existing) existing.pts += ptsEarned;
       else liveScores.push({ name: playerProfile.name, pts: ptsEarned });
       localStorage.setItem("za_live_scores", JSON.stringify(liveScores));
-      alert(isRight ? "✅ Correct Answer! +100 Live Show Points!" : "❌ Wrong Answer!");
       renderLiveShowArena();
     }
 
+    // ==================== DIRECT IN-APP WEBRTC LIVE VOICE STREAMING ====================
     const HOST_PEER_ID = "zahanat-arena-sunday-host-7860";
     let hostPeer = null;
     let localMicStream = null;
@@ -1596,6 +1569,7 @@
       });
     }
 
+    // ==================== SECRET ADMIN PIN & PROFILE ====================
     let secretTapCount = 0;
     function handleSecretAdminTap() {
       secretTapCount++;
@@ -1621,26 +1595,6 @@
       localStorage.setItem("za_sunday_time", sundayShowTime);
       updateSundayCountdown();
       alert("✅ Sunday Live Show schedule updated!");
-    }
-    function pushLiveShowQuestion() {
-      const qEn = document.getElementById("adminQEn").value.trim();
-      const qUr = document.getElementById("adminQUr").value.trim();
-      const opts = [
-        document.getElementById("adminOptA").value.trim(),
-        document.getElementById("adminOptB").value.trim(),
-        document.getElementById("adminOptC").value.trim(),
-        document.getElementById("adminOptD").value.trim()
-      ];
-      const ans = parseInt(document.getElementById("adminCorrectOpt").value, 10);
-      if (!qEn || opts.some(o => !o)) { alert("Please enter the English question and all 4 options."); return; }
-      activeLiveQuestion = { q_en: qEn, q_ur: qUr, options: opts, answer: ans };
-      localStorage.setItem("za_live_q", JSON.stringify(activeLiveQuestion));
-      alert("🚀 Live Question pushed to Sunday Live Show!");
-    }
-    function endLiveShowSession() {
-      activeLiveQuestion = null;
-      localStorage.removeItem("za_live_q");
-      alert("Live question cleared.");
     }
 
     function saveProfileState() {
